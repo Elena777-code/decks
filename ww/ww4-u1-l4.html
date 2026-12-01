@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW4 · Unit 1 · 1.4 Grammar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   WW4 (8th-grade group, Tue 15.45 Elena / Fri 15.30 Farida) —
+   WIDER WORLD 4, SECOND EDITION — Unit 1 «You can do it!»,
+   1.4 «Grammar — Past Simple, Past Continuous and Present
+   Perfect» (SB p. 16), ACCORDING TO THE КОНСПЕКТ (Planning
+   Unit 1, LESSON 9) — STRICTLY, per Elena's order (01.12).
+   The lesson flow: Farida took 1.2 + 1.3 (the report: 1.3 done,
+   hw = WB 1.3, which she FORGOT TO POST — expect blanks; the
+   deck checks it anyway); today = the WB p. 9 check → конспект
+   LESSON 9: the warm-up Wordwall game → ex. 1 (the challenge)
+   → the 'Reaching the top' text (the skim + the three-colour
+   hunt: PS blue · PC green · PP red pencils per the конспект)
+   → the boards ('I won a competition in 2020' / 'While they
+   were training…') + the Rule worksheets → the Cards (PS/PP)
+   → 'Complete' → own sentences → Tic-tac-toe → THE STORY
+   (a challenge, with the Checklist) → wrap-up → homework
+   (WB p. 10 + the Rule 'watch' verbs).
+   The конспект's pencil colours (PS blue · PC green · PP red)
+   differ from the standing tense code (past red · cont green ·
+   PP purple) — the slides keep the конспект's words for the
+   PENCILS, the answer chips carry the CODE colours; both on
+   record in the notes.
+   The конспект's «worksheets» (Cards, Rule ×2, Tic-tac-toe,
+   Complete, Checklist) are not on disk — the deck carries their
+   content (derived where the конспект gives no text; flagged).
+   Keys: ex. 5's answers are printed in the SB inline; the track
+   1.10 whisper-verified (it reads the article); ex. 4 is NOT in
+   the конспект's lesson. Derived keys flagged.
+   Engine: the group's deck-010 clone (the WW4 2e standard).
+   ============================================================ */
+:root{
+  --paper:#FBFAF7; --ink:#23272E; --ink-soft:#8B8578; --line:#E4E0D6;
+  --accent:#14655A; --accent-soft:#EDF3F0;
+  --gold:#8a6d1d; --gold-soft:#F6EFDC;
+  --radius:14px;
+  --grad:linear-gradient(90deg,#9a7fff,#F03CB0 45%,#FF7A29 75%,#FFC93C);
+  --tblue:#1450C8; --tgreen:#0E7A3D; --tred:#C0262E; --tyellow:#B8860B; --tpurple:#7D3C98;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);
+  overflow:hidden;background:#EFECE5}
+
+#bar{position:fixed;top:0;left:0;height:7px;width:0;z-index:100;
+  background:var(--grad);transition:width .45s cubic-bezier(.22,1,.36,1)}
+#nav{position:fixed;right:max(10px,1.6vw);bottom:calc(10px + .8vh);z-index:100;
+  display:flex;gap:8px;align-items:center;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+  border:1px solid rgba(0,0,0,.08);border-radius:99px;padding:8px 14px;
+  font-size:clamp(.9rem,1.4vw,1.1rem);color:var(--ink)}
+#nav button{border:1px solid var(--line);background:#fff;color:var(--ink);
+  width:2.1em;height:2.1em;border-radius:50%;font-size:1em;cursor:pointer;
+  transition:transform .15s ease, opacity .15s ease}
+#nav button:hover:not(:disabled){transform:scale(1.08);border-color:var(--accent)}
+#nav button:disabled{opacity:.3;cursor:default}
+
+/* flex-shrink guard: nothing on a slide may collapse — the slide scrolls */
+.slide>*{flex-shrink:0}
+.slide{position:absolute;inset:0;padding:8vh 5vw 12vh;
+  display:flex;flex-direction:column;justify-content:flex-start;gap:1.6vh;
+  opacity:0;visibility:hidden;transform:translateX(60px) scale(.985);
+  transition:all .5s cubic-bezier(.22,1,.36,1);overflow:auto;background:var(--paper)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-60px) scale(.985)}
+.slide.active .reveal{animation:rise .6s both}
+.slide.active .reveal:nth-child(2){animation-delay:.08s}
+.slide.active .reveal:nth-child(3){animation-delay:.16s}
+.slide.active .reveal:nth-child(4){animation-delay:.24s}
+.slide.active .reveal:nth-child(5){animation-delay:.32s}
+.slide.active .reveal:nth-child(6){animation-delay:.4s}
+.slide.active .reveal:nth-child(7){animation-delay:.48s}
+.slide.active .reveal:nth-child(8){animation-delay:.56s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:clamp(.8rem,1.25vw,1rem);font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-weight:800;font-size:clamp(1.3rem,2.5vw,2.05rem);line-height:1.18;
+  letter-spacing:-.01em;color:var(--ink)}
+h1 em{color:var(--accent);font-style:normal}
+.rule{width:70px;height:4px;border-radius:99px;background:var(--accent)}
+.stamp{display:inline-block;font-size:clamp(.72rem,1.05vw,.85rem);font-weight:700;
+  color:var(--ink-soft);border:1.5px solid var(--line);border-radius:99px;
+  padding:.14em .7em;background:#fff;letter-spacing:.04em}
+.task{font-size:clamp(1.02rem,1.65vw,1.3rem);line-height:1.5;font-weight:500}
+.task strong{color:var(--accent)}
+.tag{display:inline-block;font-size:clamp(.78rem,1.2vw,.95rem);font-weight:800;
+  letter-spacing:.05em;color:var(--ink-soft);
+  border:1.5px solid var(--line);border-radius:99px;padding:.16em .7em;
+  background:#fff;margin-bottom:.1em;white-space:nowrap}
+.note{font-size:clamp(.88rem,1.3vw,1.02rem);color:var(--ink-soft);font-style:italic;line-height:1.48}
+audio{width:min(460px,92%);height:42px;vertical-align:middle}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(.8rem,1.5vw,1.2rem)}
+.card.tint{background:var(--accent-soft);border-color:#d5e2dd}
+.card.gold{background:var(--gold-soft);border-color:#e8dcb8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.7rem,1.5vw,1.1rem)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.7rem,1.5vw,1.1rem)}
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chip{border:1.5px solid var(--line);border-radius:99px;padding:.26em .8em;
+  font-size:clamp(.92rem,1.5vw,1.2rem);font-weight:600;background:#fff;user-select:none}
+.item{display:flex;gap:.7em;align-items:baseline;padding:.42em 0;
+  border-bottom:1px dashed var(--line);
+  font-size:clamp(1rem,1.7vw,1.32rem);line-height:1.5}
+.item:last-child{border-bottom:none}
+.item .no{font-weight:800;color:var(--accent);min-width:1.4em}
+/* click-to-reveal answers — ANSWERS HIDE, ALWAYS */
+.flip{cursor:pointer;border-radius:8px;transition:background .2s}
+.flip:hover{background:var(--accent-soft)}
+.flip .back{color:var(--accent);opacity:0;transition:opacity .2s;font-weight:700;font-size:.94em;
+  display:inline-block;max-width:0;max-height:1.1em;overflow:hidden;white-space:nowrap;vertical-align:baseline}
+.flip.shown .back{opacity:1;max-width:none;max-height:none;white-space:normal}
+/* a key chip never breaks across a line wrap — it moves whole */
+.back .tq{white-space:nowrap}
+/* the tense colour chips (the standing code; this lesson = past red · cont green · PP purple) */
+.tq{border-radius:8px;padding:.1em .45em;font-weight:700}
+.tq.pres{background:#E1EAF7;border:1.5px solid var(--tblue);color:var(--tblue)}
+.tq.cont{background:#E3F2E5;border:1.5px solid var(--tgreen);color:var(--tgreen)}
+.tq.past{background:#F9E4E1;border:1.5px solid var(--tred);color:var(--tred)}
+.tq.fut{background:#FCF3D5;border:1.5px solid var(--tyellow);color:var(--tyellow)}
+.tq.pp{background:#F1E3F5;border:1.5px solid var(--tpurple);color:var(--tpurple)}
+/* the book's own grammar-focus highlight */
+.hl{background:#E1EAF7;border-radius:4px;padding:0 .18em;font-weight:700;color:#123a7a}
+.hlp{background:#F1E3F5;border-radius:4px;padding:0 .18em;font-weight:700;color:#5b2470}
+.lead-sm{font-size:clamp(.95rem,1.5vw,1.18rem);line-height:1.5;color:#4a463d}
+.lead-sm strong{color:var(--accent)}
+.bigbtn{align-self:flex-start;border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.28em .9em;font-family:'Inter',sans-serif;font-weight:700;
+  font-size:clamp(.85rem,1.3vw,1rem);color:var(--ink-soft);cursor:pointer}
+.bigbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- the chalkboard (the конспект's board moments) ---------- */
+.board-card{background:#1E3A66;border:10px solid #fff;outline:4px solid #A9CCEF;
+  border-radius:18px;padding:clamp(1.2em,4vh,2em) clamp(1.4em,4vw,2.4em);
+  box-shadow:0 20px 50px rgba(30,58,102,.35)}
+.board-line{font-family:'Fredoka',sans-serif;font-weight:500;
+  font-size:clamp(1.25rem,3vw,2.2rem);color:#FDFDF8;line-height:1.5;margin-bottom:.55em}
+.board-line u{text-decoration:none;border-bottom:5px solid #FDFDF8;padding-bottom:.06em}
+.board-line u.tblue{border-bottom-color:#7EB3FF}
+.board-line .tblue{color:#7EB3FF}
+.board-line u.tpurple{border-bottom-color:#D8A8E8}
+.board-line .tpurple{color:#D8A8E8}
+.board-line u.tgreen{border-bottom-color:#8FD8A8}
+.board-line .tgreen{color:#8FD8A8}
+.board-line u.tred{border-bottom-color:#F09A98}
+.board-line .tred{color:#F09A98}
+.board-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 2em;
+  font-family:'Fredoka',sans-serif;font-weight:500;color:#FDFDF8}
+.board-cols .bcol{border-top:4px solid rgba(253,253,248,.55);padding-top:.35em}
+.board-cols .bcol h4{font-size:clamp(1.05rem,2.2vw,1.6rem);letter-spacing:.03em;margin-bottom:.3em}
+
+/* ---------- THE CORNERS V2 — pinned emoji pills ---------- */
+.pill{position:fixed;z-index:150;border:2px solid var(--line);background:rgba(255,255,255,.95);
+  backdrop-filter:blur(8px);color:var(--ink);font-family:'Inter',sans-serif;
+  font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1;
+  padding:.42em .6em;border-radius:99px;cursor:pointer;
+  box-shadow:0 3px 10px rgba(35,39,46,.10);transition:transform .12s,border-color .12s}
+.pill:hover{transform:scale(1.08);border-color:var(--accent)}
+#pardonBtn{top:max(10px,1.6vh);left:max(10px,1.6vw)}
+#annoBtn{top:max(10px,1.6vh);right:max(10px,1.6vw)}
+
+/* ---------- 🙋 Pardon? — the one universal list (top-left popup) ---------- */
+#pq{position:fixed;left:max(10px,1.6vw);top:calc(58px + 1.2vh);z-index:150;width:min(420px,92vw);
+  background:#fff;border:2px solid var(--line);border-radius:16px;padding:.75em .9em .9em;
+  display:none;flex-direction:column;gap:.35em;box-shadow:0 16px 40px rgba(35,39,46,.22)}
+#pq.on{display:flex}
+#pq .pq-head{display:flex;align-items:center;gap:.45em;font-size:.92rem;color:var(--ink-soft);padding:0 .2em .2em}
+#pq .a-sp{flex:1}
+#pq .pq-head button{border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.12em .6em;cursor:pointer;font-family:inherit;font-size:.85rem}
+#pq .pq-head button:hover{border-color:var(--ink-soft)}
+#pq .pqRow{display:flex;align-items:center;gap:.6em;font-size:clamp(1rem,1.9vw,1.2rem);
+  font-weight:600;color:var(--ink);padding:.3em .5em;border-radius:10px;line-height:1.35}
+#pq .pqRow:hover{background:var(--accent-soft)}
+#pq .pqRow .pqE{flex:0 0 1.6em;text-align:center;font-weight:400}
+
+/*ANNO*//*STRIPANNO*//*/ANNO*/
+
+/*TNOTES*//*STRIPTNOTES*//*/TNOTES*/
+
+/* ⛶ read big — fullscreen reading text */
+#fso{position:fixed;inset:0;z-index:190;background:var(--paper);display:none;
+  overflow:auto;padding:6vh 7vw 10vh}
+#fso.open{display:block}
+#fso .fsoinner{max-width:78ch;margin:0 auto;font-size:clamp(1.25rem,2.4vw,1.95rem);
+  line-height:1.65;color:var(--ink)}
+
+@media (max-width:900px){
+  .slide{padding:8vh 5vw 12vh}
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+</style>
+<style>/* THE FILM CUE (standing): Elena films the group for the parents at this slide */
+.filmchip{position:absolute;left:max(12px,1.4vw);bottom:10px;z-index:60;display:inline-flex;align-items:center;gap:.4em;font-weight:700;font-size:clamp(.62rem,.95vw,.8rem);color:#fff;background:#E4572E;padding:.32em .85em;border-radius:99px;box-shadow:0 2px 8px rgba(30,58,102,.25);white-space:nowrap}</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<!-- 1 · COVER + THE PLAN + PREPARE AHEAD -->
+<section class="slide">
+  <div class="eyebrow reveal">Wider World 4 · Second Edition · Unit 1 “You can do it!” · 1.4 Grammar · WW4 (8th grade) — Tue 15.45 Elena / Fri 15.30 Farida</div>
+  <h1 class="reveal">1.4 Grammar — <em>the three past tenses</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal"><strong>Today:</strong> Past Simple, Past Continuous, Present Perfect — and your own challenge story. <!-- ww4-deck-011 · build 01.12 · v1 · master: groups/ww4/lessons/011/ww4-deck-011.html --></p>
+  <p class="tag reveal">BEFORE WE START — today’s order</p>
+  <div class="chips reveal">
+    <span class="chip">1 · homework check — WB p. 9</span>
+    <span class="chip">2 · 1.4 Grammar — three tenses + your story ✍️</span>
+  </div>
+  <div class="card tint reveal">
+    <p class="lead-sm"><strong>Prepare ahead</strong> — 📖 <strong>SB open at p. 16</strong> · 📓 <strong>notebooks out</strong> · 🔊 <strong>sound check</strong>: one track plays from slide 5 · 🌐 <strong>one Wordwall game</strong> (slide 3) · ✏️ <strong>three pencils</strong> today: blue, green, red! · the printed worksheets are optional (the deck carries them).</p>
+  </div>
+</section>
+
+<!-- 2 · CHECK — WB p. 9 (1.3) -->
+<section class="slide">
+  <div class="eyebrow reveal">Before we start · the homework check</div>
+  <h1 class="reveal">WB p. 9 (1.3) — <em>swap and check</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">Swap workbooks with your partner. Check — the keys appear on a click. <span class="note">(Not posted on Friday — if it isn’t done, we do it live from the keys.)</span></p>
+  <div class="grid2 reveal">
+    <div class="card">
+      <p class="lead-sm" style="margin-bottom:.2em"><strong>Ex. 1 — complete the words</strong></p>
+      <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">→</span><span><span class="back">1 new arrival · 2 population · 3 immigrant · 4 face a challenge · 5 translate · 6 explore · 7 migrant · 8 stereotype · 9 miss · 10 support</span></span></div>
+    </div>
+    <div class="card">
+      <p class="lead-sm" style="margin-bottom:.2em"><strong>Ex. 2 — the countries</strong></p>
+      <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">→</span><span><span class="back">Spain, Mexico, China, USA</span></span></div>
+    </div>
+  </div>
+  <div class="card gold reveal"><p class="lead-sm"><strong>Not done?</strong> Fill the gaps live — one pupil one word, the keys stay on the screen.</p></div>
+</section>
+
+<!-- 3 · WARM-UP — THE WORDWALL GAME -->
+<section class="slide" >
+  <div class="eyebrow reveal">Warm-up · revise 1.3 · 4 minutes</div>
+  <h1 class="reveal">Warm-up — <em>the Wordwall game</em></h1>
+  <div class="rule reveal"></div>
+  <div class="card tint reveal">
+    <p class="task">🌐 <strong><a href="https://wordwall.net/resource/107683635" target="_blank">wordwall.net/resource/107683635</a></strong> — read and choose the correct option!</p>
+  </div>
+  <div class="card reveal"><p class="task">One sentence at a time — <strong>answer fast</strong>. The vocabulary from 1.3 comes back.</p></div>
+</section>
+
+<!-- 4 · LEAD-IN — EX. 1 THE CHALLENGE -->
+<section class="slide">
+  <div class="eyebrow reveal">Lead-in · SB p. 16 · ex. 1 · 2 minutes</div>
+  <h1 class="reveal">Your <em>challenge</em> — think about it</h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">💬 <strong>Have you ever had any challenges in life?</strong> What challenges may a teenager face — at school, at home, in life?</p>
+  <div class="card tint reveal">
+    <p class="task">In pairs: <strong>describe a challenge</strong> you have recently faced — what was it? when was it? did you succeed? How did it make you feel?</p>
+    <p class="task" style="margin-top:.4em"><em>“Last month I cycled fifty kilometres to make money for charity. It was hard, but I enjoyed it.”</em> <span class="note">— the book’s model</span></p>
+  </div>
+</section>
+
+<!-- 5 · READING — REACHING THE TOP (the skim + the photo) -->
+<section class="slide">
+  <div class="eyebrow reveal">Reading · the context · 5 minutes</div>
+  <h1 class="reveal">Reaching the top — <em>what was her challenge?</em></h1>
+  <div class="rule reveal"></div>
+  <div class="grid2 reveal">
+    <div style="text-align:center"><img src="data:image/jpeg;base64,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" alt="Poorna Malavath" style="width:min(280px,60%);height:auto;border-radius:12px;border:1px solid var(--line)"></div>
+    <div class="card tint">
+      <p class="lead-sm" style="margin-bottom:.3em"><strong>Books closed — the title:</strong> <em>“Reaching the top.”</em></p>
+      <p class="lead-sm">What might this text be about? What is <strong>“the top”</strong>?</p>
+      <p class="lead-sm" style="margin-top:.5em"><strong>The photo:</strong> describe the girl. 🏔</p>
+    </div>
+  </div>
+  <p class="task reveal">📖 Skim the text (SB p. 16) and answer: <strong>What was Poorna’s challenge?</strong> — <strong>2 minutes</strong>.</p>
+  <audio class="deck reveal" controls preload="none" src="../media/ww4-2e-track-1-10.mp3"></audio>
+  <div class="card reveal"><p class="task"><strong>Her challenge:</strong> <span class="flip" onclick="this.classList.toggle('shown')"><span class="back">→ climbing Mount Everest at the age of thirteen</span></span></p></div>
+</section>
+
+<!-- 6 · THE TEXT — THE THREE-COLOUR HUNT -->
+<section class="slide scroll">
+  <div class="eyebrow reveal">The text · three hunts · blue · green · red pencils</div>
+  <h1 class="reveal">Reaching the top — <em>find the three tenses</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">Underline the sentences: 🔵 <strong>Past Simple — blue pencil</strong> (2 min) · 🟢 <strong>Past Continuous — green pencil</strong> (2 min) · 🔴 <strong>Present Perfect — red pencil</strong> (2 min). How many sentences did you find?</p>
+  <div class="card reveal" style="font-size:clamp(.86rem,1.4vw,1.08rem);line-height:1.55">
+    <p style="font-family:'Fredoka',sans-serif;font-size:1.4em;color:#C0262E;letter-spacing:.04em"><strong>REACHING THE TOP</strong></p>
+    <p>In 2014 thirteen-year-old Indian Poorna Malavath became the youngest girl to climb Mount Everest.</p>
+    <p style="margin-top:.45em">One day some government officials came to Poorna’s village. They were looking for children from poor backgrounds to send on an expedition to Mount Everest. They wanted to show there are no limits for anyone. From 100 children, they chose just two: Poorna and an older boy. They went on an eight-month training programme in the mountains. While they were training, the temperature often fell as low as –35°C and they ate packaged food, which didn’t taste very good. The climb to the top of Mount Everest lasted fifty-two days. It was dangerous, but Poorna didn’t give up. When she reached the top of the world’s highest mountain, she felt happy and proud.</p>
+    <p style="margin-top:.45em">Since then Poorna has become famous. They have even made a film about her life: <em>Poorna: Courage Has No Limit</em>. She hasn’t stopped climbing. So far, she has climbed the highest mountains on six continents. In 2019 she reached the highest peaks in South America, Oceania and Antarctica. She hasn’t climbed Mount Denali, the highest mountain in North America, yet, but that’s her next target. For Poorna, climbing has become her life.</p>
+  </div>
+  <button class="bigbtn reveal" onclick="openFs('fs-text')">⛶ Read big — the whole text</button>
+  <div class="grid2 reveal">
+    <div class="card">
+      <p class="lead-sm" style="margin-bottom:.2em"><strong>The finds:</strong></p>
+      <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no"><span class="tq past">PS</span></span><span>blue pencil <span class="back">→ became · came · wanted · chose · went · fell / ate · lasted · didn’t give up · reached / felt · reached (2019)</span></span></div>
+      <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no"><span class="tq cont">PC</span></span><span>green pencil <span class="back">→ were looking for children · While they were training, …</span></span></div>
+    </div>
+    <div class="card">
+      <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no"><span class="tq pp">PP</span></span><span>red pencil <span class="back">→ has become famous · have even made a film · hasn’t stopped climbing · has climbed … six continents · hasn’t climbed (Mount Denali) yet · has become her life</span></span></div>
+    </div>
+  </div>
+</section>
+<div id="fs-text" style="display:none">
+  <h3>Reaching the top</h3>
+  <div style="font-size:1em;line-height:1.75">
+    <p>In 2014 thirteen-year-old Indian Poorna Malavath became the youngest girl to climb Mount Everest.</p>
+    <p>One day some government officials came to Poorna’s village. They were looking for children from poor backgrounds to send on an expedition to Mount Everest. They wanted to show there are no limits for anyone. From 100 children, they chose just two: Poorna and an older boy. They went on an eight-month training programme in the mountains. While they were training, the temperature often fell as low as –35°C and they ate packaged food, which didn’t taste very good. The climb to the top of Mount Everest lasted fifty-two days. It was dangerous, but Poorna didn’t give up. When she reached the top of the world’s highest mountain, she felt happy and proud.</p>
+    <p>Since then Poorna has become famous. They have even made a film about her life: <em>Poorna: Courage Has No Limit</em>. She hasn’t stopped climbing. So far, she has climbed the highest mountains on six continents. In 2019 she reached the highest peaks in South America, Oceania and Antarctica. She hasn’t climbed Mount Denali, the highest mountain in North America, yet, but that’s her next target. For Poorna, climbing has become her life.</p>
+  </div>
+</div>
+
+<!-- 7 · THE BOARD — PS vs PP + THE RULE -->
+<section class="slide scroll">
+  <div class="eyebrow reveal">On the board · Past Simple vs Present Perfect</div>
+  <h1 class="reveal">Won in 2020 — <em>or won since 2020?</em></h1>
+  <div class="rule reveal"></div>
+  <div class="board-card reveal">
+    <p class="board-line">I <span class="tred"><u>won</u></span> a competition in 2020.</p>
+    <p class="board-line">I’<span class="tpurple"><u>ve won</u></span> 5 competitions <span class="tpurple">since</span> 2020.</p>
+  </div>
+  <div class="card reveal">
+    <div class="item"><span class="no"><span class="tq past">PS</span></span><span><strong>form:</strong> V2 / -ed (won — irregular!) · <strong>meaning:</strong> a finished action in a finished time · <strong>words:</strong> yesterday · last summer · in 2014 · ago · when</span></div>
+    <div class="item"><span class="no"><span class="tq pp">PP</span></span><span><strong>form:</strong> have/has + V3 · <strong>meaning:</strong> the result NOW; experience · <strong>words:</strong> just · already · yet · ever · never · since · for · so far</span></div>
+  </div>
+  <div class="card tint reveal"><p class="lead-sm">Elicit the negatives and the questions: <em>I didn’t win … / Did you win …? · I haven’t won … / Have you won …?</em> — then complete the Rule table together.</p></div>
+</section>
+
+<!-- 8 · THE BOARD — PAST CONTINUOUS + THE RULE -->
+<section class="slide">
+  <div class="eyebrow reveal">On the board · Past Continuous</div>
+  <h1 class="reveal">While they <em>were training</em>…</h1>
+  <div class="rule reveal"></div>
+  <div class="board-card reveal">
+    <p class="board-line"><span class="tgreen"><u>While they were training</u></span>, the temperature <span class="tred"><u>fell</u></span> as low as –35°C.</p>
+  </div>
+  <div class="card reveal">
+    <div class="item"><span class="no"><span class="tq cont">PC</span></span><span><strong>form:</strong> was/were + V-ing · <strong>meaning:</strong> the LONGER background action — interrupted by a shorter one (Past Simple!) · <strong>words:</strong> while · when · at 3 o’clock yesterday</span></div>
+    <div class="item"><span class="no">− ?</span><span>Elicit them: <em>They weren’t training … · Were they training …?</em></span></div>
+  </div>
+  <div class="card tint reveal"><p class="lead-sm"><strong>The ‘watch’ sentences</strong> (the Rule sheet): <em>I was watching · He was watching · She was watching · We were watching · You were watching · They were watching</em> — say them now, <strong>write them at home</strong> ✍️</p></div>
+</section>
+
+<!-- 9 · THE CARDS — TEST (PS / PP) -->
+<section class="slide">
+  <div class="eyebrow reveal">Test · the cards · Past Simple or Present Perfect · 4 minutes</div>
+  <h1 class="reveal">The cards — <em>which tense?</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">Fill in the sentences with <strong>Past Simple or Present Perfect</strong>. Alone — <strong>4 minutes</strong>. Check in pairs first: <em>have you got the same answers?</em></p>
+  <div class="card reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span>I ________ (see) this film twice. <span class="back">→ <span class="tq pp">have seen</span></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span>She ________ (go) to Sochi last summer. <span class="back">→ <span class="tq past">went</span></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span>________ you ever ________ (be) to London? <span class="back">→ <span class="tq pp">Have … been</span></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span>They ________ (move) to New Park in 2014. <span class="back">→ <span class="tq past">moved</span></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">5</span><span>I ________ (not/finish) my project yet. <span class="back">→ <span class="tq pp">haven’t finished</span></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">6</span><span>He ________ (come) an hour ago. <span class="back">→ <span class="tq past">came</span></span></span></div>
+  </div>
+  <p class="note reveal">For every answer — WHY? Explain the grammar form.</p>
+</section>
+
+<!-- 10 · WORKSHEET 'COMPLETE' -->
+<section class="slide">
+  <div class="eyebrow reveal">Worksheet ‘Complete’ · three tenses · 4 minutes</div>
+  <h1 class="reveal">Complete — <em>which grammar? why?</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">Fill in the gaps with the correct grammar form — <strong>Past Simple, Past Continuous or Present Perfect</strong>. Alone — <strong>4 minutes</strong>. Pairs first, then together — <strong>explain WHY</strong>.</p>
+  <div class="card reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span>While they ________ (train), the temperature fell to –30°C. <span class="back">→ <span class="tq cont">were training</span> <span class="note">(the longer background)</span></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span>I ________ (just/finish) my project. <span class="back">→ <span class="tq pp">have just finished</span></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span>She ________ (not/put) off the meeting yesterday. <span class="back">→ <span class="tq past">didn’t put off</span></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span>________ you ever ________ (be) to the mountains? <span class="back">→ <span class="tq pp">Have … ever been</span></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">5</span><span>At 6 p.m. yesterday we ________ (watch) a film. <span class="back">→ <span class="tq cont">were watching</span></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">6</span><span>He ________ (reach) the top in 2019. <span class="back">→ <span class="tq past">reached</span></span></span></div>
+  </div>
+</section>
+
+<!-- 11 · 'COMPLETE THE SENTENCES' — YOUR IDEAS -->
+<section class="slide">
+  <div class="eyebrow reveal">Worksheet ‘Complete the sentences’ · pairs · 5 minutes</div>
+  <h1 class="reveal">One part mine — <em>one part yours!</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">Take <strong>one part</strong> of a sentence from the ‘Complete’ exercise — <strong>replace the other part with your ideas</strong>. Keep the <strong>same grammar</strong>! In pairs — <strong>5 minutes</strong>.</p>
+  <div class="card tint reveal">
+    <p class="lead-sm"><strong>The demo:</strong> <em>While I was walking to school, I saw a rainbow.</em> — the part from the exercise: <em>While I was walking to school…</em> · my idea: <em>I saw a rainbow.</em> · the grammar: the same! 🎯</p>
+  </div>
+  <p class="note reveal">Say your sentences aloud — as many as you can in five minutes.</p>
+</section>
+
+<!-- 12 · TEST — TIC-TAC-TOE + THE FILM CUE -->
+<section class="slide">
+  <div class="eyebrow reveal">Test · Tic-tac-toe · pairs · 6 minutes</div>
+  <h1 class="reveal">Tic-tac-toe — <em>complete, ask, answer!</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">In pairs: complete a question with the <strong>correct grammar form</strong>, ask your partner — they give a <strong>full answer</strong>. Win the cell! Three in a line = 🏆</p>
+  <div class="grid3 reveal">
+    <div class="card flip" onclick="this.classList.toggle('shown')"><p class="task">What ________ (you/do) at 8 p.m. last night? <span class="back">→ were you doing</span></p></div>
+    <div class="card flip" onclick="this.classList.toggle('shown')"><p class="task">________ (you/ever/eat) packaged food? <span class="back">→ Have you ever eaten</span></p></div>
+    <div class="card flip" onclick="this.classList.toggle('shown')"><p class="task">Where ________ (you/go) last summer? <span class="back">→ did you go</span></p></div>
+    <div class="card flip" onclick="this.classList.toggle('shown')"><p class="task">How long ________ (you/live) in your home? <span class="back">→ have you lived</span></p></div>
+    <div class="card flip" onclick="this.classList.toggle('shown')"><p class="task">What ________ (your parents/do) when you got home? <span class="back">→ were your parents doing</span></p></div>
+    <div class="card flip" onclick="this.classList.toggle('shown')"><p class="task">________ (you/ever/win) a competition? <span class="back">→ Have you ever won</span></p></div>
+    <div class="card flip" onclick="this.classList.toggle('shown')"><p class="task">When ________ (you/last/fail) a test? <span class="back">→ did you last fail</span></p></div>
+    <div class="card flip" onclick="this.classList.toggle('shown')"><p class="task">What ________ (you/do) last weekend? <span class="back">→ did you do</span></p></div>
+    <div class="card flip" onclick="this.classList.toggle('shown')"><p class="task">How many mountains ________ (you/climb)? <span class="back">→ have you climbed</span></p></div>
+  </div>
+  <p class="note reveal">Full answers! If you have time — tell the class about your partner (SB p. 126, ex. 3).</p>
+  <div class="filmchip" title="Lights, camera, action — film 30–60 s of the group for the parents; the clip goes to Miss Alyona">🎬 Lights, camera, action!</div>
+</section>
+
+<!-- 13 · PRODUCTION — THE STORY + THE CHECKLIST -->
+<section class="slide scroll">
+  <div class="eyebrow reveal">Production · Writing · your challenge story · 10 minutes</div>
+  <h1 class="reveal">Your challenge — <em>the story</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">✍️ Write a <strong>short story about a challenge</strong> — yours, or an imaginary one: the problems you solved, the difficulties you overcame, <strong>who and what helped</strong>, <strong>how you felt</strong>, and what it has resulted in. <strong>10 minutes</strong>.</p>
+  <div class="card reveal">
+    <p class="lead-sm" style="margin-bottom:.3em"><strong>The Checklist — before you finish, check:</strong></p>
+    <div class="item"><span class="no">1</span><span>The <strong>challenge</strong> — what was it? (real or imaginary)</span></div>
+    <div class="item"><span class="no">2</span><span>The <strong>problems</strong> — what did you solve? What did you overcome?</span></div>
+    <div class="item"><span class="no">3</span><span>The <strong>helpers</strong> — who and what helped you succeed?</span></div>
+    <div class="item"><span class="no">4</span><span>The <strong>feelings</strong> — the emotion adjectives! <em>(anxious, delighted, upset…)</em></span></div>
+    <div class="item"><span class="no">5</span><span>The <strong>result</strong> — what has it changed? <span class="tq pp">(Present Perfect!)</span></span></div>
+    <div class="item"><span class="no">6</span><span>The <strong>grammar</strong> — Past Simple + Past Continuous + Present Perfect</span></div>
+  </div>
+  <div class="card gold reveal"><p class="lead-sm"><strong>Then — peer-check:</strong> read your partner’s story, and report to the class about <strong>their challenge in 3 sentences</strong>.</p></div>
+</section>
+
+<!-- 14 · WRAP-UP + HOMEWORK -->
+<section class="slide">
+  <div class="eyebrow reveal">Wrap-up · 3 minutes + homework</div>
+  <h1 class="reveal">One <em>highlight</em> — then homework</h1>
+  <div class="rule reveal"></div>
+  <div class="card tint reveal">
+    <p class="task">💬 Name <strong>1 highlight</strong>: did you learn something new about <span class="tq past">Past Simple</span>, <span class="tq cont">Past Continuous</span> or <span class="tq pp">Present Perfect</span>? What is it? Why is it new for you?</p>
+  </div>
+  <div class="card reveal">
+    <p class="task">✍️ <strong>Homework:</strong></p>
+    <div class="item"><span class="no">1</span><span><strong>WB p. 10</strong> (1.4 Grammar)</span></div>
+    <div class="item"><span class="no">2</span><span>The <strong>‘Rule’ sheet</strong> — write the <strong>Past Continuous</strong> form of the verbs (the ‘watch’ sentences)</span></div>
+  </div>
+  <div class="card tint reveal"><p class="lead-sm">Next time — <strong>1.5</strong> (SB p. 17): the adjectives and the workshop reading. 📚</p></div>
+</section>
+
+<div id="nav">
+  <button id="prev" aria-label="previous">‹</button><span id="counter">1 / 14</span>
+  <button id="next" aria-label="next">›</button><button id="fs" aria-label="fullscreen">⛶</button>
+</div>
+
+<!-- pinned pills — THE CORNERS V2: 🙋 top-left · ✍️ top-right · 🗒 bottom-centre -->
+<button id="pardonBtn" class="pill" title="Pardon? — class phrases (P)">🙋</button>
+<!--TNOTES--><!--/TNOTES-->
+
+<!--TNOTES--><!--/TNOTES-->
+
+<!-- 🙋 Pardon? — the one universal list -->
+<div id="pq">
+  <div class="pq-head"><span>say it in class</span><span class="a-sp"></span>
+    <button id="pqX" title="close (Esc / P)">✕</button></div>
+  <div class="pqRow"><span class="pqE">🙋</span>Pardon?</div>
+  <div class="pqRow"><span class="pqE">❓</span>What does <b>___</b> mean?</div>
+  <div class="pqRow"><span class="pqE">🆘</span>Can you help me?</div>
+  <div class="pqRow"><span class="pqE">🔁</span>Can you repeat, please?</div>
+  <div class="pqRow"><span class="pqE">🇬🇧</span>How do you say <b>___</b> in English?</div>
+  <div class="pqRow"><span class="pqE">🤷</span>I don't understand.</div>
+</div>
+
+<!--ANNO--><!--/ANNO-->
+
+<!-- ⛶ read big -->
+<div id="fso" onclick="this.classList.remove('open')"><div class="fsoinner" id="fsoinner"></div></div>
+
+<script>
+const CH='ww4-u1-l4';
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const bar=document.getElementById('bar'),cnt=document.getElementById('counter'),
+prev=document.getElementById('prev'),next=document.getElementById('next');
+function go(n){
+  if(n<0||n>=slides.length)return;
+  document.querySelectorAll('audio,video').forEach(a=>{try{a.pause()}catch(e){}});
+  slides[i].classList.remove('active');
+  if(n>i)slides[i].classList.add('prev');
+  i=n;const s=slides[i];s.classList.remove('prev');s.classList.add('active');
+  bar.style.width=((i+1)/slides.length*100)+'%';
+  cnt.textContent=(i+1)+' / '+slides.length;
+  history.replaceState(null,'','#'+(i+1));
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+  if(typeof annoFill==='function'&&document.getElementById('anno').classList.contains('on')){annoIdx=n;annoFill()}
+}
+prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+
+/* ---------- ⛶ read big ---------- */
+function openFs(id){document.getElementById('fsoinner').innerHTML=document.getElementById(id).innerHTML;
+  document.getElementById('fso').classList.add('open');}
+
+/* ---------- 🙋 Pardon? (top-left pill, key P) — the one universal list ---------- */
+const pqPanel=document.getElementById('pq');
+function pqToggle(open){pqPanel.classList.toggle('on',open);
+  if(open){const a=document.getElementById('anno');if(a)a.classList.remove('on')}}
+function pqEsc(){if(pqPanel.classList.contains('on')){pqPanel.classList.remove('on');return true}return false}
+document.getElementById('pardonBtn').onclick=()=>pqToggle(!pqPanel.classList.contains('on'));
+document.getElementById('pqX').onclick=()=>pqToggle(false);
+
+/* ---------- keys (the guard first: ⌘/Ctrl/Alt never triggers deck keys) ---------- */
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.metaKey||e.ctrlKey||e.altKey) return; /* ⌘C / Ctrl+C copy must work */
+  if(e.key==='Escape'){
+    if(typeof annoEsc==='function'&&annoEsc())return;
+    if(pqEsc())return;
+    if(typeof notesEsc==='function'&&notesEsc())return;
+    document.getElementById('fso').classList.remove('open');return}
+  if(document.getElementById('fso').classList.contains('open')){
+    if(e.key==='Escape')document.getElementById('fso').classList.remove('open');
+    return}
+  if((e.key==='t'||e.key==='T'||e.key==='е'||e.key==='Е')&&typeof toggleNotes==='function'){e.preventDefault();toggleNotes();return}
+  if((e.key==='p'||e.key==='P'||e.key==='з'||e.key==='З')){e.preventDefault();pqToggle(!pqPanel.classList.contains('on'));return}
+  if(pqPanel.classList.contains('on'))return; /* the list is open — other keys sleep */
+  /* MEDIA key-guard: SPACE pauses a playing track or video instead of flipping */
+  if(e.key===' '){
+    const playing=[...document.querySelectorAll('audio,video')].find(a=>!a.paused);
+    if(playing){playing.pause();return;}
+  }
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key))go(i+1);
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))go(i-1);
+  if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);
+  if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+});
+
+/*TNOTES*//*STRIPTNOTES*//*/TNOTES*/
+
+/*ANNO*//*STRIPANNO*//*/ANNO*/
+
+/* ---------- wheel/touch: a .scroll slide scrolls, never flips ---------- */
+let wt=0;document.addEventListener('wheel',e=>{
+  if(document.getElementById('fso').classList.contains('open'))return;
+  if(e.target.closest('.slide')&&e.target.closest('.slide').classList.contains('scroll'))return;
+  const t=Date.now();if(t-wt<650||Math.abs(e.deltaY)<25)return;wt=t;go(i+(e.deltaY>0?1:-1));
+},{passive:true});
+let tx=0,ty=0;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1));},{passive:true});
+
+/* ---------- boot: deep link #n ---------- */
+const h=parseInt(location.hash.slice(1));
+go(!isNaN(h)&&h>=1&&h<=slides.length?h-1:0);
+
+/* ---------- ready-chime (http/https: chime + reload on save) ---------- */
+(function(){
+  if(!/^https?:$/.test(location.protocol))return;
+  let last=null,ctx=null;
+  const unlock=()=>{try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==='suspended')ctx.resume();
+  }catch(e){}};
+  addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
+  function chime(){try{unlock();if(!ctx)return;const t=ctx.currentTime;
+    [880,1174.7].forEach((f,n)=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0,t+n*.18);
+      g.gain.linearRampToValueAtTime(.4,t+n*.18+.02);
+      g.gain.exponentialRampToValueAtTime(.001,t+n*.18+.9);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(t+n*.18);o.stop(t+n*.18+1);
+    });
+  }catch(e){}}
+  function poll(){
+    fetch(location.href,{method:'HEAD',cache:'no-store'}).then(r=>{
+      const m=r.headers.get('last-modified');
+      if(!m)return;
+      if(last===null){last=m;return}
+      if(m!==last){last=m;chime();setTimeout(()=>location.reload(),700)}
+    }).catch(()=>{});
+  }
+  poll();setInterval(poll,1500);
+})();
+</script>
+</body>
+</html>
