@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natalya's homework · pronouns from Murphy · the cartoon, again · your sentences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#23272E; --ink-soft:#8B8578; --line:#E4E0D6;
+  --accent:#14655A; --accent-soft:#EDF3F0;
+  --gold:#8a6d1d; --gold-soft:#F6EFDC;
+  --blue:#1F5FA8; --blue-soft:#E8F0FA;
+  --rust:#A2402F; --rust-soft:#F7EAE6;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#EFECE5;
+  padding:4vh 4vw;display:flex;justify-content:center}
+.page{background:var(--paper);border-radius:18px;max-width:780px;width:100%;
+  padding:clamp(1.4rem,4vw,3rem);display:flex;flex-direction:column;gap:1.4rem}
+h1{font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.15;letter-spacing:-.01em}
+h1 em{color:var(--accent);font-style:normal}
+.rule{width:70px;height:4px;border-radius:99px;background:var(--accent);margin:.5em 0 .2em}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(.9rem,2vw,1.4rem)}
+.step .no{display:inline-flex;width:2em;height:2em;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:800;align-items:center;
+  justify-content:center;margin-bottom:.5em}
+.step.rust .no{background:var(--rust)} .step.blue .no{background:var(--blue)}
+.step.gold .no{background:var(--gold)}
+.step p{font-size:clamp(1.02rem,2.1vw,1.3rem);line-height:1.55;margin:.25em 0}
+.step p.how{color:var(--ink-soft);font-style:italic;font-size:clamp(.9rem,1.8vw,1.05rem)}
+.dchip{float:right;border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.3em .85em;font-family:'Inter',sans-serif;font-weight:700;
+  font-size:clamp(.75rem,1.5vw,.92rem);color:var(--ink-soft);cursor:pointer;
+  transition:all .15s;margin:0 0 .4em .6em}
+.dchip:hover{border-color:var(--accent);color:var(--accent)}
+.dchip.done{background:var(--accent);border-color:var(--accent);color:#fff}
+#send-btn{border:none;border-radius:14px;padding:.7em 1.6em;background:var(--accent);color:#fff;
+  font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1rem,2vw,1.25rem);
+  cursor:pointer;margin-top:.5em}
+#send-btn:hover{transform:scale(1.03)}
+#send-btn[disabled]{opacity:.75;cursor:default;transform:none}
+details{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);
+  margin-top:.7em;overflow:hidden}
+details summary{cursor:pointer;padding:.5em .9em;font-weight:700;color:var(--ink-soft);
+  font-size:clamp(.9rem,1.8vw,1.05rem);list-style:none}
+details summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+details summary:hover{color:var(--ink)}
+details .body{padding:.4em .95em .8em;border-top:1px dashed var(--line);
+  font-size:clamp(1rem,2vw,1.22rem);line-height:1.55}
+details .body b{color:var(--accent)}
+details .body .ru{color:var(--rust);font-weight:700}
+.who{padding:.28em 0;border-bottom:1px dashed var(--line)}
+.who:last-child{border-bottom:none}
+.who b{color:var(--blue)}
+.vlink{font-size:clamp(.9rem,1.8vw,1.05rem)}
+.model{background:var(--blue-soft);border:1px solid #cfdff0;border-radius:12px;
+  padding:.7em .9em;font-size:clamp(1.02rem,2vw,1.25rem);line-height:1.7;margin:.5em 0}
+.model b{color:var(--rust)}
+.bonus{background:var(--gold-soft);border:1px solid #e8dcb8;border-radius:12px;
+  padding:.6em .9em;font-size:clamp(.98rem,1.95vw,1.2rem);line-height:1.55}
+.closing{background:var(--gold-soft);border:1px solid #e8dcb8;border-radius:var(--radius);
+  padding:1em 1.4em;font-size:clamp(1.02rem,2.1vw,1.3rem);line-height:1.55}
+a{color:var(--blue);font-weight:600}
+/* the cartoon, on the page */
+video{width:100%;border-radius:12px;background:#000;display:block;margin-top:.4em}
+/* the six phrase cards — tap a phrase, the meaning opens */
+.pcard{background:#fff}
+.pcard summary{display:flex;align-items:center;gap:.6em;list-style:none;color:var(--ink);
+  font-size:clamp(1.05rem,2.1vw,1.3rem);padding:.55em .9em}
+.pcard summary::before{content:none}
+.pcard summary .pn{display:inline-flex;width:1.7em;height:1.7em;border-radius:50%;
+  background:var(--gold);color:#fff;font-weight:800;align-items:center;
+  justify-content:center;font-size:.8em;flex:0 0 auto}
+.pcard summary .ptap{margin-left:auto;font-size:.72em;font-weight:700;color:var(--ink-soft);
+  border:1.5px solid var(--line);border-radius:99px;padding:.15em .7em;white-space:nowrap}
+.pcard[open] summary{border-bottom:1px dashed var(--line)}
+.pcard[open] summary .ptap{display:none}
+.pcard .body{padding:.6em .95em .8em;font-size:clamp(1rem,2vw,1.22rem);line-height:1.55}
+.pline{font-style:italic;color:#4a463d;margin:.1em 0 .35em}
+.pline b{color:var(--rust);font-style:normal}
+.meaning{font-weight:700;color:var(--accent)}
+.pex{color:#3d382f;margin:.35em 0 .1em}
+.pex b{color:var(--accent)}
+.fun{margin:.35em 0 .1em}
+.fun b{color:var(--gold)}
+details.rud{margin:.35em 0 .1em;border:none;background:none;overflow:visible}
+details.rud summary{padding:.15em 0;font-size:.85em}
+details.rud .body{border-top:none;padding:.1em 0}
+details.rud .body .ru{font-weight:700}
+/* the tiny check — one try each, the answer shows at once */
+.qx{padding:.5em 0;border-bottom:1px dashed var(--line)}
+.qx:last-of-type{border-bottom:none}
+.qno{font-weight:800;color:var(--rust);min-width:1.4em;display:inline-block}
+.qxt{font-size:clamp(1rem,2vw,1.25rem);line-height:1.5}
+.qopts{display:flex;flex-wrap:wrap;gap:.45em;margin:.45em 0 .1em}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.55em .95em;min-height:44px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;
+  font-size:clamp(.95rem,1.9vw,1.15rem);color:var(--ink);transition:all .15s;text-align:left}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.reveal{border-color:var(--accent);color:var(--accent);border-style:dashed}
+.opt.no{background:var(--rust-soft);border-color:var(--rust);color:var(--rust);
+  text-decoration:line-through}
+.opt.fade{opacity:.35}
+.qx.done .opt{cursor:default}
+.qwhy{display:none;margin:.35em 0 .1em;font-size:clamp(.92rem,1.7vw,1.1rem);
+  color:var(--ink-soft);line-height:1.45}
+.qwhy.on{display:block}
+.qwhy b{color:var(--accent)}
+.score{margin-top:.6em;font-weight:800;color:var(--ink-soft);
+  font-size:clamp(1rem,2vw,1.2rem)}
+.score.win{color:var(--accent)}
+.again{display:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.4em 1em;font-family:'Inter',sans-serif;font-weight:700;
+  font-size:clamp(.9rem,1.8vw,1.05rem);color:var(--ink-soft);cursor:pointer;margin-top:.4em}
+.again.show{display:inline-block}
+.again:hover{border-color:var(--accent);color:var(--accent)}
+#met-line{font-weight:800;color:var(--gold);font-style:normal}
+.sent{padding:.5em 0;border-bottom:1px dashed var(--line);font-size:clamp(1.02rem,2.1vw,1.3rem)}
+.sent:last-child{border-bottom:none}
+.item{padding:.35em 0;border-bottom:1px dashed var(--line);font-size:clamp(1rem,2vw,1.22rem);line-height:1.55}
+.item:last-child{border-bottom:none}
+.wrow{padding:.5em 0;border-bottom:1px dashed var(--line)}
+.wrow:last-child{border-bottom:none}
+.wrow .ru{font-weight:700}
+.gin{border:none;border-bottom:2px solid var(--line);background:var(--gold-soft);
+  font-family:'Inter',sans-serif;font-weight:600;font-size:1em;color:var(--ink);
+  padding:.05em .45em;width:6em;border-radius:.4em .4em 0 0;transition:all .15s}
+.gin:focus{outline:none;border-bottom-color:var(--accent);background:#fff}
+.gin.lt{width:3.2em;text-align:center}
+.model{background:var(--blue-soft);border:1px solid #cfdff0;border-radius:12px;
+  padding:.7em .9em;font-size:clamp(1.02rem,2vw,1.25rem);line-height:1.7;margin:.5em 0}
+.model b{color:var(--rust)}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<div>
+  <h1>Pronouns, <em>the cartoon — again</em></h1>
+  <div class="rule"></div>
+  <p style="margin-top:.6em;color:var(--ink-soft);font-weight:600">Homework for our next lesson ·
+  the pronouns from Murphy (the units 82–83) · the cartoon, one more time · your sentences, corrected</p>
+</div>
+  <p style="margin-top:.6em;color:var(--ink-soft);font-weight:600">Homework · light: a cartoon, six phrases and one sentence</p>
+</div>
+
+<div class="step blue">
+  <button class="dchip" data-k="job1" type="button">done</button>
+  <span class="no">1</span>
+  <p><strong>🔧 The pronouns — from Murphy, the units 82–83.</strong></p>
+  <p class="how">Your family — he, she, his, her. Type the pronoun. The key opens behind the click.</p>
+  <div class="sent">1 · My husband takes care of our family. <input class="gin lt" data-k="p1" autocomplete="off" spellcheck="false"> never forgets the dates.</div>
+  <details><summary>check</summary><div class="body">→ <b>He</b> never forgets the dates. — my husband = he.</div></details>
+  <div class="sent">2 · My mom's doctor opened the referral. <input class="gin lt" data-k="p2" autocomplete="off" spellcheck="false"> said the tests are fine.</div>
+  <details><summary>check</summary><div class="body">→ <b>She</b> said the tests are fine. — my mom's doctor = she (a woman).</div></details>
+  <div class="sent">3 · This is Stefan. <input class="gin lt" data-k="p3" autocomplete="off" spellcheck="false"> entered college last year.</div>
+  <details><summary>check</summary><div class="body">→ <b>He</b> entered college last year. — Stefan = he.</div></details>
+  <div class="sent">4 · Маруся loves <input class="gin lt" data-k="p4" autocomplete="off" spellcheck="false"> phone.</div>
+  <details><summary>check</summary><div class="body">→ Маруся loves <b>her</b> phone. — her + the thing (the possessive adjective). Murphy 83.</div></details>
+  <div class="sent">5 · My husband drives. <input class="gin lt" data-k="p5" autocomplete="off" spellcheck="false"> car is old.</div>
+  <details><summary>check</summary><div class="body">→ <b>His</b> car is old. — his + the thing (the possessive adjective).</div></details>
+  <div class="sent">6 · My mom is a doctor. <input class="gin lt" data-k="p6" autocomplete="off" spellcheck="false"> referral helped us.</div>
+  <details><summary>check</summary><div class="body">→ <b>Her</b> referral helped us. — her + the thing.</div></details>
+  <p class="how">The Murphy: the units 82–83 — myself/yourself/himself/herself · a friend of mine, my own house.</p>
+</div>
+
+<div class="step gold">
+  <button class="dchip" data-k="job2" type="button">done</button>
+  <span class="no">2</span>
+  <p><strong>🎬 The cartoon — one more time. The same cartoon.</strong></p>
+  <p class="how">Not a new one yet: the six phrases are half-yours — the cartoon is where they live.
+  Watch the episode again and:</p>
+  <div class="item">① catch the <strong>six phrases</strong> in the characters' mouths (the seconds if you can);</div>
+  <div class="item">② hunt <strong>two NEW phrases</strong> you want to steal — write them down.</div>
+  <p><strong>✍️ Bring the two new phrases</strong> to the lesson — or send them to Miss Elena.</p>
+</div>
+
+<div class="step rust">
+  <button class="dchip" data-k="job3" type="button">done</button>
+  <span class="no">3</span>
+  <p><strong>🪞 Your own sentences — correct them.</strong></p>
+  <p class="how">From your homework last month — your words, your fixes. Say your fix aloud, then open.</p>
+  <div class="sent">“<b>Despite of</b> my husband's behavior in these days… <b>he is not a bad husband</b>.”
+    <details><summary>the fix</summary><div class="body">→ <b>Despite</b> my husband's behavior these days… he is not a bad husband. — despite, no of. (in spite of = the two-word version.)</div></details></div>
+  <div class="sent">“<b>He's not young to laugh</b> at midnight.” — about Stefan's father, laughing at cartoons.
+    <details><summary>the fix</summary><div class="body">→ He's <b>too old to be laughing</b> at midnight. — too + adjective + to.</div></details></div>
+  <div class="sent">“It was <b>boring weekend</b>.”
+    <details><summary>the fix</summary><div class="body">→ It was <b>a boring weekend</b>. — the article: a boring weekend.</div></details></div>
+  <div class="sent">“My husband gave me <b>a lack of chance</b> to stand up.”
+    <details><summary>the fix</summary><div class="body">→ My husband <b>didn't give me a chance</b> to stand up. — a lack of needs a noun; here the simple negative is stronger.</div></details></div>
+</div>
+
+<div class="step">
+  <button class="dchip" data-k="job4" type="button">done</button>
+  <span class="no">4</span>
+  <p><strong>🔑 The words and expressions you wanted — study them.</strong></p>
+  <div class="wrow"><span class="ru">справиться с эмоциями</span>
+    <details><summary>check</summary><div class="body">→ <b>to cope with my emotions</b>. <i>It's hard to cope with my emotions.</i></div></details></div>
+  <div class="wrow"><span class="ru">больное горло</span>
+    <details><summary>check</summary><div class="body">→ <b>a sore throat</b>. <i>I have a sore throat.</i></div></details></div>
+  <div class="wrow"><span class="ru">выздороветь</span>
+    <details><summary>check</summary><div class="body">→ <b>to recover</b>. <i>He needs time to recover.</i></div></details></div>
+  <div class="wrow"><span class="ru">поддержать</span>
+    <details><summary>check</summary><div class="body">→ <b>to support</b>. <i>My family supports me.</i></div></details></div>
+  <div class="wrow"><span class="ru">привыкнуть</span>
+    <details><summary>check</summary><div class="body">→ <b>to get used to</b>. <i>I got used to studying and working at the same time.</i></div></details></div>
+  <div class="wrow"><span class="ru">направление (к врачу, на анализ, на УЗИ)</span>
+    <details><summary>check</summary><div class="body">→ <b>a referral</b>. <i>The doctor gave me a referral for the tests.</i></div></details></div>
+  <div class="wrow"><span class="ru">климакс</span>
+    <details><summary>check</summary><div class="body">→ <b>the menopause</b> — NOT “climax” (climax = кульминация, the peak of a story).</div></details></div>
+  <div class="wrow"><span class="ru">горные лыжи / беговые лыжи</span>
+    <details><summary>check</summary><div class="body">→ <b>skiing</b> (the mountains) · <b>cross-country skiing</b> — your discovery!</div></details></div>
+  <p class="how">Five of them — in YOUR sentences. Written, brought to the lesson.</p>
+</div>
+
+<div class="step" style="border-top:4px solid var(--accent)">
+  <p><strong>📮 Your progress — one button for Miss Elena.</strong></p>
+  <p class="how">Tick <em>done</em> on each job as you finish it. Then press the button —
+  Miss Elena sees what is done and what is still waiting, before the lesson.</p>
+  <p id="rep-line" style="font-weight:700;color:var(--accent)"></p>
+  <button id="send-btn" type="button">📤 Send my progress</button>
+</div>
+
+<div class="closing">🧠 The stative verbs live in <em>every sentence you say</em> —
+five of them, your life, written down — and the cartoon for the beautiful phrases.
+One sentence — and that's all.</div>
+
+</div>
+
+<script>
+/* ── the done chips + the progress send (the standing shape). */
+(function(){
+"use strict";
+var NAMES={job1:'1 · the pronouns — he, she, his, her (the six typed)',
+ job2:'2 · the cartoon — one more time, two new phrases hunted',
+ job3:'3 · your own sentences — four, corrected',
+ job4:'4 · the words you wanted — five, in your sentences'};
+var TOTAL=5,QTOTAL=6;
+var DONE={};
+try{DONE=JSON.parse(localStorage.getItem('natalya-hw-011-done')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('natalya-hw-011-done',JSON.stringify(DONE))}catch(e){}report()}
+document.querySelectorAll('.dchip').forEach(function(ch){
+  var k=ch.dataset.k;
+  if(DONE[k]){ch.classList.add('done');ch.textContent='✓ done'}
+  ch.addEventListener('click',function(){
+    DONE[k]=!DONE[k];
+    ch.classList.toggle('done',!!DONE[k]);
+    ch.textContent=DONE[k]?'✓ done':'done';
+    save();
+  });
+});
+function state(){
+  return Object.keys(NAMES).reduce(function(acc,k){
+    (DONE[k]?acc.done:acc.yet).push(k);return acc;
+  },{done:[],yet:[]});
+}
+function qxScore(){
+  var ids=Object.keys(qxState),ok=0,miss=[];
+  ids.forEach(function(qid){var st=qxState[qid];if(st.v==='ok')ok++;else miss.push(qid)});
+  return {n:ids.length,ok:ok,miss:miss};
+}
+function report(){
+  var s=state();
+  document.getElementById('rep-line').textContent=s.done.length
+    ?'Ticked '+s.done.length+' of '+TOTAL+' — '+s.done.map(function(k){return NAMES[k]}).join(' · ')
+    :'Tick «done» on each job as you finish it!';
+}
+var FORM_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSd7B6GMpuy9fSRl7clE7BGHL43qyxEE2baPO725kN6QlJatjw/formResponse";
+var FORM_ENTRY="entry.1917651123";
+document.getElementById('send-btn').addEventListener('click',function(){
+  var s=state(),q=qxScore();
+  var txt='Natalya · homework 11 · '+new Date().toLocaleDateString('en-GB')
+    +' Done ('+s.done.length+'/'+TOTAL+'):';
+  s.done.forEach(function(k){txt+='\n• '+NAMES[k]});
+  if(s.yet.length){txt+='\nNot yet:';s.yet.forEach(function(k){txt+='\n• '+NAMES[k]})}
+  txt+='\nthe phrases check: '+(q.n?q.ok+'/'+q.n+' right':'not done yet')
+    +(q.miss.length?' (slipped: '+q.miss.join(', ')+')':'');
+  var body=new FormData();
+  body.append(FORM_ENTRY,txt);
+  var btn=document.getElementById('send-btn');
+  btn.disabled=true;btn.textContent='Sending…';
+  fetch(FORM_ACTION,{method:'POST',mode:'no-cors',body:body})
+    .then(function(){btn.textContent='Sent to Elena ✓';report()})
+    .catch(function(){btn.disabled=false;btn.textContent='📤 Send my progress'});
+});
+
+/* ── the phrase cards: the met counter */
+var cards=[].slice.call(document.querySelectorAll('.pcard'));
+function met(){
+  var n=cards.filter(function(c){return c.open}).length;
+  document.getElementById('met-line').textContent=(n===cards.length?'All six met. ':'')+'Met '+n+' of '+cards.length+'.';
+}
+cards.forEach(function(c){c.addEventListener('toggle',met)});
+met();
+
+/* ── the tiny check: one attempt per item, the click checks at once, a miss
+   strikes and reveals the key. Every pick is remembered in this browser. */
+var QXKEY='natalya-hw-010-qx';
+var qxState={};
+try{qxState=JSON.parse(localStorage.getItem(QXKEY)||'{}')}catch(e){qxState={}}
+function qxShuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function qxItem(box){
+  var qid=box.dataset.qid,k=(box.dataset.k||'').split(',').map(Number);
+  var holder=box.querySelector('.qopts')||box;
+  var opts=[].slice.call(holder.querySelectorAll('.opt'));
+  opts.forEach(function(o,i){o.dataset.oi=i});
+  qxShuffle(opts).forEach(function(o){holder.appendChild(o)});
+  var why=box.querySelector('.qwhy');
+  function mark(oi,verdict){
+    opts.forEach(function(o){
+      var i=+o.dataset.oi,good=k.indexOf(i)>=0;
+      if(verdict==='ok')o.classList.add(good?'ok':'fade');
+      else if(i===oi)o.classList.add('no');
+      else if(good)o.classList.add('reveal');
+    });
+    box.classList.add('done');
+    if(why)why.classList.add('on');
+  }
+  opts.forEach(function(o){o.addEventListener('click',function(){
+    if(box.classList.contains('done'))return;
+    var oi=+o.dataset.oi,verdict=k.indexOf(oi)>=0?'ok':'no';
+    mark(oi,verdict);
+    qxState[qid]={pick:o.textContent.trim(),v:verdict};
+    try{localStorage.setItem(QXKEY,JSON.stringify(qxState))}catch(e){}
+    score();
+  })});
+  var st=qxState[qid];
+  if(st){
+    var hit=opts.filter(function(x){return x.textContent.trim()===st.pick})[0];
+    if(hit)mark(+hit.dataset.oi,st.v);
+  }
+}
+function score(){
+  var s=qxScore(),el=document.getElementById('score-line'),ag=document.getElementById('again-btn');
+  if(!s.n){el.textContent='';el.className='score';ag.className='again';return}
+  if(s.n<QTOTAL){el.textContent=s.ok+' right of '+s.n+' answered';el.className='score'}
+  else if(s.ok===QTOTAL){el.textContent='✅ '+QTOTAL+' / '+QTOTAL+' — perfect! The six phrases are yours.';el.className='score win'}
+  else{el.textContent=s.ok+' / '+QTOTAL+' — tap «once more» and try again.';el.className='score'}
+  ag.className=(s.n>=QTOTAL||s.miss.length)?'again show':'again';
+}
+document.getElementById('again-btn').addEventListener('click',function(){
+  qxState={};try{localStorage.removeItem(QXKEY)}catch(e){}
+  [].slice.call(document.querySelectorAll('.qx')).forEach(function(b){
+    b.classList.remove('done');
+    var holder=b.querySelector('.qopts');
+    [].slice.call(holder.querySelectorAll('.opt')).forEach(function(o){o.classList.remove('ok','no','reveal','fade')});
+    qxShuffle([].slice.call(holder.querySelectorAll('.opt'))).forEach(function(o){holder.appendChild(o)});
+    var w=b.querySelector('.qwhy');if(w)w.classList.remove('on');
+  });
+  score();
+});
+[].slice.call(document.querySelectorAll('.qx')).forEach(qxItem);
+score();
+report();
+})();
+</script>
+</body>
+</html>
