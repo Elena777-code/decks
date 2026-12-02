@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reading drill: Short i and Long i</title>
+<!-- Reading drill · Short i and Long i · 5 slides · build 02.12.2026 · v2 · the sound deck
+     · built by build.py in Library/Phonics/reading-drills/short-i-long-i/
+     · the same drill with PICTURES (PICS) and SOUNDS — the approved voice of the pronunciation decks (en-US · rate .8 · pitch 1.05);
+     · Part 3 = the magic-e machine (the e flies in, the picture swaps) — a tap on the word only SAYS it; the wand alone adds the e -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* ---- Minty Fresh — the tokens of the deck spec (requirements/html-presentation-spec.md §2) ---- */
+:root{
+  --mint:#95E1D3; --mint-deep:#5ecbb8; --peach:#FCE38A; --lavender:#C8B6FF; --lavender-deep:#9a7fff;
+  --cream:#FFF8F0; --ink:#2D3436; --ink-soft:#636e72; --pink:#FF8FAB; --white:#ffffff;
+  --shadow:0 10px 30px rgba(45,52,54,.12); --shadow-lg:0 20px 50px rgba(45,52,54,.18); --radius:22px;
+  /* the same three hues, deep enough for a beginner to read on a shared screen
+     (spec §5: consonant = mint, vowel = lavender, the magic e = pink) */
+  --mint-ink:#0b7f70; --lavender-ink:#6f55e8; --pink-ink:#d6337f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+
+#progress-track{position:fixed;top:0;left:0;right:0;height:7px;z-index:100;background:rgba(200,182,255,.25)}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--mint),var(--lavender),var(--pink));
+  transition:width .45s cubic-bezier(.22,1,.36,1)}
+
+#deck{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:calc(4.2vh + 12px) 5vw calc(2.4vh + 84px);overflow:auto;  /* the bottom = the bar's own height, so it never covers a word */
+  opacity:0;transform:translateX(60px) scale(.985);pointer-events:none;
+  transition:opacity .5s ease, transform .55s cubic-bezier(.22,1,.36,1)}
+.slide.active{opacity:1;transform:none;pointer-events:auto;z-index:2}
+.slide.prev{transform:translateX(-60px) scale(.985)}
+/* the staggered rise runs only on a slide the SCRIPT has just turned to (.anim): the page as
+   written is fully visible — a renderer that runs no script or no animation never hides a word */
+@media (prefers-reduced-motion: no-preference){
+  .slide.anim .reveal{animation:rise .6s both}
+  .slide.anim .reveal:nth-child(2){animation-delay:.08s}
+  .slide.anim .reveal:nth-child(3){animation-delay:.16s}
+  .slide.anim .reveal:nth-child(4){animation-delay:.24s}
+  .slide.anim .reveal:nth-child(5){animation-delay:.32s}
+  .slide.anim .reveal:nth-child(6){animation-delay:.40s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---- type (spec §3) ---- */
+.eyebrow{font-family:'Fredoka',system-ui,sans-serif;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  font-size:clamp(.7rem,1.1vw,.95rem);color:var(--lavender-deep);margin-bottom:.4em}
+h1.title{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(1.9rem,4.2vw,3.6rem);
+  line-height:1.05;margin-bottom:.5em}
+h1 .ipa{font-size:.55em;font-weight:600;color:var(--ink-soft);background:var(--peach);padding:.08em .5em;border-radius:.3em;
+  vertical-align:.15em;white-space:nowrap}
+.accent-line{height:8px;width:120px;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--lavender));
+  margin-bottom:1em;flex-shrink:0}
+.task{font-family:'Fredoka',system-ui,sans-serif;font-weight:500;color:var(--ink);background:#fff8db;border-radius:14px;
+  padding:.5em 1.1em;display:inline-block;font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.35;max-width:min(100%,64rem)}
+.task::before{content:"\1F3AF  "}
+.task b{color:var(--pink-ink);font-weight:700}
+
+/* ---- the words: consonants mint, the vowel lavender, the final e pink ---- */
+.w{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;line-height:1.15;white-space:nowrap}
+.w .c{color:var(--mint-ink)}
+.w .v{color:var(--lavender-ink);font-weight:700}
+.w .e{color:var(--pink-ink);font-weight:700}
+
+.board{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:clamp(.5rem,1.6vh,1.1rem)}
+.board.cols4{width:min(100%,78rem);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));place-items:center;
+  padding:clamp(.5rem,1.8vh,1.4rem) clamp(.6rem,2vw,2.2rem);
+  gap:clamp(.1rem,1.6vh,1.2rem) clamp(.4rem,1.4vw,1.6rem);
+  font-size:clamp(1.6rem,min(9.6vw,9.4vh),6.5rem)}
+/* a short last row sits in the middle of the board, not at its left edge */
+.board.cols4 > :nth-last-child(2):nth-child(4n+1){grid-column:2}
+.board.cols4 > :nth-last-child(1):nth-child(4n+2){grid-column:3}
+.board.cols4 > :nth-last-child(1):nth-child(4n+1){grid-column:2 / span 2}
+
+.board.pairs{display:flex;justify-content:center;align-items:stretch;
+  padding:clamp(.5rem,1.8vh,1.4rem) clamp(.6rem,2.5vw,3rem);
+  font-size:clamp(1.35rem,min(5.2vw,7.8vh),4.8rem)}
+.board.pairs .blk{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-content:center;
+  padding:0 clamp(.4rem,2vw,2rem)}
+.board.pairs .ph{font-family:'Nunito',system-ui,sans-serif;font-weight:800;font-size:.4em;letter-spacing:.04em;
+  color:var(--ink-soft);padding-bottom:.6em}
+.board.pairs .ph.end{justify-self:end}
+.board.pairs .blk + .blk{border-left:2px dashed rgba(200,182,255,.6)}
+.board.pairs .short{justify-self:end}
+.board.pairs .long{justify-self:start}
+.board.pairs .arrow{color:var(--mint-deep);font-weight:500;padding:0 .45em}
+
+/* ---- slide 1: the first pair as the hero, centred in the room above the bar ---- */
+#s1{justify-content:center;padding-top:calc(2.4vh + 84px)}
+.hero{display:flex;align-items:center;justify-content:center;gap:clamp(.6rem,2.6vw,2.4rem);flex-wrap:wrap;
+  font-size:clamp(2.4rem,min(11vw,14vh),8rem)}
+.hero-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:.35em .8em .45em;display:flex;flex-direction:column;align-items:center;gap:.1em}
+.hero-label{font-family:'Nunito',system-ui,sans-serif;font-weight:800;font-size:.26em;letter-spacing:.03em;
+  color:var(--ink-soft);white-space:nowrap}
+.hero-arrow{color:var(--mint-deep);font-family:'Fredoka',system-ui,sans-serif;font-weight:500;font-size:.8em}
+.hint{font-size:clamp(1.05rem,1.7vw,1.45rem);color:var(--ink-soft);margin-top:clamp(.6rem,1.8vh,1.2rem)}
+.hint b{color:var(--pink-ink)}
+h1 .hv{color:var(--lavender-ink)}
+
+/* ---- navigation: the spec's glass bar, bottom centre ---- */
+#nav{position:fixed;bottom:2.4vh;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;
+  gap:clamp(.5rem,1.2vw,1em);background:rgba(255,255,255,.88);backdrop-filter:blur(10px);
+  padding:.4em .9em;border-radius:99px;box-shadow:var(--shadow-lg)}
+.nav-btn{width:3em;height:3em;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--mint),var(--lavender));display:grid;place-items:center;color:var(--ink);
+  font-size:1.2rem;box-shadow:0 6px 16px rgba(90,123,191,.25);transition:transform .15s ease;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.nav-btn svg{display:block}
+.nav-btn:hover{transform:scale(1.08)}
+.nav-btn:active{transform:scale(.95)}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+#counter{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:1.1rem;min-width:3.5em;text-align:center}
+#counter .now{color:var(--lavender-deep)}
+#fs-btn{width:2.6em;height:2.6em;border-radius:50%;border:none;cursor:pointer;background:var(--white);
+  box-shadow:0 6px 16px rgba(45,52,54,.1);font-size:1rem;transition:transform .15s ease;color:var(--ink);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#fs-btn:hover{transform:scale(1.08)}
+
+/* ---- the Pardon? button: the one universal list, the pill emoji-only, top left ---- */
+#pardon-bar{position:fixed;top:calc(2.4vh + 9px);left:max(12px,1.6vw);z-index:90}
+.pardon-pill{width:2.9rem;height:2.9rem;border-radius:50%;border:none;cursor:pointer;padding:0;line-height:1;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(10px);box-shadow:var(--shadow-lg);font-size:1.35rem;
+  display:grid;place-items:center;transition:transform .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pardon-pill:hover{transform:scale(1.06)}
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(255,248,240,.985);display:none;flex-direction:column;
+  justify-content:center;padding:5vh 7vw;overflow:auto;color:var(--ink)}
+.overlay.open{display:flex}
+.overlay .closer{position:absolute;top:2.2vh;right:max(10px,1.6vw);font-family:'Fredoka',system-ui,sans-serif;font-weight:500;
+  font-size:clamp(.95rem,1.4vw,1.15rem);color:var(--ink);cursor:pointer;background:var(--white);border:none;border-radius:99px;
+  padding:.4em 1em;box-shadow:var(--shadow)}
+#pardon .phrase{display:flex;gap:.7em;align-items:center;padding:.6em 1em;border-radius:16px;background:var(--white);
+  box-shadow:0 6px 16px rgba(45,52,54,.08);margin-bottom:.5em;font-family:'Fredoka',system-ui,sans-serif;font-weight:600;
+  font-size:clamp(1.2rem,2.6vw,1.9rem);line-height:1.3}
+#pardon .phrase .i{flex-shrink:0;font-size:1.2em}
+
+/* ---- narrow screens: two columns of words, the pair blocks stacked ---- */
+@media (max-width:760px){
+  h1.title{font-size:clamp(1.5rem,6.4vw,2.2rem)}
+  .accent-line{margin-bottom:.7em}
+  .board.cols4{grid-template-columns:repeat(2,minmax(0,1fr));padding:.7rem .8rem;gap:.35rem .6rem;
+    font-size:clamp(1.3rem,min(13.5vw,4.3vh),2.7rem)}
+  .board.cols4 > .w,.board.cols4 > .wc{grid-column:auto !important}
+  .board.pairs{flex-direction:column;padding:.7rem 1rem;
+    font-size:clamp(1.2rem,min(9.5vw,3.7vh),2.4rem)}
+  .board.pairs .blk{padding:0}
+  .board.pairs .blk + .blk{border-left:none;border-top:2px dashed rgba(200,182,255,.6);margin-top:.5em;padding-top:.5em}
+  .hint{margin-top:.7rem}
+}
+@media (max-height:520px){ /* a phone on its side */
+  .accent-line{display:none}
+  h1.title{font-size:clamp(1.3rem,5.6vh,1.8rem);margin-bottom:.3em}
+  .slide,#s1{padding-top:calc(2.4vh + 12px);padding-bottom:calc(1.4vh + 84px);justify-content:flex-start}
+  .board.cols4{font-size:clamp(1.3rem,min(9.6vw,7.6vh),3rem)}
+  .board.pairs{font-size:clamp(1.2rem,min(5.2vw,6.4vh),2.4rem)}
+  .hero{font-size:clamp(2rem,min(11vw,11vh),4rem)}
+  #nav{bottom:1.4vh}
+}
+
+/* ---- the same page on paper: ONE A4 sheet (File → Print) — Part 1 and Part 2 sit side by side ---- */
+@media print{
+  @page{size:A4 portrait;margin:9mm 11mm}
+  html,body{height:auto;overflow:visible;background:#fff}
+  #progress-track,#nav,#pardon-bar,.overlay{display:none}
+  #deck{height:auto;overflow:visible;display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;row-gap:2.5mm}
+  .slide,.slide.active{position:static;opacity:1;transform:none;pointer-events:auto;overflow:visible;padding:0;
+    page-break-inside:avoid;break-inside:avoid;transition:none}
+  #s1,#s4,#s5{grid-column:1 / -1}
+  .slide .reveal,.slide.active .reveal{animation:none !important;opacity:1 !important;transform:none !important}
+  .accent-line{display:none}
+  .eyebrow{font-size:9pt;margin-bottom:1mm}
+  h1.title{font-size:17pt;margin-bottom:1.5mm}
+  h1 .ipa{font-size:.6em}
+  .task{font-size:9.5pt;padding:1mm 4mm;max-width:100%}
+  .board{box-shadow:none;border:0.4mm solid #dfe6ef;margin-top:2.5mm}
+  .board.cols4{font-size:21pt;padding:3.5mm 6mm;gap:1.5mm 6mm}
+  #s2 .board.cols4,#s3 .board.cols4{grid-template-columns:repeat(2,minmax(0,1fr));font-size:18pt;gap:1.5mm 10mm;padding:3.5mm 4mm}
+  #s2 .board.cols4 > .w,#s3 .board.cols4 > .w{grid-column:auto}
+  #s3 .board.cols4 > .w:last-child{grid-column:1 / -1}
+  .board.pairs{font-size:19pt;padding:3.5mm 6mm}
+  .board.pairs .blk{row-gap:1.5mm}
+  /* the title slide becomes a header row: the words on the left, the first pair on the right */
+  #s1{display:grid;grid-template-columns:1.2fr 1fr;column-gap:6mm;align-items:center;justify-items:start;text-align:left;
+    padding:0}
+  #s1 .eyebrow{grid-column:1;grid-row:1}
+  #s1 h1.title{grid-column:1;grid-row:2}
+  #s1 .task{grid-column:1;grid-row:3;justify-self:start}
+  #s1 .hero{grid-column:2;grid-row:1 / span 3;justify-self:end;font-size:24pt;gap:5mm}
+  #s1 .hint{grid-column:1 / -1;grid-row:4;font-size:10pt;margin-top:2.5mm}
+}
+
+/* ===== the SOUND deck: every word is a card with a picture, a tap says it ===== */
+.sound .board{background:transparent;box-shadow:none;padding:0}
+.sound .board.cols4{gap:clamp(.35rem,1.5vh,1rem) clamp(.3rem,1vw,1.2rem);
+  font-size:clamp(1.2rem,min(7.2vw,7.2vh),5rem)}
+.wc{display:inline-flex;align-items:center;justify-content:center;gap:.32em;min-width:0;max-width:100%;
+  padding:.15em .55em .19em .4em;border:none;border-radius:.34em;background:var(--white);color:var(--ink);
+  box-shadow:var(--shadow);cursor:pointer;font:inherit;line-height:1.15;
+  transition:transform .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wc:hover{transform:translateY(-2px)}
+.wc:active{transform:scale(.96)}
+.wc:focus-visible,.mx-body:focus-visible,.mx-wand:focus-visible,.pardon-pill:focus-visible,.hero-card:focus-visible{outline:3px solid var(--lavender-deep);outline-offset:3px}
+.pic{display:inline-block;line-height:1;text-align:center;flex-shrink:0;user-select:none;-webkit-user-select:none}
+.wc .pic{font-size:.92em;width:1.25em}
+.pic.svgpic{width:auto}
+.pic svg{height:1em;width:auto;display:inline-block;vertical-align:-.14em}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.said{animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+
+/* the magic-e machine (the pronunciation decks' cards): the e flies in, the picture swaps, the new word is spoken */
+/* room for the wands: they sit ON the corners of the cards, so the rows, the columns and the task line keep clear of them */
+.sound .board.pairs{width:min(100%,64rem);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));place-items:stretch;
+  margin-top:clamp(1.4rem,4vh,2.6rem);gap:clamp(.6rem,2.6vh,1.6rem) clamp(.8rem,2.2vw,2rem);
+  font-size:clamp(1.15rem,min(4.8vw,6.4vh),3.8rem)}
+.mx{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;line-height:1.15}
+.mx-body{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;
+  padding:.5em .5em .55em;border:none;border-radius:.4em;background:var(--white);color:var(--ink);box-shadow:var(--shadow);
+  cursor:pointer;font:inherit;line-height:1.15;transition:transform .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mx-body:hover{transform:translateY(-3px)}
+.mx-body:active{transform:scale(.97)}
+/* the wand is its own button: a tap on the word never transforms it (Elena, 02.12) */
+.mx-wand{position:absolute;top:-.6em;right:-.35em;z-index:2;display:grid;place-items:center;padding:0;line-height:1;
+  font-size:max(1.25rem,.62em);width:max(44px,2.05em);height:max(44px,2.05em);border:none;border-radius:50%;cursor:pointer;
+  background:var(--white);box-shadow:0 .18em .45em rgba(45,52,54,.22);filter:grayscale(1) opacity(.6);
+  transition:all .3s ease;transform:rotate(-12deg);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mx-wand:hover{transform:rotate(-12deg) scale(1.08)}
+.mx-wand:active{transform:scale(.94)}
+.mx.on .mx-wand{filter:none;transform:rotate(8deg) scale(1.12);background:#fff8db}
+.mx .mx-pics{display:flex;justify-content:center;align-items:center;min-height:1.3em}
+.mx .pic{font-size:1.3em}
+.mx .pic1{display:none}
+.mx.on .pic0{display:none}
+.mx.on .pic1{display:inline-block;animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+.mx .mx-e{display:inline-block;max-width:0;opacity:0;transform:translateX(-.2em) scale(.6);overflow:hidden;white-space:nowrap;
+  color:var(--pink-ink);font-weight:700;transition:all .35s cubic-bezier(.34,1.4,.5,1)}
+.mx.on .mx-e{max-width:1.1em;opacity:1;transform:none}
+.mx.on .mx-word .v{text-decoration:overline;text-decoration-thickness:.09em}  /* the long-vowel line, as in the i…e deck */
+.mx .low{display:none}
+.mx.on .cap{display:none}
+.mx.on .low{display:inline}
+.mx .pp{display:none}
+.sound .hero{font-size:clamp(2.2rem,min(9vw,10.5vh),6rem)}
+.sound .hero-card{border:none;font:inherit;color:inherit;cursor:pointer;gap:.18em;padding:.35em .9em .5em;
+  transition:transform .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sound .hero-card:hover{transform:translateY(-3px)}
+.sound .hero-card:active{transform:scale(.97)}
+.sound .hero-card .pic{font-size:.9em}
+
+@media (max-width:760px){
+  .sound .board.cols4{grid-template-columns:repeat(2,minmax(0,1fr));padding:0;
+    font-size:clamp(1.05rem,min(10.5vw,3.6vh),2.1rem)}
+  .sound .board.pairs{padding:0;grid-template-columns:repeat(2,minmax(0,1fr));
+    margin-top:1.4rem;column-gap:3rem;
+    font-size:clamp(1rem,min(8.5vw,3.1vh),1.9rem)}
+  .sound .board.pairs .blk + .blk{margin-top:0;padding-top:0}
+}
+@media (max-height:520px){
+  .sound .board.cols4{font-size:clamp(1.05rem,min(6.4vw,6.6vh),2.6rem)}
+  .sound .board.pairs{font-size:clamp(1rem,min(4.2vw,5vh),2rem)}
+  .sound .hero{font-size:clamp(2rem,min(9vw,9.5vh),3.4rem)}
+}
+@media print{
+  .sound .board{border:none;box-shadow:none;margin-top:2mm;padding:0}
+  .sound .board.cols4{font-size:13pt;gap:1.8mm 3mm}
+  .sound #s2 .board.cols4,.sound #s3 .board.cols4{font-size:12pt;gap:1.8mm 4mm}
+  .sound .board.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:11.5pt;gap:1.8mm 3mm}
+  .wc,.mx{box-shadow:none;border:0.3mm solid #dfe6ef;border-radius:2mm;padding:.4mm 2.5mm .5mm 1.5mm}
+  .mx-body{box-shadow:none;border:none;padding:0;background:none}
+  .mx .mx-wand,.mx .mx-pics,.mx .mx-word{display:none}
+  .mx .pp{display:block;font-family:'Fredoka',system-ui,sans-serif;font-weight:600;white-space:nowrap}
+  .sound .hero-card{border:none;padding:.35em .8em .45em}
+  .sound #s1 .hero{font-size:20pt}
+}
+</style>
+</head>
+<body class="sound">
+
+<div id="progress-track"><div id="progress-fill"></div></div>
+<div id="pardon-bar"><button class="pardon-pill" id="pardon-btn" type="button" aria-label="Pardon?">🙋</button></div>
+<div class="overlay" id="pardon" role="dialog" aria-label="Pardon?">
+  <button class="closer" id="pardon-close" type="button">&#10005; close</button>
+  <div class="phrase"><span class="i">🙋</span>Pardon?</div>
+  <div class="phrase"><span class="i">❓</span>What does ___ mean?</div>
+  <div class="phrase"><span class="i">🆘</span>Can you help me?</div>
+  <div class="phrase"><span class="i">🔁</span>Can you repeat, please?</div>
+  <div class="phrase"><span class="i">🇬🇧</span>How do you say ___ in English?</div>
+  <div class="phrase"><span class="i">🤷</span>I don't understand.</div>
+</div>
+
+<main id="deck">
+<section class="slide active" id="s1">
+  <div class="eyebrow reveal">Reading drill</div>
+  <h1 class="title reveal">Short <span class="hv">i</span> and Long <span class="hv">i</span></h1>
+  <div class="accent-line reveal"></div>
+  <div class="task reveal">Read the words.</div>
+  <div class="hero reveal"><button class="hero-card" type="button" data-say="pin" aria-label="pin"><div class="hero-label">Short i &#183; /&#618;/</div><div class="hero-word"><span class="pic ">📌</span><span class="w"><span class="c">p</span><span class="v">i</span><span class="c">n</span></span></div></button><div class="hero-arrow">&#8594;</div><button class="hero-card" type="button" data-say="pine" aria-label="pine"><div class="hero-label">Long i &#183; /a&#618;/</div><div class="hero-word"><span class="pic ">🌲</span><span class="w"><span class="c">p</span><span class="v">i</span><span class="c">n</span><span class="e">e</span></span></div></button></div>
+  <p class="hint reveal">Notice how the final <b>e</b> changes the vowel sound.</p>
+  
+</section>
+<section class="slide" id="s2">
+  <div class="eyebrow reveal">Part 1</div>
+  <h1 class="title reveal">Short i <span class="ipa">/&#618;/</span></h1>
+  <div class="accent-line reveal"></div>
+  <div class="task reveal">Read the words.</div>
+  <div class="board cols4 reveal"><button class="wc" type="button" data-say="pin" aria-label="pin"><span class="pic ">📌</span><span class="w"><span class="c">p</span><span class="v">i</span><span class="c">n</span></span></button><button class="wc" type="button" data-say="sit" aria-label="sit"><span class="pic ">🛋️</span><span class="w"><span class="c">s</span><span class="v">i</span><span class="c">t</span></span></button><button class="wc" type="button" data-say="sip" aria-label="sip"><span class="pic ">🥤</span><span class="w"><span class="c">s</span><span class="v">i</span><span class="c">p</span></span></button><button class="wc" type="button" data-say="tip" aria-label="tip"><span class="pic ">✏️</span><span class="w"><span class="c">t</span><span class="v">i</span><span class="c">p</span></span></button><button class="wc" type="button" data-say="tin" aria-label="tin"><span class="pic ">🥫</span><span class="w"><span class="c">t</span><span class="v">i</span><span class="c">n</span></span></button><button class="wc" type="button" data-say="kit" aria-label="kit"><span class="pic ">🧰</span><span class="w"><span class="c">k</span><span class="v">i</span><span class="c">t</span></span></button><button class="wc" type="button" data-say="kid" aria-label="kid"><span class="pic ">🧒</span><span class="w"><span class="c">k</span><span class="v">i</span><span class="c">d</span></span></button><button class="wc" type="button" data-say="kin" aria-label="kin"><span class="pic ">👪</span><span class="w"><span class="c">k</span><span class="v">i</span><span class="c">n</span></span></button><button class="wc" type="button" data-say="dig" aria-label="dig"><span class="pic ">⛏️</span><span class="w"><span class="c">d</span><span class="v">i</span><span class="c">g</span></span></button><button class="wc" type="button" data-say="dip" aria-label="dip"><span class="pic ">🥣</span><span class="w"><span class="c">d</span><span class="v">i</span><span class="c">p</span></span></button><button class="wc" type="button" data-say="dim" aria-label="dim"><span class="pic ">🕯️</span><span class="w"><span class="c">d</span><span class="v">i</span><span class="c">m</span></span></button><button class="wc" type="button" data-say="sin" aria-label="sin"><span class="pic ">🚫</span><span class="w"><span class="c">s</span><span class="v">i</span><span class="c">n</span></span></button><button class="wc" type="button" data-say="din" aria-label="din"><span class="pic ">📢</span><span class="w"><span class="c">d</span><span class="v">i</span><span class="c">n</span></span></button><button class="wc" type="button" data-say="did" aria-label="did"><span class="pic ">✔️</span><span class="w"><span class="c">d</span><span class="v">i</span><span class="c">d</span></span></button></div>
+</section>
+<section class="slide" id="s3">
+  <div class="eyebrow reveal">Part 2</div>
+  <h1 class="title reveal">Long i <span class="ipa">/a&#618;/</span></h1>
+  <div class="accent-line reveal"></div>
+  <div class="task reveal">Read the words.</div>
+  <div class="board cols4 reveal"><button class="wc" type="button" data-say="bike" aria-label="bike"><span class="pic ">🚲</span><span class="w"><span class="c">b</span><span class="v">i</span><span class="c">k</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="time" aria-label="time"><span class="pic ">⏰</span><span class="w"><span class="c">t</span><span class="v">i</span><span class="c">m</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="nine" aria-label="nine"><span class="pic ">9️⃣</span><span class="w"><span class="c">n</span><span class="v">i</span><span class="c">n</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="mine" aria-label="mine"><span class="pic ">💎</span><span class="w"><span class="c">m</span><span class="v">i</span><span class="c">n</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="pine" aria-label="pine"><span class="pic ">🌲</span><span class="w"><span class="c">p</span><span class="v">i</span><span class="c">n</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="dine" aria-label="dine"><span class="pic ">🍽️</span><span class="w"><span class="c">d</span><span class="v">i</span><span class="c">n</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="side" aria-label="side"><span class="pic  svgpic"><svg viewBox="0 0 48 64" aria-hidden="true"><rect x="8" y="0" width="32" height="64" rx="5" fill="#8795a7"/><line x1="24" y1="4" x2="24" y2="60" stroke="#fff" stroke-width="2.4" stroke-dasharray="6 5"/><rect x="29" y="24" width="9" height="17" rx="3" fill="#ef5b5b"/><rect x="30.5" y="27" width="6" height="6" rx="1.2" fill="#fde2e2"/><circle cx="30.5" cy="39.5" r="1.3" fill="#fff3b0"/><circle cx="36.5" cy="39.5" r="1.3" fill="#fff3b0"/></svg></span><span class="w"><span class="c">s</span><span class="v">i</span><span class="c">d</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="ride" aria-label="ride"><span class="pic ">🛴</span><span class="w"><span class="c">r</span><span class="v">i</span><span class="c">d</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="kite" aria-label="kite"><span class="pic ">🪁</span><span class="w"><span class="c">k</span><span class="v">i</span><span class="c">t</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="pipe" aria-label="pipe"><span class="pic  svgpic"><svg viewBox="0 0 72 48" aria-hidden="true"><rect x="2" y="16" width="68" height="16" rx="4" fill="#a9bfd6"/><rect x="7" y="19.5" width="58" height="3.5" rx="1.75" fill="#dbe7f3"/><rect x="15" y="10" width="11" height="28" rx="3" fill="#7d97b3"/><rect x="46" y="10" width="11" height="28" rx="3" fill="#7d97b3"/><circle cx="20.5" cy="14.5" r="1.4" fill="#eef4fa"/><circle cx="20.5" cy="33.5" r="1.4" fill="#eef4fa"/><circle cx="51.5" cy="14.5" r="1.4" fill="#eef4fa"/><circle cx="51.5" cy="33.5" r="1.4" fill="#eef4fa"/></svg></span><span class="w"><span class="c">p</span><span class="v">i</span><span class="c">p</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="tide" aria-label="tide"><span class="pic ">🌊</span><span class="w"><span class="c">t</span><span class="v">i</span><span class="c">d</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="dime" aria-label="dime"><span class="pic ">🪙</span><span class="w"><span class="c">d</span><span class="v">i</span><span class="c">m</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="site" aria-label="site"><span class="pic ">🏗️</span><span class="w"><span class="c">s</span><span class="v">i</span><span class="c">t</span><span class="e">e</span></span></button></div>
+</section>
+<section class="slide" id="s4">
+  <div class="eyebrow reveal">Part 3</div>
+  <h1 class="title reveal">Short i or Long i?</h1>
+  <div class="accent-line reveal"></div>
+  <div class="task reveal">Read the pairs. Notice how the final <b>e</b> changes the vowel sound.</div>
+  <div class="board pairs reveal"><div class="mx" data-say0="pin" data-say="pine"><button class="mx-body" type="button" aria-label="pin"><span class="mx-pics"><span class="pic pic0">📌</span><span class="pic pic1">🌲</span></span><span class="w mx-word"><span class="c">p</span><span class="v">i</span><span class="c">n</span><span class="mx-e">e</span></span></button><button class="mx-wand" type="button" aria-pressed="false" aria-label="Add the magic e">🪄</button><span class="pp">pin &#8594; pine</span></div><div class="mx" data-say0="Tim" data-say="time"><button class="mx-body" type="button" aria-label="Tim"><span class="mx-pics"><span class="pic pic0">👦</span><span class="pic pic1">⏰</span></span><span class="w mx-word"><span class="cap">T</span><span class="low">t</span><span class="v">i</span><span class="c">m</span><span class="mx-e">e</span></span></button><button class="mx-wand" type="button" aria-pressed="false" aria-label="Add the magic e">🪄</button><span class="pp">Tim &#8594; time</span></div><div class="mx" data-say0="kit" data-say="kite"><button class="mx-body" type="button" aria-label="kit"><span class="mx-pics"><span class="pic pic0">🧰</span><span class="pic pic1">🪁</span></span><span class="w mx-word"><span class="c">k</span><span class="v">i</span><span class="c">t</span><span class="mx-e">e</span></span></button><button class="mx-wand" type="button" aria-pressed="false" aria-label="Add the magic e">🪄</button><span class="pp">kit &#8594; kite</span></div><div class="mx" data-say0="sit" data-say="site"><button class="mx-body" type="button" aria-label="sit"><span class="mx-pics"><span class="pic pic0">🛋️</span><span class="pic pic1">🏗️</span></span><span class="w mx-word"><span class="c">s</span><span class="v">i</span><span class="c">t</span><span class="mx-e">e</span></span></button><button class="mx-wand" type="button" aria-pressed="false" aria-label="Add the magic e">🪄</button><span class="pp">sit &#8594; site</span></div><div class="mx" data-say0="pip" data-say="pipe"><button class="mx-body" type="button" aria-label="pip"><span class="mx-pics"><span class="pic pic0">🌰</span><span class="pic pic1 svgpic"><svg viewBox="0 0 72 48" aria-hidden="true"><rect x="2" y="16" width="68" height="16" rx="4" fill="#a9bfd6"/><rect x="7" y="19.5" width="58" height="3.5" rx="1.75" fill="#dbe7f3"/><rect x="15" y="10" width="11" height="28" rx="3" fill="#7d97b3"/><rect x="46" y="10" width="11" height="28" rx="3" fill="#7d97b3"/><circle cx="20.5" cy="14.5" r="1.4" fill="#eef4fa"/><circle cx="20.5" cy="33.5" r="1.4" fill="#eef4fa"/><circle cx="51.5" cy="14.5" r="1.4" fill="#eef4fa"/><circle cx="51.5" cy="33.5" r="1.4" fill="#eef4fa"/></svg></span></span><span class="w mx-word"><span class="c">p</span><span class="v">i</span><span class="c">p</span><span class="mx-e">e</span></span></button><button class="mx-wand" type="button" aria-pressed="false" aria-label="Add the magic e">🪄</button><span class="pp">pip &#8594; pipe</span></div><div class="mx" data-say0="dim" data-say="dime"><button class="mx-body" type="button" aria-label="dim"><span class="mx-pics"><span class="pic pic0">🕯️</span><span class="pic pic1">🪙</span></span><span class="w mx-word"><span class="c">d</span><span class="v">i</span><span class="c">m</span><span class="mx-e">e</span></span></button><button class="mx-wand" type="button" aria-pressed="false" aria-label="Add the magic e">🪄</button><span class="pp">dim &#8594; dime</span></div><div class="mx" data-say0="din" data-say="dine"><button class="mx-body" type="button" aria-label="din"><span class="mx-pics"><span class="pic pic0">📢</span><span class="pic pic1">🍽️</span></span><span class="w mx-word"><span class="c">d</span><span class="v">i</span><span class="c">n</span><span class="mx-e">e</span></span></button><button class="mx-wand" type="button" aria-pressed="false" aria-label="Add the magic e">🪄</button><span class="pp">din &#8594; dine</span></div><div class="mx" data-say0="spin" data-say="spine"><button class="mx-body" type="button" aria-label="spin"><span class="mx-pics"><span class="pic pic0">🌀</span><span class="pic pic1 svgpic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="27" width="9" height="26" rx="4.5" fill="#eeb98f"/><rect x="48" y="27" width="9" height="26" rx="4.5" fill="#eeb98f"/><rect x="28.5" y="15" width="7" height="6" rx="2" fill="#eeb98f"/><circle cx="32" cy="10" r="8" fill="#6b4a3a"/><path d="M14 28 C14 21.5 22 20 32 20 C42 20 50 21.5 50 28 L47.5 53 C47.5 58.5 40.5 61 32 61 C23.5 61 16.5 58.5 16.5 53 Z" fill="#eeb98f" stroke="#d99a6c" stroke-width="0.9"/><g fill="#ffffff" stroke="#8fa1b3" stroke-width="0.9"><rect x="28.8" y="23.5" width="6.4" height="4.6" rx="2.2"/><rect x="28.8" y="30.5" width="6.4" height="4.6" rx="2.2"/><rect x="28.8" y="37.5" width="6.4" height="4.6" rx="2.2"/><rect x="28.8" y="44.5" width="6.4" height="4.6" rx="2.2"/><rect x="28.8" y="51.5" width="6.4" height="4.6" rx="2.2"/></g></svg></span></span><span class="w mx-word"><span class="c">s</span><span class="c">p</span><span class="v">i</span><span class="c">n</span><span class="mx-e">e</span></span></button><button class="mx-wand" type="button" aria-pressed="false" aria-label="Add the magic e">🪄</button><span class="pp">spin &#8594; spine</span></div></div>
+</section>
+<section class="slide" id="s5">
+  <div class="eyebrow reveal">Challenge</div>
+  <h1 class="title reveal">Mixed order</h1>
+  <div class="accent-line reveal"></div>
+  <div class="task reveal">Read the words in a mixed order. Be careful not to confuse the two sounds!</div>
+  <div class="board cols4 reveal"><button class="wc" type="button" data-say="pin" aria-label="pin"><span class="pic ">📌</span><span class="w"><span class="c">p</span><span class="v">i</span><span class="c">n</span></span></button><button class="wc" type="button" data-say="time" aria-label="time"><span class="pic ">⏰</span><span class="w"><span class="c">t</span><span class="v">i</span><span class="c">m</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="kit" aria-label="kit"><span class="pic ">🧰</span><span class="w"><span class="c">k</span><span class="v">i</span><span class="c">t</span></span></button><button class="wc" type="button" data-say="pine" aria-label="pine"><span class="pic ">🌲</span><span class="w"><span class="c">p</span><span class="v">i</span><span class="c">n</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="sit" aria-label="sit"><span class="pic ">🛋️</span><span class="w"><span class="c">s</span><span class="v">i</span><span class="c">t</span></span></button><button class="wc" type="button" data-say="kite" aria-label="kite"><span class="pic ">🪁</span><span class="w"><span class="c">k</span><span class="v">i</span><span class="c">t</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="dime" aria-label="dime"><span class="pic ">🪙</span><span class="w"><span class="c">d</span><span class="v">i</span><span class="c">m</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="tip" aria-label="tip"><span class="pic ">✏️</span><span class="w"><span class="c">t</span><span class="v">i</span><span class="c">p</span></span></button><button class="wc" type="button" data-say="pipe" aria-label="pipe"><span class="pic  svgpic"><svg viewBox="0 0 72 48" aria-hidden="true"><rect x="2" y="16" width="68" height="16" rx="4" fill="#a9bfd6"/><rect x="7" y="19.5" width="58" height="3.5" rx="1.75" fill="#dbe7f3"/><rect x="15" y="10" width="11" height="28" rx="3" fill="#7d97b3"/><rect x="46" y="10" width="11" height="28" rx="3" fill="#7d97b3"/><circle cx="20.5" cy="14.5" r="1.4" fill="#eef4fa"/><circle cx="20.5" cy="33.5" r="1.4" fill="#eef4fa"/><circle cx="51.5" cy="14.5" r="1.4" fill="#eef4fa"/><circle cx="51.5" cy="33.5" r="1.4" fill="#eef4fa"/></svg></span><span class="w"><span class="c">p</span><span class="v">i</span><span class="c">p</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="din" aria-label="din"><span class="pic ">📢</span><span class="w"><span class="c">d</span><span class="v">i</span><span class="c">n</span></span></button><button class="wc" type="button" data-say="mine" aria-label="mine"><span class="pic ">💎</span><span class="w"><span class="c">m</span><span class="v">i</span><span class="c">n</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="spin" aria-label="spin"><span class="pic ">🌀</span><span class="w"><span class="c">sp</span><span class="v">i</span><span class="c">n</span></span></button><button class="wc" type="button" data-say="site" aria-label="site"><span class="pic ">🏗️</span><span class="w"><span class="c">s</span><span class="v">i</span><span class="c">t</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="kid" aria-label="kid"><span class="pic ">🧒</span><span class="w"><span class="c">k</span><span class="v">i</span><span class="c">d</span></span></button><button class="wc" type="button" data-say="dine" aria-label="dine"><span class="pic ">🍽️</span><span class="w"><span class="c">d</span><span class="v">i</span><span class="c">n</span><span class="e">e</span></span></button><button class="wc" type="button" data-say="nine" aria-label="nine"><span class="pic ">9️⃣</span><span class="w"><span class="c">n</span><span class="v">i</span><span class="c">n</span><span class="e">e</span></span></button></div>
+</section>
+</main>
+
+<nav id="nav" aria-label="slides">
+  <button class="nav-btn" id="prevBtn" type="button" aria-label="back" disabled><svg width="15" height="24" viewBox="0 0 15 24"><path d="M13 2 4 12l9 10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div id="counter" aria-live="polite"><span class="now">1</span> / 5</div>
+  <button class="nav-btn" id="nextBtn" type="button" aria-label="next"><svg width="15" height="24" viewBox="0 0 15 24"><path d="M2 2l9 10-9 10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="fs-btn" type="button" aria-label="fullscreen">&#9974;</button>
+</nav>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')],total=slides.length;
+  const fill=document.getElementById('progress-fill'),now=document.getElementById('counter').querySelector('.now'),
+        prevBtn=document.getElementById('prevBtn'),nextBtn=document.getElementById('nextBtn'),
+        fsBtn=document.getElementById('fs-btn'),pardon=document.getElementById('pardon');
+  // the slide lit in the HTML itself wins, so slide 1 never depends on this script;
+  // a #N in the address opens slide N (i-e.html#2 style)
+  let current=Math.max(0,slides.findIndex(s=>s.classList.contains('active'))),moved=false;
+  const h=parseInt(location.hash.slice(1),10);
+  if(h>=1&&h<=total)current=h-1;
+
+  function render(){
+    // .anim = "just turned to": it alone starts the staggered rise (the page itself is written fully visible)
+    slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('prev',i<current);
+      s.classList.toggle('anim',moved&&i===current)});
+    now.textContent=current+1;
+    fill.style.width=((current+1)/total*100)+'%';
+    prevBtn.disabled=current===0;
+    nextBtn.disabled=current===total-1;
+    try{if(location.hash!=='#'+(current+1))history.replaceState(null,'','#'+(current+1))}catch(e){}
+  }
+  const go=n=>{const j=Math.max(0,Math.min(total-1,n));if(j!==current)moved=true;current=j;render()};
+  const next=()=>go(current+1),prev=()=>go(current-1);
+  nextBtn.addEventListener('click',e=>{next();e.currentTarget.blur()});
+  prevBtn.addEventListener('click',e=>{prev();e.currentTarget.blur()});
+
+  // the Pardon? list
+  const pardonBtn=document.getElementById('pardon-btn');
+  const togglePardon=()=>pardon.classList.toggle('open');
+  pardonBtn.addEventListener('click',e=>{togglePardon();e.currentTarget.blur()});
+  document.getElementById('pardon-close').addEventListener('click',()=>pardon.classList.remove('open'));
+  pardon.addEventListener('click',e=>{if(e.target===pardon)pardon.classList.remove('open')});
+
+  // keys — the hotkey guard: nothing fires under Cmd / Ctrl / Alt, nor inside a field
+  document.addEventListener('keydown',e=>{
+    const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='Escape'){pardon.classList.remove('open');return}
+    // a focused button (a word card, a machine card) keeps its own Space / Enter — a tap on it must not flip the slide
+    if((e.key===' '||e.key==='Enter')&&t.closest&&t.closest('button'))return;
+    switch(e.key){
+      case 'ArrowRight':case 'ArrowDown':e.preventDefault();next();break;
+      case 'ArrowLeft':case 'ArrowUp':e.preventDefault();prev();break;
+      case ' ':e.preventDefault();next();break;
+      case 'Home':e.preventDefault();go(0);break;
+      case 'End':e.preventDefault();go(total-1);break;
+      case 'f':case 'F':toggleFs();break;
+      case 'p':case 'P':togglePardon();break;
+    }
+  });
+
+  // the wheel, debounced — one step per gesture
+  let wheelLock=false;
+  document.getElementById('deck').addEventListener('wheel',e=>{
+    if(wheelLock||Math.abs(e.deltaY)<25)return;
+    wheelLock=true;(e.deltaY>0?next:prev)();setTimeout(()=>wheelLock=false,650);
+  },{passive:true});
+
+  // touch swipe, 60 px
+  let touchX=null;
+  document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(touchX===null)return;
+    const dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>60)(dx<0?next:prev)();
+    touchX=null;
+  },{passive:true});
+
+  function toggleFs(){
+    const d=document.documentElement;
+    if(document.fullscreenElement)document.exitFullscreen();
+    else if(d.requestFullscreen)d.requestFullscreen();else if(d.webkitRequestFullscreen)d.webkitRequestFullscreen();
+  }
+  fsBtn.addEventListener('click',e=>{toggleFs();e.currentTarget.blur()});
+
+  render();
+})();
+
+/* ---- the WORDS speak: the voice Elena approved 11.09 (en-US · rate .8 · pitch 1.05) — whole words only ---- */
+let ttsVoice=null,spoken=null;
+function pickTTSVoice(){
+  const vs=speechSynthesis.getVoices();
+  ttsVoice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Ava|Allison|Aria|Zira/i.test(v.name))
+          ||vs.find(v=>/^en/i.test(v.lang))||null;
+}
+if('speechSynthesis' in window){pickTTSVoice();speechSynthesis.onvoiceschanged=pickTTSVoice}
+function sayText(t){
+  if(!('speechSynthesis' in window)||!t)return;
+  speechSynthesis.cancel();
+  spoken=new SpeechSynthesisUtterance(t);   // kept in a variable: Safari drops an utterance it is free to garbage-collect
+  if(ttsVoice)spoken.voice=ttsVoice;
+  spoken.lang='en-US';spoken.rate=.8;spoken.pitch=1.05;
+  speechSynthesis.speak(spoken);
+}
+function ring(el){el.classList.remove('said');void el.offsetWidth;el.classList.add('said')}
+document.addEventListener('click',e=>{
+  const mx=e.target.closest('.mx');
+  if(mx){   // the magic-e machine. A tap on the WORD only says the word that is shown — a reading check never
+    const on=mx.classList.contains('on');   // changes the word (Elena, 02.12); the WAND alone adds the e or takes it away
+    const wand=mx.querySelector('.mx-wand'),body=mx.querySelector('.mx-body');
+    if(e.target.closest('.mx-wand')){
+      mx.classList.toggle('on');ring(mx);sayText(on?mx.dataset.say0:mx.dataset.say);
+      wand.setAttribute('aria-pressed',String(!on));wand.setAttribute('aria-label',on?'Add the magic e':'Take the e away');
+      body.setAttribute('aria-label',on?mx.dataset.say0:mx.dataset.say);return}
+    ring(mx);sayText(on?mx.dataset.say:mx.dataset.say0);return}
+  const c=e.target.closest('[data-say]');
+  if(c){ring(c);sayText(c.dataset.say)}
+});
+</script>
+</body>
+</html>
