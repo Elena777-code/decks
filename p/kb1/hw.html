@@ -190,8 +190,8 @@ summary .nm .tmoji{height:1.25em;width:auto;vertical-align:-0.32em;border-radius
     <div class="sub">Новое задание всегда сверху. Ссылка постоянная — сохраните её.</div>
   </header>
 <details class="hw-row" open>
-<summary><span class="txt"><span class="nm">Урок 21 · Моя семья 👨‍👩‍👧‍👦 + листики ✏️<span class="new">✨ новое!</span></span><br><span class="dt">чтение: видео «How to read» (в Telegram) + «Short i and Long i» (pin — pine) на экране · листики: «My family», «Match», Ii, кроссворд «Семья» · Wordwall: семья · typing: клавиши A и ; · shkola.app: 6_Family</span></span></summary>
-<div class="card hw-body u17-ovals" data-pkey="kb1-u21-" data-pn="5" data-ptitle="Урок 21 · Моя семья 👨‍👩‍👧‍👦 + листики ✏️">
+<summary><span class="txt"><span class="nm">Урок 21 · Моя семья 👨‍👩‍👧‍👦 + листики ✏️<span class="new">✨ новое!</span></span><br><span class="dt">чтение: видео «How to read» (в Telegram) + «Short i and Long i» (pin — pine) на экране · листики: «My family», «Match», Ii, кроссворд «Семья» · Wordwall: семья · typing: клавиши A и ; · shkola.app: 6_Family · typing S L</span></span></summary>
+<div class="card hw-body u17-ovals" data-pkey="kb1-u21-" data-pn="6" data-ptitle="Урок 21 · Моя семья 👨‍👩‍👧‍👦 + листики ✏️">
 <div class="expl">Сделай <b>все</b> задания и отметь их галочкой. В конце нажми «Отправить Мисс Елене» — и получи свой мультик! 🎁</div>
 
 <div class="item task ov1 tap"><span class="ic">📖</span><span class="tt"><span class="n">1 ·</span> <b>Читай — Short i and Long i: pin → pine!</b><small>видео «How to read» + чтение на экране · найди мою ошибку — приз!</small></span><button class="chip" id="pupp-chip-1" data-k="u21-reading">done</button></div>
@@ -235,7 +235,12 @@ summary .nm .tmoji{height:1.25em;width:auto;vertical-align:-0.32em;border-radius
 <p class="pinstr">— открой <b>shkola.app</b>: игра <b>«6_Family»</b> уже готова — карточки, послушай, найди пару: назови всю семью по-английски! Let's see what you can do! 💪</p>
 </div>
 
-<div class="progress" id="pupp-prog">Отмечено: 0 из 5</div>
+<div class="item task ov6 tap"><span class="ic">⌨️</span><span class="tt"><span class="n">6 ·</span> <b>Печатаем — S и L! ⌨️</b><small>урок 4 — новые клавиши: s и l!</small></span><button class="chip" id="pupp-chip-6" data-k="u21-typingsl">done</button></div>
+<div class="panel" id="u21-panel-6">
+<p class="pinstr">— уро́к 4 печатания: новые клавиши <b>s</b> и <b>l</b> — нажимай их безымянными пальчиками, не глядя на клавиши! Пальчики возвращаются домой! 🏠</p>
+<a class="pbtn" href="https://elena777-code.github.io/decks/typing/home-row-04-sl.html" target="_blank" style="display:block;text-align:center;text-decoration:none;margin:8px auto;background:#74b9ff;color:#fff;border-radius:99px;padding:.5em 1.5em;font-family:'Fredoka',sans-serif;font-weight:700">⌨️ Играть — Touch typing · Lesson 4</a>
+</div>
+<div class="progress" id="pupp-prog">Отмечено: 0 из 6</div>
 <div class="who">
 <input id="pupp-name" placeholder="Имя" autocomplete="off">
 <input id="pupp-surn" placeholder="Ф" maxlength="1" autocomplete="off" title="Первая буква фамилии">
@@ -2316,6 +2321,20 @@ document.addEventListener('click',function(e){
 try{
   var K17='kb1-u17-',F17=['u17-ge','u17-shkola','u17-ws','u17-yesno'].every(function(k){return localStorage.getItem(K17+k)==='1';});
   if(F17&&localStorage.getItem(K17+'sent')==='1'&&localStorage.getItem(K17+'u17-typing')===null) localStorage.setItem(K17+'u17-typing','1');
+}catch(e){}
+/* 02.12 — the card «Урок 21» grew while families were doing it: item 6 «Печатаем — S и L!» (the typing lane's
+   lesson 4) joined the five items. The rule of the card «Урок 17» above, with ONE guard: it runs only the FIRST
+   time a device opens the six-item card (seen6). Its storage then still tells the story of the five-item card —
+   a family that had FINISHED it (its five items ticked, the row «5 из 5» sent) keeps the finished state, the new
+   tick is theirs. Later the same storage means something else (five done, the sixth not, a «5 из 6» row sent
+   on the way out): that family stays mid-way and does the new task itself. A new one starts at «0 из 6». */
+try{
+  var K21='kb1-u21-';
+  if(localStorage.getItem(K21+'seen6')!=='1'){
+    localStorage.setItem(K21+'seen6','1');
+    var F21=['u21-reading','u21-sheets','u21-wordwall','u21-typing','u21-shkola'].every(function(k){return localStorage.getItem(K21+k)==='1';});
+    if(F21&&localStorage.getItem(K21+'sent')==='1'&&localStorage.getItem(K21+'u21-typingsl')===null) localStorage.setItem(K21+'u21-typingsl','1');
+  }
 }catch(e){}
 (function boot(){
   var n=localStorage.getItem(UNAME_KEY),s=localStorage.getItem(USURN_KEY),g=localStorage.getItem(UGROUP_KEY);
