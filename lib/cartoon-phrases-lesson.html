@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="Урок: шесть фраз из мультфильма">
+<meta property="og:description" content="Слайды урока: шесть фраз из мультика, шутки с двойным смыслом, мини-пьеса и разговор о мечте.">
+<meta property="og:image" content="https://elena777-code.github.io/decks/media/kb1-u20-gift-moomin-poster.jpg">
+<meta property="og:image:width" content="854">
+<meta property="og:image:height" content="480">
+<title>The cartoon — six phrases to steal · the lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   THE CARTOON'S PHRASES · the lesson · SHARE COPY · 02.12
+   The screen-only twin of a private lesson deck: no teacher's
+   notes, no lesson log, no level marks, no chime, no sending.
+   Built by build-share-012.py — never edited by hand.
+   Material: Moominvalley — «Moominmamma's Flying Dream» (S3, 2022).
+   Six phrases: under the weather · take it easy · You shouldn't
+   have! · The more the merrier · Things are looking up · look on
+   the bright side.
+   ============================================================ */
+:root{
+  --paper:#FBFAF7; --ink:#23272E; --ink-soft:#8B8578; --line:#E4E0D6;
+  --accent:#14655A; --accent-soft:#EDF3F0;
+  --gold:#8a6d1d; --gold-soft:#F6EFDC;
+  --rust:#A2402F; --rust-soft:#F7EAE6;
+  --blue:#1F5FA8; --blue-soft:#E8F0FA;
+  --purple:#7A3FA0;
+  --radius:14px;
+  --grad:linear-gradient(90deg,#2BD9E8,#F03CB0 45%,#FF7A29 75%,#FFC93C);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);overflow:hidden;background:#EFECE5}
+#bar{position:fixed;top:0;left:0;height:5px;width:0;z-index:100;
+  background:var(--grad);transition:width .45s cubic-bezier(.22,1,.36,1)}
+#nav{position:fixed;right:max(10px,1.6vw);bottom:calc(10px + .8vh);z-index:100;
+  display:flex;gap:8px;align-items:center;background:rgba(25,22,30,.82);
+  backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);
+  border-radius:99px;padding:8px 14px;font-size:clamp(.9rem,1.4vw,1.1rem);color:rgba(255,255,255,.9)}
+#nav button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;
+  width:2.1em;height:2.1em;border-radius:50%;font-size:1em;cursor:pointer;
+  transition:transform .15s ease,opacity .15s ease}
+#nav button:hover:not(:disabled){transform:scale(1.08);border-color:#2BD9E8}
+#nav button:disabled{opacity:.3;cursor:default}
+.slide{position:absolute;inset:0;padding:8.5vh 6vw calc(74px + 2.4vh);
+  display:flex;flex-direction:column;justify-content:flex-start;gap:1.8vh;
+  opacity:0;visibility:hidden;transform:translateX(60px) scale(.985);
+  transition:all .5s cubic-bezier(.22,1,.36,1);overflow:auto;background:var(--paper)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-60px) scale(.985)}
+/* no child of a slide may ever SHRINK (an overflow:hidden flex item
+   collapses and clips its content at narrow viewports) */
+.slide>*{flex-shrink:0}
+.slide.active .reveal{animation:rise .6s both}
+.slide.active .reveal:nth-child(2){animation-delay:.07s}
+.slide.active .reveal:nth-child(3){animation-delay:.14s}
+.slide.active .reveal:nth-child(4){animation-delay:.21s}
+.slide.active .reveal:nth-child(5){animation-delay:.28s}
+.slide.active .reveal:nth-child(6){animation-delay:.35s}
+.slide.active .reveal:nth-child(7){animation-delay:.42s}
+.slide.active .reveal:nth-child(8){animation-delay:.49s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:clamp(.82rem,1.35vw,1.05rem);font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.eyebrow.gold{color:var(--gold)}
+.eyebrow.blue{color:var(--blue)}
+.eyebrow.rust{color:var(--rust)}
+h1{font-weight:800;font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.15;letter-spacing:-.01em}
+h1 em{color:var(--accent);font-style:normal}
+.rule{width:70px;height:4px;border-radius:99px;background:var(--accent)}
+.gradline{height:6px;width:min(420px,60%);border-radius:99px;background:var(--grad)}
+p.lead{font-size:clamp(1.1rem,1.9vw,1.45rem);line-height:1.55;color:#4a463d;max-width:75ch}
+p.lead strong, p.lead b{color:var(--accent)}
+.task{font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.55;font-weight:500}
+.task strong{color:var(--accent)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(.85rem,1.6vw,1.3rem)}
+.card.tint{background:var(--accent-soft);border-color:#d5e2dd}
+.card.gold{background:var(--gold-soft);border-color:#e8dcb8}
+.card.rust{background:var(--rust-soft);border-color:#e8d0c9}
+.card.blue{background:var(--blue-soft);border-color:#cfdff0}
+.card.topline{border-top:4px solid var(--accent)}
+.card.topline-gold{border-top:4px solid var(--gold)}
+.card.topline-blue{border-top:4px solid var(--blue)}
+.card.topline-rust{border-top:4px solid var(--rust)}
+.power{border:2px dashed var(--accent);border-radius:var(--radius);
+  padding:clamp(.85rem,1.6vw,1.3rem);background:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.7rem,1.6vw,1.2rem)}
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chip{border:1.5px solid var(--line);border-radius:99px;padding:.28em .8em;
+  font-size:clamp(.95rem,1.6vw,1.25rem);font-weight:600;background:#fff;user-select:none}
+button.chip{cursor:pointer;font-family:'Inter',sans-serif;color:var(--ink);
+  transition:border-color .15s ease,transform .15s ease}
+button.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+.item{display:flex;gap:.7em;align-items:baseline;padding:.45em 0;border-bottom:1px dashed var(--line);
+  font-size:clamp(1.05rem,1.85vw,1.4rem);line-height:1.5}
+.item:last-child{border-bottom:none}
+.item .no{font-weight:800;color:var(--accent);min-width:1.4em}
+.flip{cursor:pointer;border-radius:8px;transition:background .2s}
+.flip:hover{background:var(--accent-soft)}
+.flip .back{color:var(--accent);opacity:0;transition:opacity .2s;font-weight:700;font-size:.92em}
+.flip.shown .back{opacity:1}
+/* judge boxes: tick right / missed per phrase — a self-score on the screen */
+.jc{margin-left:auto;display:inline-flex;gap:.35em;flex-shrink:0;align-self:center}
+.jbx{width:1.9em;height:1.9em;border-radius:50%;border:1.5px solid var(--line);background:#fff;
+  cursor:pointer;font-size:.98rem;font-weight:800;color:var(--ink-soft);line-height:1;
+  font-family:'Inter',sans-serif;transition:all .15s}
+.jbx:hover{border-color:var(--ink-soft);color:var(--ink)}
+.jbx.ok.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.jbx.no.on{background:var(--rust);border-color:var(--rust);color:#fff}
+/* pronunciation: IPA + a listen button in the gloss line */
+.ipa{color:var(--blue);font-weight:700;white-space:nowrap}
+.sayb{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:.05em .55em;
+  cursor:pointer;font-size:.88em;vertical-align:middle;margin:0 .25em;transition:all .15s}
+.sayb:hover{border-color:var(--blue)}
+/* the tense colour code (standing rule): present blue · past red ·
+   the participle purple — time paints only time */
+.tB{color:var(--blue);font-weight:800}
+.tR{color:var(--rust);font-weight:800}
+.tP{color:var(--purple);font-weight:800}
+.vb{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.vb .vbh{background:var(--accent-soft);color:var(--accent);font-weight:800;
+  font-size:clamp(.85rem,1.4vw,1.05rem);letter-spacing:.06em;text-transform:uppercase;
+  padding:.35em .9em;border-bottom:1px solid var(--line)}
+.vb .vbb{padding:.5em .9em}
+.hint{font-size:clamp(.88rem,1.4vw,1.08rem);color:var(--ink-soft);font-style:italic}
+.glossline{font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.5;color:var(--ink);
+  border-left:3px solid var(--accent);padding:.3em 0 .3em .9em;min-height:2.2em}
+.glossline b{color:var(--accent)}
+.quote{font-size:clamp(1.08rem,1.85vw,1.4rem);line-height:1.6;color:#3d382f;font-style:italic}
+.quote b{color:var(--rust);font-style:normal}
+.art{font-size:clamp(1.08rem,1.8vw,1.35rem);line-height:1.7;color:#33302a}
+.art p{margin:.55em 0}
+.art blockquote{border-left:3px solid var(--rust);padding:.2em 0 .2em .9em;margin:.6em 0;
+  color:var(--rust);font-weight:600}
+a.plainlink{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:.2em;word-break:break-all}
+#readbig .art{max-width:900px;margin:0 auto}
+/* ---------- THE CORNERS V2 — pinned emoji pills ---------- */
+.pill{position:fixed;z-index:150;border:2px solid var(--line);background:rgba(255,255,255,.95);
+  backdrop-filter:blur(8px);color:var(--ink);font-family:'Inter',sans-serif;
+  font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1;
+  padding:.42em .6em;border-radius:99px;cursor:pointer;
+  box-shadow:0 3px 10px rgba(35,39,46,.10);transition:transform .12s,border-color .12s}
+.pill:hover{transform:scale(1.08);border-color:var(--accent)}
+#pardonBtn{top:max(10px,1.6vh);left:max(10px,1.6vw)}
+/* ---------- 🙋 Pardon? — the one universal list (top-left popup) ---------- */
+#pq{position:fixed;left:max(10px,1.6vw);top:calc(58px + 1.2vh);z-index:150;width:min(420px,92vw);
+  background:#fff;border:2px solid var(--line);border-radius:16px;padding:.75em .9em .9em;
+  display:none;flex-direction:column;gap:.35em;box-shadow:0 16px 40px rgba(35,39,46,.22)}
+#pq.on{display:flex;animation:rise .25s both}
+#pq .pq-head{display:flex;align-items:center;gap:.45em;font-size:.92rem;color:var(--ink-soft);padding:0 .2em .2em}
+#pq .a-sp{flex:1}
+#pq .pq-head button{border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.12em .6em;cursor:pointer;font-family:'Inter',sans-serif;font-size:.85rem;color:var(--ink-soft)}
+#pq .pq-head button:hover{border-color:var(--ink-soft);color:var(--ink)}
+#pq .pqRow{display:flex;align-items:center;gap:.6em;font-size:clamp(1rem,1.9vw,1.2rem);
+  font-weight:600;color:var(--ink);padding:.3em .5em;border-radius:10px;line-height:1.35}
+#pq .pqRow:hover{background:var(--accent-soft)}
+#pq .pqRow .pqE{flex:0 0 1.6em;text-align:center;font-weight:400}
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(251,250,247,.99);display:none;
+  flex-direction:column;gap:1.2vh;padding:4vh 6vw;overflow:auto}
+.overlay.open{display:flex}
+.overlay .closer{position:absolute;top:2.2vh;right:max(10px,1.6vw);
+  font-size:clamp(.9rem,1.4vw,1.15rem);font-weight:600;color:var(--ink-soft);cursor:pointer}
+.overlay .closer:hover{color:var(--ink)}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+/* the Russian behind a click — the presentation cards */
+.rud{margin-top:.3em}
+.rud summary{cursor:pointer;color:var(--ink-soft);font-size:.78em;font-weight:700;list-style:none}
+.rud summary::-webkit-details-marker{display:none}
+.rud summary::before{content:"▸ "}
+.rud[open] summary::before{content:"▾ "}
+.rud .ru{color:var(--rust);font-weight:700}
+/* the book's pages, on screen — the course slides */
+.bpagerow{display:flex;gap:.8em;margin:.4em 0;align-items:flex-start}
+.bpage{width:48%;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.10)}
+/* the click exercises — the sitting, clickable (the planner's mechanic) */
+.qx{padding:.5em 0;border-bottom:1px dashed var(--line)}
+.qx:last-child{border-bottom:none}
+.qxt{font-size:clamp(1rem,1.75vw,1.3rem);line-height:1.5}
+.qopts{display:flex;flex-wrap:wrap;gap:.45em;margin:.45em 0 .1em}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.22em .8em;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;
+  font-size:clamp(.92rem,1.55vw,1.15rem);color:var(--ink);transition:all .15s;text-align:left}
+.opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+.opt.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.reveal{border-color:var(--accent);color:var(--accent);border-style:dashed}
+.opt.no{background:var(--rust-soft);border-color:var(--rust);color:var(--rust);
+  text-decoration:line-through}
+.opt.fade{opacity:.35}
+.qx.done .opt{cursor:default;transform:none!important}
+.qwhy{display:none;margin:.35em 0 .1em;font-size:clamp(.9rem,1.5vw,1.1rem);
+  color:var(--ink-soft);line-height:1.45}
+.qwhy.on{display:block}
+.qwhy b{color:var(--accent)}
+.hintkey{font-size:clamp(.85rem,1.4vw,1.05rem);color:var(--ink-soft);font-style:italic}
+/* 4.3's inline gaps — two clicks per gap, inside the email's own lines */
+.emailtext{font-size:clamp(1rem,1.7vw,1.25rem);line-height:2.05;color:#33302a}
+.hb{color:var(--ink-soft);font-style:italic;font-size:.82em;white-space:nowrap}
+.g3{display:inline-flex;gap:.28em;vertical-align:baseline;margin:0 .12em}
+.g3o{border:1.5px solid var(--line);background:#fff;border-radius:.7em;
+  padding:.06em .5em;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;
+  font-size:.86em;color:var(--ink);transition:all .15s;line-height:1.5}
+.g3o:hover{border-color:var(--accent)}
+.g3o.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.g3o.reveal{border-color:var(--accent);color:var(--accent);border-style:dashed}
+.g3o.no{background:var(--rust-soft);border-color:var(--rust);color:var(--rust);text-decoration:line-through}
+.g3o.fade{opacity:.35}
+.g3.done .g3o{cursor:default}
+/* the type-in rows — the Murphy exercises, typed (the u4-ex43 pattern) */
+.gin{border:none;border-bottom:2px solid var(--line);background:var(--gold-soft);
+  font-family:'Inter',sans-serif;font-weight:600;font-size:1em;color:var(--ink);
+  padding:.05em .45em;width:12em;border-radius:.4em .4em 0 0;transition:all .15s}
+.gin:focus{outline:none;border-bottom-color:var(--accent);background:#fff}
+.gin.lt{width:2.6em;text-align:center}
+.typelead{font-size:clamp(1rem,1.8vw,1.22rem);line-height:1.6;color:var(--ink-soft);
+  font-style:italic;margin:.2em 0}
+.exrow{padding:.42em 0;border-bottom:1px dashed var(--line);
+  font-size:clamp(1rem,1.8vw,1.25rem);line-height:1.6}
+.exrow:last-child{border-bottom:none}
+.exrow .no{font-weight:800;color:var(--accent);min-width:1.4em;display:inline-block}
+/* the cartoon on the slide — the joke clips replay from their second */
+.vwrap{position:relative;border-radius:14px;overflow:hidden;background:#000;
+  aspect-ratio:16/9;max-height:44vh;align-self:start}
+.vwrap video{display:block;width:100%;height:100%;object-fit:contain}
+.tchip{cursor:pointer;font-family:'Inter',sans-serif;font-weight:700;
+  font-size:clamp(.78rem,1.2vw,.95rem);border:1.5px solid var(--blue);color:var(--blue);
+  background:#fff;border-radius:99px;padding:.06em .7em;white-space:nowrap;
+  vertical-align:middle;margin-right:.5em;transition:all .15s}
+.tchip:hover{background:var(--blue);color:#fff}
+.g57{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+/* the mini-play — the gaps inside the lines */
+.bank{border:1.5px dashed var(--line);border-radius:12px;padding:.5em .8em;background:#fff}
+.bankline .chip{font-size:clamp(.82rem,1.25vw,.98rem);padding:.2em .7em}
+.bank .task{margin-bottom:.35em}
+.play{display:flex;flex-direction:column;gap:.05em}
+.pl{display:flex;gap:.6em;align-items:baseline;padding:.14em .5em;
+  font-size:clamp(.98rem,1.5vw,1.15rem);line-height:1.45}
+.pl:nth-child(even){background:var(--accent-soft);border-radius:10px}
+.pl .who{flex:0 0 8.6em;font-weight:800;font-size:.7em;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--rust)}
+.pl.me .who{color:var(--blue)}
+.gap{cursor:pointer;border-bottom:2px dashed var(--accent);font-weight:800;white-space:nowrap}
+.gap .dots{color:var(--ink-soft)}
+.gap .back{color:var(--accent);opacity:0;transition:opacity .2s}
+.gap.shown .dots{display:none}
+.gap.shown .back{opacity:1}
+/* the compact rows: six lines / the jokes — the slide fits one screen */
+.lines .item{font-size:clamp(.95rem,1.45vw,1.12rem);line-height:1.4;padding:.22em 0}
+.card.jokes .item{font-size:clamp(.98rem,1.5vw,1.15rem);line-height:1.45;padding:.35em 0}
+.power.slim{padding:.55em 1.1em}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- 1 · OPENER — the ritual + the cartoon lesson -->
+<section class="slide scroll">
+  <div class="eyebrow gold reveal">Lesson 012 · the cartoon · six phrases to steal</div>
+  <h1 class="reveal">Things are looking up — <em>six phrases from the cartoon</em></h1>
+  <div class="rule reveal" style="background:var(--gold)"></div>
+  <div class="card blue reveal">
+    <p class="task" style="font-size:clamp(1.05rem,1.8vw,1.4rem)">💬 <strong>How are you today?</strong>
+    Answer the way the day feels — and ask me back.</p>
+    <div class="chips" style="margin-top:.4em">
+      <span class="chip">I'm fine</span><span class="chip">I'm good</span><span class="chip">I'm well</span><span class="chip">I'm OK</span>
+    </div>
+  </div>
+  <div class="card gold reveal">
+    <p class="task" style="font-size:clamp(1rem,1.7vw,1.3rem)">🎬 <strong>The cartoon you watched</strong> — today it works for you:</p>
+    <div class="item"><span class="no">1</span><span>Your <strong>homework</strong> — the cartoon, the six phrases, your sentence — slide 2.</span></div>
+    <div class="item"><span class="no">2</span><span><strong>The story</strong> — told by you, ninety seconds — slide 3.</span></div>
+    <div class="item"><span class="no">3</span><span><strong>The six phrases</strong> — in the cartoon, then in your life — slides 4–6.</span></div>
+    <div class="item"><span class="no">4</span><span><strong>The jokes</strong> and <strong>the mini-play</strong> — slides 7–8.</span></div>
+    <div class="item"><span class="no">5</span><span><strong>A dream</strong>, the treasure, the close — slides 9–12.</span></div>
+  </div>
+  <div class="card tint reveal">
+    <p class="task" style="font-size:clamp(1rem,1.7vw,1.3rem)"><strong>Prepare ahead</strong>:
+    ▶ the cartoon is on the screen — nothing to print · ☕ water.</p>
+  </div>
+  <p class="hint reveal">build 30.11 · v1</p>
+</section>
+
+<!-- 2 · THE HW COURT — the cartoon homework + the older jobs -->
+<section class="slide scroll">
+  <div class="eyebrow gold reveal">The homework court · the cartoon week</div>
+  <h1 class="reveal">You watched it — <em>now it's yours</em></h1>
+  <div class="rule reveal" style="background:var(--gold)"></div>
+  <div class="card topline-gold reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span>The <strong>cartoon</strong> — watched? <span class="back">→ Which character did you like most? Which moment made you smile?</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span>The <strong>six phrases</strong> — your tiny check. <span class="back">→ under the weather · take it easy · You shouldn't have! · The more the merrier · Things are looking up · look on the bright side</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span>Your <strong>one sentence</strong> — say it. <span class="back">→ Say it again, slower. Which phrase did you choose?</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span>The <strong>bonus</strong> — did you tell somebody at home about the cartoon? <span class="back">→ What did they say back? Not yet? A smile — it was a bonus.</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">5</span><span>The <strong>typed page</strong> — the two presents, 21 gaps. <span class="back">→ Which two gaps were the hard ones?</span></span></div>
+  </div>
+  <div class="power reveal">
+    <p class="task" style="font-size:clamp(1.05rem,1.8vw,1.4rem)">⚡ Say <strong>one phrase</strong> you remember — without looking.</p>
+  </div>
+</section>
+
+<!-- 3 · THE STORY — told by her, ninety seconds -->
+<section class="slide scroll">
+  <div class="eyebrow blue reveal">The story · ninety seconds · no stopping</div>
+  <h1 class="reveal">Tell me the cartoon — <em>mistakes are welcome</em></h1>
+  <div class="rule reveal" style="background:var(--blue)"></div>
+  <p class="task reveal">Ninety seconds. Don't stop — if a word is missing, <strong>describe it</strong>.
+  I help only if you ask (🙋). Stuck? Open a step.</p>
+  <div class="card blue reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span><strong>Who is ill?</strong> <span class="back">→ Moominmamma — her nose is like a giant tomato. The Mymble and her many children come to help.</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span><strong>The dream.</strong> <span class="back">→ In the attic Moomintroll finds her old hot-air balloon. Her dream: to fly round the world. She shelved it.</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span><strong>The surprise.</strong> <span class="back">→ Moomintroll, Snork and Snorkmaiden repair the balloon — “the way Mamma remembers it.”</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span><strong>The problem.</strong> <span class="back">→ A balloon can't steer. A mountain is close. They lose weight — the socks, the hankies… and Moominmamma jumps out.</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">5</span><span><strong>The end.</strong> <span class="back">→ Moominmamma pulls the balloon down — a perfect landing in a tree. The Mymble family gets a new home.</span></span></div>
+  </div>
+  <div class="power reveal">
+    <p class="task" style="font-size:clamp(1.05rem,1.8vw,1.4rem)">⚡ Once more — in <strong>three sentences</strong> only.</p>
+  </div>
+</section>
+
+<!-- 4 · THE SIX PHRASES — the cartoon's own lines -->
+<section class="slide scroll">
+  <div class="eyebrow gold reveal">The six phrases · in their own lines</div>
+  <h1 class="reveal">Six lines — <em>six phrases</em></h1>
+  <div class="rule reveal" style="background:var(--gold)"></div>
+  <div class="card tint bank bankline reveal">
+    <p class="task" style="font-size:clamp(1rem,1.7vw,1.3rem)">The line is missing its phrase. <strong>Say it — then flip.</strong>
+    <span class="hint">The bank is mixed up on purpose.</span></p>
+    <div class="chips">
+      <span class="chip">look on the bright side</span><span class="chip">you shouldn't have</span><span class="chip">the more the merrier</span><span class="chip">things are looking up</span><span class="chip">take it easy</span><span class="chip">under the weather</span>
+    </div>
+  </div>
+  <div class="card topline-gold lines reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span>“I'm just sorry to find you so <b>______</b>, Moominmamma.” <span class="hint">the Mymble</span> <span class="back">→ <b>under the weather</b> = to feel a little ill. <button class="sayb" data-say="under the weather" onclick="event.stopPropagation()">🔊</button></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span>“Mymble's here now, so you can <b>______</b> till you get better.” <span class="hint">Moomintroll</span> <span class="back">→ <b>take it easy</b> = rest, don't work hard. <button class="sayb" data-say="take it easy" onclick="event.stopPropagation()">🔊</button></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span>“<b>______</b>, Mymble. Really, I mean it. You should stop.” <span class="hint">Moominpappa</span> <span class="back">→ <b>You shouldn't have!</b> = the polite “thank you” for a present or a kindness. <button class="sayb" data-say="You shouldn't have!" onclick="event.stopPropagation()">🔊</button></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span>“<b>______</b>, Snorkmaiden.” <span class="hint">when she asks to come along</span> <span class="back">→ <b>The more the merrier</b> = more people is better. <button class="sayb" data-say="The more the merrier" onclick="event.stopPropagation()">🔊</button></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">5</span><span>“<b>______</b>, all right. We should celebrate.” <span class="hint">in the balloon</span> <span class="back">→ <b>Things are looking up</b> = the situation is getting better. <button class="sayb" data-say="Things are looking up" onclick="event.stopPropagation()">🔊</button></span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">6</span><span>“<b>______</b>. We're gonna get a much closer view of those lovely mountains.” <span class="hint">as the rocks come near</span> <span class="back">→ <b>Look on the bright side</b> = find the good in a bad situation. <button class="sayb" data-say="look on the bright side" onclick="event.stopPropagation()">🔊</button></span></span></div>
+  </div>
+  <div class="power slim reveal">
+    <p class="task" style="font-size:clamp(1rem,1.7vw,1.3rem)">⚡ Say each phrase once more — <strong>as one breath</strong>.</p>
+  </div>
+</section>
+
+<!-- 5 · THE PHRASES IN HER LIFE — one to three -->
+<section class="slide scroll">
+  <div class="eyebrow blue reveal">Your turn · the phrases in your life · one to three</div>
+  <h1 class="reveal">Three questions — <em>three phrases, your life</em></h1>
+  <div class="rule reveal" style="background:var(--blue)"></div>
+  <p class="task reveal">Answer with the phrase <strong>inside</strong> your answer. One minute each — don't stop. Stuck? Open the starter.</p>
+  <div class="card blue reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span><strong>Under the weather.</strong> Who in your family was under the weather this month? What did you do for them? <span class="back">→ Start: “Last week I was a bit under the weather, so…”</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span><strong>Take it easy.</strong> Who in your life needs to hear “Take it easy”? Why? <span class="back">→ Start: “My friend never rests — I want to tell her: take it easy…”</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span><strong>You shouldn't have!</strong> Tell me about a gift that made you say it. <span class="back">→ Start: “Last New Year my friend brought me…”</span></span></div>
+  </div>
+  <div class="power reveal">
+    <p class="task" style="font-size:clamp(1.05rem,1.8vw,1.4rem)">⚡ Choose one question — answer it again, <strong>thirty seconds longer</strong>.</p>
+  </div>
+</section>
+
+<!-- 6 · THE PHRASES IN HER LIFE — four to six -->
+<section class="slide scroll">
+  <div class="eyebrow blue reveal">Your turn · the phrases in your life · four to six</div>
+  <h1 class="reveal">Three more — <em>your table, your month, your good side</em></h1>
+  <div class="rule reveal" style="background:var(--blue)"></div>
+  <div class="card blue reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span><strong>The more the merrier.</strong> At your table on a holiday — the more the merrier, or two is enough? <span class="back">→ Start: “On New Year's Eve we are usually…”</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">5</span><span><strong>Things are looking up.</strong> What is looking up in your life this month? <span class="back">→ Start: “December is here, and…”</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">6</span><span><strong>Look on the bright side.</strong> Tell me one bad thing that had a good side. <span class="back">→ Start: “Last month I … — but look on the bright side…”</span></span></div>
+  </div>
+  <div class="power reveal">
+    <p class="task" style="font-size:clamp(1.05rem,1.8vw,1.4rem)">⚡ Now <strong>you ask me one</strong> — and listen for my phrase.</p>
+  </div>
+</section>
+
+<!-- 7 · THE JOKES — one line, two meanings (the clips replay) -->
+<section class="slide scroll">
+  <div class="eyebrow rust reveal">The jokes · one line, two meanings</div>
+  <h1 class="reveal">Why is it funny? — <em>watch, then explain</em></h1>
+  <div class="rule reveal" style="background:var(--rust)"></div>
+  <div class="grid2 g57 reveal">
+    <div class="vwrap"><video id="toon" preload="none" playsinline controls poster="../media/kb1-u20-gift-moomin-poster.jpg"></video></div>
+    <div class="card topline-rust jokes">
+      <div class="item flip" onclick="this.classList.toggle('shown')"><span><button class="tchip" data-t="482" type="button">▶ 8:02</button>“I know you won't <b>let me down</b>.” <span class="back">→ to drop somebody — a real fear in a balloon! — AND to disappoint them.</span></span></div>
+      <div class="item flip" onclick="this.classList.toggle('shown')"><span><button class="tchip" data-t="377" type="button">▶ 6:17</button>“You shouldn't have. Really — <b>you should stop</b>.” <span class="back">→ the polite “thank you”… that turns literal: please stop cooking.</span></span></div>
+      <div class="item flip" onclick="this.classList.toggle('shown')"><span><button class="tchip" data-t="785" type="button">▶ 13:05</button>“<b>Things are looking up</b>, all right.” <span class="back">→ they really ARE looking up — at the balloon. And: things are getting better.</span></span></div>
+      <div class="item flip" onclick="this.classList.toggle('shown')"><span><button class="tchip" data-t="970" type="button">▶ 16:10</button>“No, I mean <b>literally</b> — right now, in the balloon.” <span class="back">→ “to move out” = to grow up and leave home. She means it literally: she is too heavy — she jumps.</span></span></div>
+    </div>
+  </div>
+  <div class="power slim reveal">
+    <p class="task" style="font-size:clamp(1rem,1.7vw,1.3rem)">⚡ Which joke is the funniest? <strong>Say why</strong> — in English.</p>
+  </div>
+</section>
+
+<!-- 8 · THE MINI-PLAY — two roles, six gaps -->
+<section class="slide scroll">
+  <div class="eyebrow gold reveal">Say it like Moominmamma · a two-minute play</div>
+  <h1 class="reveal">The visitor — <em>you and me, two roles</em></h1>
+  <div class="rule reveal" style="background:var(--gold)"></div>
+  <div class="bank bankline reveal">
+    <p class="task" style="font-size:clamp(1rem,1.7vw,1.3rem)">Fill the gaps aloud — then we read it together. <strong>Then we swap.</strong>
+    <span class="hint">Every phrase once.</span></p>
+    <div class="chips">
+      <span class="chip">the more the merrier</span><span class="chip">look on the bright side</span><span class="chip">under the weather</span><span class="chip">things are looking up</span><span class="chip">You shouldn't have</span><span class="chip">take it easy</span>
+    </div>
+  </div>
+  <div class="card topline-gold reveal">
+    <div class="play">
+      <div class="pl me"><span class="who">Visitor · me</span><span class="tx">Hello! You look a bit <span class="gap" onclick="this.classList.toggle('shown')"><span class="dots">______</span><span class="back">under the weather</span></span>.</span></div>
+      <div class="pl"><span class="who">Friend · you</span><span class="tx">Yes — just a cold. Come in, sit down.</span></div>
+      <div class="pl me"><span class="who">Visitor · me</span><span class="tx">I brought you soup. And a cake.</span></div>
+      <div class="pl"><span class="who">Friend · you</span><span class="tx">Oh — <span class="gap" onclick="this.classList.toggle('shown')"><span class="dots">______</span><span class="back">You shouldn't have!</span></span> You really shouldn't have. <span class="hint">(we laugh)</span></span></div>
+      <div class="pl me"><span class="who">Visitor · me</span><span class="tx">Haha. Now <span class="gap" onclick="this.classList.toggle('shown')"><span class="dots">______</span><span class="back">take it easy</span></span> — I'll make the tea. Is your son at home?</span></div>
+      <div class="pl"><span class="who">Friend · you</span><span class="tx">No, he's at his football. But call your daughter too — <span class="gap" onclick="this.classList.toggle('shown')"><span class="dots">______</span><span class="back">the more the merrier</span></span>.</span></div>
+      <div class="pl me"><span class="who">Visitor · me</span><span class="tx">Good idea. And how is your week going?</span></div>
+      <div class="pl"><span class="who">Friend · you</span><span class="tx">Not bad. Monday was hard, but <span class="gap" onclick="this.classList.toggle('shown')"><span class="dots">______</span><span class="back">things are looking up</span></span> now.</span></div>
+      <div class="pl me"><span class="who">Visitor · me</span><span class="tx">That's the spirit. Rain again today…</span></div>
+      <div class="pl"><span class="who">Friend · you</span><span class="tx"><span class="gap" onclick="this.classList.toggle('shown')"><span class="dots">______</span><span class="back">Look on the bright side</span></span> — the garden loves it!</span></div>
+    </div>
+  </div>
+  <div class="power slim reveal">
+    <p class="task" style="font-size:clamp(1rem,1.7vw,1.3rem)">⚡ Which line could you <strong>really say this week</strong>? Say it — about your week.</p>
+  </div>
+</section>
+
+<!-- 9 · ONE MINUTE ON A DREAM -->
+<section class="slide scroll">
+  <div class="eyebrow gold reveal">One minute · no stopping</div>
+  <h1 class="reveal">A dream you shelved — <em>or the one you are living</em></h1>
+  <div class="rule reveal" style="background:var(--gold)"></div>
+  <p class="lead reveal">Moominmamma <strong>shelved</strong> her dream — put it away for later. Then one day it flew again. Tell me about a dream of yours.</p>
+  <div class="card gold reveal">
+    <p class="task">Three steps — one minute, don't stop:</p>
+    <div class="item"><span class="no">1</span><span><strong>When you were twenty</strong> — what did you dream about?</span></div>
+    <div class="item"><span class="no">2</span><span><strong>What happened</strong> to the dream?</span></div>
+    <div class="item"><span class="no">3</span><span><strong>And now?</strong> — shelved, living, or flying again?</span></div>
+  </div>
+  <p class="hint reveal">words to carry, if you like:</p>
+  <div class="chips reveal">
+    <span class="chip">things are looking up</span><span class="chip">look on the bright side</span><span class="chip">to shelve a dream</span>
+  </div>
+  <div class="power reveal">
+    <p class="task" style="font-size:clamp(1.05rem,1.8vw,1.4rem)">⚡ In one sentence: <strong>what did you learn from Moominmamma?</strong></p>
+  </div>
+</section>
+
+<!-- 10 · THE TREASURE — who jumps first? -->
+<section class="slide scroll">
+  <div class="eyebrow rust reveal">The treasure · one small deduction</div>
+  <h1 class="reveal">Who stays in the balloon?</h1>
+  <div class="rule reveal" style="background:var(--rust)"></div>
+  <div class="card gold reveal">
+    <p class="task">🧠 <strong>Three friends are in a small balloon</strong> — Anna, Boris and Victor. The balloon is too heavy: <strong>the heaviest one jumps first.</strong></p>
+    <div class="item"><span class="no">•</span><span>Boris is <strong>heavier than</strong> Anna.</span></div>
+    <div class="item"><span class="no">•</span><span>Victor is <strong>lighter than</strong> Anna.</span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">?</span><span>Who jumps first? And who never needs to jump? <span class="back">→ Victor is the lightest, then Anna, then Boris. <b>Boris</b> jumps first — <b>Victor</b> never needs to.</span></span></div>
+  </div>
+  <div class="power reveal">
+    <p class="task" style="font-size:clamp(1.05rem,1.8vw,1.4rem)">⚡ In the cartoon the <strong>mother</strong> jumps — not because she is heavy. <strong>Why?</strong></p>
+  </div>
+</section>
+
+<!-- 11 · CLOSE -->
+<section class="slide scroll">
+  <div class="eyebrow blue reveal">The close</div>
+  <h1 class="reveal">A cartoon for the smile — <em>six phrases for life</em></h1>
+  <div class="rule reveal" style="background:var(--blue)"></div>
+  <div class="card gold reveal">
+    <p class="task" style="text-align:center;font-size:clamp(1.1rem,1.9vw,1.45rem)">💛 <strong>Things are looking up. · Look on the bright side. · The more the merrier.</strong><br>
+    <span class="hint">say the six back — one line each</span></p>
+  </div>
+  <div class="card blue reveal">
+    <p class="task" style="font-size:clamp(1.05rem,1.8vw,1.4rem)">📖 <strong>The cartoon's last line:</strong><br>
+    “Life is very charming indeed, when you're surrounded by the ones you love.”</p>
+  </div>
+</section>
+
+<!-- 12 · THE PHRASES COURT — Russian in, English out -->
+<section class="slide scroll">
+  <div class="eyebrow blue reveal">The phrases court · Russian in, English out</div>
+  <h1 class="reveal">Six phrases — <em>now they answer to you</em></h1>
+  <div class="rule reveal" style="background:var(--blue)"></div>
+  <p class="task reveal">Say the whole phrase. I keep score.</p>
+  <div class="card topline-blue reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span>я немного приболела <span class="back">→ <b>under the weather</b> <button class="sayb" data-say="under the weather" onclick="event.stopPropagation()">🔊</button> — <i>I'm a bit under the weather.</i></span></span><span class="jc" data-g="1"><button class="jbx ok" title="she was right">✓</button><button class="jbx no" title="she missed it">✗</button></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span>отдохни, не перенапрягайся <span class="back">→ <b>take it easy</b> <button class="sayb" data-say="take it easy" onclick="event.stopPropagation()">🔊</button> — <i>Take it easy for a week.</i></span></span><span class="jc" data-g="2"><button class="jbx ok" title="she was right">✓</button><button class="jbx no" title="she missed it">✗</button></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span>ну что ты! (про подарок) <span class="back">→ <b>You shouldn't have!</b> <button class="sayb" data-say="You shouldn't have!" onclick="event.stopPropagation()">🔊</button> — the polite “thank you”.</span></span><span class="jc" data-g="3"><button class="jbx ok" title="she was right">✓</button><button class="jbx no" title="she missed it">✗</button></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span>чем больше, тем веселее <span class="back">→ <b>The more the merrier</b> <button class="sayb" data-say="The more the merrier" onclick="event.stopPropagation()">🔊</button> — <i>The more the merrier — bring your friend.</i></span></span><span class="jc" data-g="4"><button class="jbx ok" title="she was right">✓</button><button class="jbx no" title="she missed it">✗</button></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">5</span><span>дела идут на лад <span class="back">→ <b>Things are looking up</b> <button class="sayb" data-say="Things are looking up" onclick="event.stopPropagation()">🔊</button> — <i>Things are looking up at work.</i></span></span><span class="jc" data-g="5"><button class="jbx ok" title="she was right">✓</button><button class="jbx no" title="she missed it">✗</button></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">6</span><span>смотри на светлую сторону <span class="back">→ <b>look on the bright side</b> <button class="sayb" data-say="look on the bright side" onclick="event.stopPropagation()">🔊</button> — <i>Look on the bright side — nobody was hurt.</i></span></span><span class="jc" data-g="6"><button class="jbx ok" title="she was right">✓</button><button class="jbx no" title="she missed it">✗</button></span></div>
+  </div>
+  <p class="hint reveal">whoever owns all six tonight — owns them for good.</p>
+</section>
+<!-- pinned pill — 🙋 top-left -->
+<button id="pardonBtn" class="pill" title="Pardon? — class phrases (P)">🙋</button>
+
+<!-- 🙋 Pardon? — the one universal list -->
+<div id="pq">
+  <div class="pq-head"><span>say it in class</span><span class="a-sp"></span>
+    <button id="pqX" title="close (Esc / P)">✕</button></div>
+  <div class="pqRow"><span class="pqE">🙋</span>Pardon?</div>
+  <div class="pqRow"><span class="pqE">❓</span>What does <b>___</b> mean?</div>
+  <div class="pqRow"><span class="pqE">🆘</span>Can you help me?</div>
+  <div class="pqRow"><span class="pqE">🔁</span>Can you repeat, please?</div>
+  <div class="pqRow"><span class="pqE">🇬🇧</span>How do you say <b>___</b> in English?</div>
+  <div class="pqRow"><span class="pqE">🤷</span>I don't understand.</div>
+</div>
+
+<div id="nav">
+  <button id="prev" aria-label="previous">‹</button><span id="counter">1 / 12</span>
+  <button id="next" aria-label="next">›</button><button id="fs" aria-label="fullscreen">⛶</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const bar=document.getElementById('bar'),cnt=document.getElementById('counter'),
+prev=document.getElementById('prev'),next=document.getElementById('next');
+function go(n){
+  if(n<0||n>=slides.length)return;
+  document.querySelectorAll('video,audio').forEach(m=>{try{m.pause()}catch(e){}});
+  slides[i].classList.remove('active');
+  if(n>i)slides[i].classList.add('prev');
+  i=n;const s=slides[i];s.classList.remove('prev');s.classList.add('active');
+  bar.style.width=((i+1)/slides.length*100)+'%';
+  cnt.textContent=(i+1)+' / '+slides.length;
+  history.replaceState(null,'','#'+(i+1));
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+}
+prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+/* voice warm-up: WebKit loads voices lazily — touch them at load so the
+   en-GB pick is ready by lesson time */
+(function(){try{
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged=()=>{speechSynthesis.getVoices()};
+}catch(e){}})();
+function sayWord(t){
+  try{
+    const u=new SpeechSynthesisUtterance(t);
+    const vs=(speechSynthesis.getVoices()||[]).filter(v=>v.lang&&v.lang.indexOf('en')===0);
+    const gb=vs.find(v=>/en[-_]GB/i.test(v.lang))||vs[0];
+    if(gb)u.voice=gb;
+    u.rate=.9;u.pitch=1;
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){}
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('.sayb');
+  if(s)sayWord(s.dataset.say);
+  const c=e.target.closest('.overlay .closer');
+  if(c)document.getElementById(c.dataset.close).classList.remove('open');
+  const o=e.target.closest('.overlay');
+  if(o&&e.target===o)o.classList.remove('open');
+});
+document.querySelectorAll('button.chip[data-w]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    let gl=b.closest('.slide').querySelector('.glossline');
+    if(gl)gl.innerHTML='<b>'+b.dataset.w+'</b> '+(b.dataset.p?'<span class="ipa">'+b.dataset.p+'</span> ':'')
+      +'<button class="sayb" data-say="'+b.dataset.w.replace(/\s*\(.*?\)/,'')+'" title="listen">🔊</button>'
+      +' — '+b.dataset.d;
+  });
+});
+/* the phrases court: per-phrase ✓/✗ — a self-score on the screen, one active
+   per pair, click again clears. Nothing is saved, nothing is sent. */
+document.querySelectorAll('.jc').forEach(c=>{
+  c.querySelectorAll('.jbx').forEach(b=>{
+    b.addEventListener('click',e=>{
+      e.stopPropagation();
+      const on=b.classList.contains('on');
+      c.querySelectorAll('.jbx').forEach(x=>x.classList.remove('on'));
+      if(!on)b.classList.add('on');
+    });
+  });
+});
+/* ---------- 🙋 Pardon — click / P opens the universal six ---------- */
+const pqPanel=document.getElementById('pq');
+function pqToggle(open){pqPanel.classList.toggle('on',open)}
+function pqEsc(){if(pqPanel.classList.contains('on')){pqPanel.classList.remove('on');return true}return false}
+document.getElementById('pardonBtn').onclick=()=>pqToggle(!pqPanel.classList.contains('on'));
+document.getElementById('pqX').onclick=()=>pqToggle(false);
+document.addEventListener('keydown',e=>{
+  if(e.target instanceof Element&&e.target.matches('INPUT,TEXTAREA,AUDIO'))return;
+  if(e.metaKey||e.ctrlKey||e.altKey) return; /* ⌘C copy must work — every combo sleeps */
+  if(e.key==='Escape'){
+    if(pqEsc())return;
+    const openOv=document.querySelector('.overlay.open');
+    if(openOv){openOv.classList.remove('open');return}
+    return;
+  }
+  if((e.key==='p'||e.key==='P'||e.key==='з'||e.key==='З')){e.preventDefault();pqToggle(!pqPanel.classList.contains('on'));return}
+  if(pqPanel.classList.contains('on'))return; /* the list is open — other keys sleep */
+  if(e.key===' '){
+    const playing=[...document.querySelectorAll('video,audio')].find(m=>!m.paused);
+    if(playing){playing.pause();return;}
+  }
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();go(i+1);}
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(i-1);}
+  if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);
+  if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+});
+let wt=0;document.addEventListener('wheel',e=>{
+  const s=e.target instanceof Element?e.target.closest('.slide'):null;
+  if(s&&s.classList.contains('scroll'))return;
+  const t=Date.now();if(t-wt<650||Math.abs(e.deltaY)<25)return;wt=t;
+  go(i+(e.deltaY>0?1:-1));
+},{passive:true});
+let tx=0,ty=0;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1));},{passive:true});
+const h=parseInt(location.hash.slice(1));
+go(!isNaN(h)&&h>=1&&h<=slides.length?h-1:0);
+</script>
+<script>
+/* ── THE CLIP CHIPS — a ▶ chip seeks the cartoon to its second and plays.
+   The file is the site's own copy; if it does not load, the same file is
+   tried once more by its web address. Leaving the slide pauses it (go()). */
+(function(){
+  const v=document.getElementById('toon');
+  if(!v)return;
+  const LOCAL='../media/kb1-u20-gift-moomin.mp4';
+  const WEB='https://elena777-code.github.io/decks/media/kb1-u20-gift-moomin.mp4';
+  let pending=null,src=v.dataset.src||'local';
+  v.addEventListener('error',function(){
+    if(src==='local'){src='web';v.dataset.src='web';v.src=WEB;v.load()}
+  });
+  if(!v.getAttribute('src')){v.dataset.src='local';v.src=LOCAL}
+  function go2(){
+    if(pending===null)return;
+    const t=pending;pending=null;
+    try{v.currentTime=t}catch(e){}
+    const p=v.play();
+    if(p&&p.catch)p.catch(function(){});
+  }
+  function seekPlay(t){
+    pending=t;
+    v.preload='metadata';
+    if(v.readyState>=1)go2();
+    else{
+      v.addEventListener('loadedmetadata',function h(){v.removeEventListener('loadedmetadata',h);go2()});
+      v.load();
+    }
+  }
+  document.querySelectorAll('.tchip[data-t]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      const t=parseInt(b.dataset.t,10);
+      if(isNaN(t))return;
+      if(v.error&&src==='local'){src='web';v.dataset.src='web';v.src=WEB}
+      seekPlay(t);
+    });
+  });
+})();
+</script>
+</body>
+</html>
