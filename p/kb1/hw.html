@@ -641,8 +641,8 @@ function u21Big(src,alt){
 </details>
 
 <details class="hw-row">
-<summary><span class="txt"><span class="nm">Урок 17 · 5 dogs spin a top! 🐶</span><br><span class="dt">чтение: 5 dogs · shkola · листики · yes/no</span></span></summary>
-<div class="card hw-body u17-ovals" data-pkey="kb1-u17-" data-pn="4" data-ptitle="Урок 17 · 5 dogs spin a top! 🐶" data-pgame="kb1-u17-game" data-pylab="Yes-No">
+<summary><span class="txt"><span class="nm">Урок 17 · 5 dogs spin a top! 🐶</span><br><span class="dt">чтение: 5 dogs · shkola · листики · yes/no · typing S L</span></span></summary>
+<div class="card hw-body u17-ovals" data-pkey="kb1-u17-" data-pn="5" data-ptitle="Урок 17 · 5 dogs spin a top! 🐶" data-pgame="kb1-u17-game" data-pylab="Yes-No">
 <div class="expl">Сделай <b>все</b> задания и отметь их галочкой. Чтение — запиши видео Мисс Алёне 📲 В конце нажми «Отправить Мисс Елене» — и появится подарок: мультфильм! 🎁 <b>Нажми на овал — откроется задание!</b> 👆</div>
 
 <div class="item task ov1 tap"><span class="ic">📖</span><span class="tt"><span class="n">1 ·</span> <b>Читаем историю — 5 dogs spin a top! 🐶</b><small>GE g и o — читай и запиши видео!</small></span><button class="chip" id="pupp-chip-1" data-k="u17-ge">done</button></div>
@@ -682,7 +682,12 @@ function u21Big(src,alt){
 </div>
 </div>
 
-<div class="progress" id="pupp-prog">Отмечено: 0 из 4</div>
+<div class="item task ov5 tap"><span class="ic">⌨️</span><span class="tt"><span class="n">5 ·</span> <b>Печатаем — S и L! ⌨️</b><small>урок 4 — новые клавиши: s и l!</small></span><button class="chip" id="pupp-chip-5" data-k="u17-typing">done</button></div>
+<div class="panel" id="u17-panel-5">
+<p class="pinstr">— уро́к 4 печатания: новые клавиши <b>s</b> и <b>l</b> — нажимай их безымянными пальчиками, не глядя на клавиши! Пальчики возвращаются домой! 🏠</p>
+<a class="pbtn" href="https://elena777-code.github.io/decks/typing/home-row-04-sl.html" target="_blank" style="display:block;text-align:center;text-decoration:none;margin:8px auto;background:#74b9ff;color:#fff;border-radius:99px;padding:.5em 1.5em;font-family:'Fredoka',sans-serif;font-weight:700">⌨️ Играть — Touch typing · Lesson 4</a>
+</div>
+<div class="progress" id="pupp-prog">Отмечено: 0 из 5</div>
 <div class="who">
 <input id="pupp-name" placeholder="Имя" autocomplete="off">
 <input id="pupp-surn" placeholder="Ф" maxlength="1" autocomplete="off" title="Первая буква фамилии">
@@ -2305,6 +2310,13 @@ document.addEventListener('click',function(e){
   var c=e.target.closest('.chip'); if(!c) return;
   if(pupRoot(c)) pupTog(c);
 });
+/* 02.12 — item 5 (typing, the lane's lesson 4) joined the card «Урок 17» two weeks after its publish.
+   A family that had FINISHED the card before (its four items ticked, the row sent) keeps the finished
+   state: the new tick is theirs. Nothing changes for anybody else. */
+try{
+  var K17='kb1-u17-',F17=['u17-ge','u17-shkola','u17-ws','u17-yesno'].every(function(k){return localStorage.getItem(K17+k)==='1';});
+  if(F17&&localStorage.getItem(K17+'sent')==='1'&&localStorage.getItem(K17+'u17-typing')===null) localStorage.setItem(K17+'u17-typing','1');
+}catch(e){}
 (function boot(){
   var n=localStorage.getItem(UNAME_KEY),s=localStorage.getItem(USURN_KEY),g=localStorage.getItem(UGROUP_KEY);
   document.querySelectorAll('.hw-body[data-pkey]').forEach(function(r){
