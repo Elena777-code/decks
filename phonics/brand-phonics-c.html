@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brand Phonics 6 — c</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;500;600;800&family=Fredoka:wght@500;600;700&family=Caveat:wght@400;600;700&family=Mochiy+Pop+One&family=Bowlby+One+SC&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;500;600;800&family=Fredoka:wght@500;600;700&family=Caveat:wght@400;600;700&family=Mochiy+Pop+One&family=Bowlby+One+SC&family=Nunito+Sans:wght@800&display=swap" rel="stylesheet">
 <style>
 /* Brand Phonics 6: the letter c + the sight word «you» + Genki text 6
    («I can sit and I can stand» — «you» on Genki's own funky-word card, 26.11).
@@ -232,15 +232,26 @@ h1{font-family:'Bowlby One SC',cursive;font-weight:400;letter-spacing:0;
   text-shadow:0 3px 0 rgba(43,32,20,.35),0 10px 30px rgba(10,6,20,.5)}
 .slide.soft h1{color:#FFD15C;
   text-shadow:0 3px 0 rgba(43,32,20,.55),0 6px 0 rgba(43,32,20,.28),0 12px 28px rgba(10,6,20,.45)}
-/* BP5: «said» revises ON the wall — centred in the red banner (Elena, 18.11:
-   the banner's centre measures (51.2%, 39.3%) of the slide at every teaching aspect — the largest red component of the wall image) */
-.thebig-wall{position:absolute;left:48%;top:45%;transform:translate(-50%,-50%) rotate(-1deg);
-  font-family:'Mochiy Pop One',sans-serif;font-weight:400;color:#fff;
-  font-size:clamp(3.4rem,6.9vw,5.5rem);line-height:1;pointer-events:none;white-space:nowrap;
-  max-width:22vw;text-align:center;
-  text-shadow:0 8px 26px rgba(20,5,8,.6),0 2px 8px rgba(20,5,8,.45)}
-/* Elena, 18.11: the word fits the enso circle inside the red banner —
-   the ring centre (48%, 45%) of the slide, the inner clear disc ≈22% wide */
+/* BP5: «said» — ONE WORD on the wall, in the enso circle on the red banner.
+   Elena's pick 02.12: «today · gold» — Mochiy Pop One in her warm gold #FFD15C.
+   The disc is MEASURED from the wall image (the red-channel profile across the
+   banner): centre (51.24%, 42.46%) of the slide, semi-axes 13.25% × 14.58% of the
+   slide width — true at 16:10, Elena's lesson aspect (1280×800 · 1163×727).
+   The size is the circle fit off type-choices.html: 10.18vw (the word's box fills
+   the disc, 0.5% of the width off the stroke).
+   THE CENTRING LIVES ON A STILL WRAPPER, never on the word's own transform: the
+   slide's entrance animation (rise .6s both) ends at transform:none and KEEPS it,
+   cancelling any translate on a .reveal element. Found 02.12 — in real browsers
+   the word hung to the lower-right of the circle since 18.11; the capture-time
+   animation freeze had hidden it every time (the frozen frame showed the own
+   transform applied). The wrapper's box centres on the disc: left 2.48% of the
+   width, bottom 15.08% of the height. No tilt: a transform on an animated element
+   does not survive, and a rotated wrapper would poke past the slide edge. */
+.word-anchor{position:absolute;left:2.48%;right:0;top:0;bottom:15.08%;
+  display:flex;align-items:center;justify-content:center;pointer-events:none}
+.thebig-wall{font-family:'Mochiy Pop One',sans-serif;font-weight:400;color:#FFD15C;
+  font-size:10.18vw;line-height:1;white-space:nowrap;
+  text-shadow:0 .16vw .5vw rgba(20,5,8,.5),0 .08vw .16vw rgba(20,5,8,.4)}
 
 .story .s{color:var(--cyan-ink)}
 .story .v{color:var(--pink-ink)}
@@ -372,106 +383,252 @@ h1{font-family:'Bowlby One SC',cursive;font-weight:400;letter-spacing:0;
 #logrep .rep-card{background:#fff;border-radius:18px;padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.7em;width:min(560px,92vw);box-shadow:0 18px 44px rgba(20,20,35,.3);color:#2b2f36}
 #logrep .closer{position:absolute;top:2.2vh;right:max(10px,1.6vw);font-size:clamp(.9rem,1.4vw,1.15rem);color:#fff;cursor:pointer}
 #logrep textarea{width:100%;min-height:220px;border:2px solid #d8dee6;border-radius:12px;padding:.5em .65em;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;background:#fff;resize:vertical}
+
+/* DECK 6 · THE LETTER SLIDE ON THE WALL (Elena's ✍️ notes, 02.12): the letter in the centre
+   of the red flag · the brands as bricks of the wall · colours and fonts fitted to the
+   background (no sound chip — off on her ✍️ word). Positions are % of the 16:10 frame. */
+.wall-stage{position:absolute;inset:0;display:block;height:auto;min-height:0;gap:0}
+.wall-stage .wall-letter{position:static;pointer-events:auto;background:none;border:none;border-radius:0;
+  box-shadow:none;height:29.5vw;width:22.6vw;aspect-ratio:auto}
+.wall-stage .wall-letter .glyph{filter:drop-shadow(0 .25vw .7vw rgba(20,5,8,.65))}
+.wall-stage .brick{position:absolute;top:75%;height:13.75%;display:block;padding:0;cursor:pointer;text-align:center;
+  background:linear-gradient(180deg,#FCF4E2 0%,#EFE3C6 100%);border:none;border-radius:14px;
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.75),inset 0 -5px 0 rgba(120,84,40,.28),
+             0 0 0 4px #12152B,0 8px 18px rgba(10,6,20,.45);
+  transition:transform .15s ease}
+.wall-stage .brick:hover{transform:translateY(-3px)}
+.wall-stage .brick.b1{left:38.44%;width:9.69%}
+.wall-stage .brick.b2{left:48.28%;width:10%}
+.wall-stage .brick.b3{left:58.44%;width:11.48%}
+.wall-stage .brick .imgbox{position:absolute;left:7%;right:7%;top:5%;bottom:26%;display:flex;align-items:center;justify-content:center}
+.wall-stage .brick .imgbox img{max-width:100%;max-height:100%;object-fit:contain}
+.wall-stage .brick .namebox{position:absolute;left:3%;right:3%;bottom:4%;height:22%;display:flex;align-items:center;justify-content:center;min-height:0}
+.wall-stage .brick .q,.wall-stage .brick .nm{font-family:'Bowlby One SC',cursive;font-weight:400;line-height:1;white-space:nowrap}
+.wall-stage .brick .q{font-size:clamp(1rem,1.6vw,1.4rem);color:#A06A2A;border:none;padding:0}
+.wall-stage .brick .nm{display:none;font-size:clamp(.74rem,1.22vw,1.04rem);color:#2E1A0C}
+.wall-stage .brick.show .q{display:none}
+.wall-stage .brick.show .nm{display:block}
+.wall-stage .brick .hl{color:#C97800}
+/* slide 2 on the wall (02.12): the words to read on the flag · the «we know» letters as bricks */
+.flag-words{pointer-events:auto}
+.flag-row{display:grid;grid-template-columns:repeat(3,auto);gap:.9vh .6vw;flex-wrap:nowrap;align-content:center}
+.flag-card{background:none;box-shadow:none;width:auto;padding:.2vh .35vw;border-radius:16px}
+.flag-card:hover{transform:translateY(-3px)}
+.flag-card .wrd{font-size:clamp(1.6rem,2.7vw,2.3rem);letter-spacing:.04em;text-shadow:0 .18vw .5vw rgba(20,5,8,.6)}
+.flag-card .wrd .c{color:#8FE9F7}
+.flag-card .wrd .v{color:#FFB3D9}
+.flag-row .read-card .pic{height:auto;width:clamp(48px,4.9vw,62px);aspect-ratio:1}
+.flag-card .pic .q{color:rgba(255,236,200,.6);font-size:clamp(1.5rem,2.2vw,1.9rem)}
+.flag-card.show{box-shadow:none}
+.flag-card.show .pic{background:#fff;border-radius:50%;overflow:hidden;box-shadow:0 4px 12px rgba(20,5,8,.35)}
+.flag-card .pic .emo{font-size:clamp(1.8rem,2.9vw,2.5rem)}
+.flag-card .pic .emo .inpic{height:100%;width:100%;object-fit:cover;border-radius:50%;vertical-align:top}
+.letter-wall{position:absolute;left:11.72%;top:75%;width:81.25%;height:13.75%}
+.letter-wall .know-pill{position:absolute;top:2%;height:46%;width:16.167%;display:flex;align-items:center;justify-content:center;gap:.45vw;
+  padding:0 .4vw;margin:0;border-radius:11px;transform:none;font-size:clamp(1.15rem,1.85vw,1.55rem);
+  background:linear-gradient(180deg,#FCF4E2 0%,#EFE3C6 100%);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.75),inset 0 -4px 0 rgba(120,84,40,.28),0 0 0 3px #12152B,0 6px 14px rgba(10,6,20,.45)}
+.letter-wall .know-pill:hover{transform:translateY(-2px)}
+.letter-wall .know-pill img{max-height:1.5em;max-width:5.2em;object-fit:contain}
+.letter-wall .lb1{left:0}.letter-wall .lb2{left:16.767%}.letter-wall .lb3{left:33.533%}
+.letter-wall .lb4{left:50.3%}.letter-wall .lb5{left:67.067%}.letter-wall .lb6{left:83.833%}
+.letter-wall .lb7,.letter-wall .lb8,.letter-wall .lb9,.letter-wall .lb10,.letter-wall .lb11{top:52%}
+.letter-wall .lb7{left:8.083%}.letter-wall .lb8{left:24.85%}.letter-wall .lb9{left:41.617%}
+.letter-wall .lb10{left:58.383%}.letter-wall .lb11{left:75.15%}
+/* slide 8 (the story) ON THE FLAG (02.12, Elena: «place the text itself on the flag»): the six
+   lines centred on the banner in the lightened phonics code · the pictures framed either side ·
+   «I can read!» a seal on the flag's corner. Text from a .soft panel inherits WHITE on a wall
+   slide — every colour is set here. */
+.story-anchor{position:absolute;left:.32%;right:0;top:0;bottom:15.08%;display:flex;align-items:center;justify-content:center;pointer-events:auto}
+.story.flag-story{background:none;border-radius:0;padding:0;box-shadow:none;text-align:center;color:#fff;width:37.2vw}
+/* the text uses all the flag: the lines as wide as the cloth allows, the two long ones
+   wrapping in balance inside the cloth; every Genki line stays one tappable unit */
+.flag-story.dense .line{font-size:clamp(1.3rem,2.23vw,1.9rem);line-height:1.5;text-wrap:balance;
+  text-shadow:0 .12vw .4vw rgba(20,5,8,.6),0 .06vw .12vw rgba(20,5,8,.45)}
+.flag-story.dense .stanza{margin-bottom:1.1vh}
+.flag-story .c{color:#8FE9F7}
+.flag-story .v{color:#FFB3D9}
+.flag-story .sight{color:#FFC98A}
+/* the illustrations are four real bricks of the wall's left column (x 185–390 at 1280; the
+   rows y 200–255 · 262–318 · 325–380 · 388–432 at 800), in the story's order */
+.pic-bricks{position:absolute;inset:0;pointer-events:none}
+.pic-brick{position:absolute;left:14.45%;width:16.02%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#FCF4E2 0%,#EFE3C6 100%);border-radius:12px;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.75),inset 0 -4px 0 rgba(120,84,40,.28),0 0 0 4px #12152B,0 8px 18px rgba(10,6,20,.45)}
+.pic-brick .emo{font-size:clamp(1.5rem,2.9vw,2.5rem);white-space:nowrap}
+.pb1{top:25%;height:6.9%}.pb2{top:32.75%;height:7%}.pb3{top:40.6%;height:6.9%}.pb4{top:48.5%;height:5.5%}
+.seal{position:absolute;left:64.8%;top:63.5%;margin:0;width:6.25vw;height:6.25vw;border-radius:50%;
+  flex-direction:column;gap:.2em;justify-content:center;text-align:center;
+  font-size:clamp(.6rem,.78vw,.72rem);line-height:1.1;padding:.3em;
+  box-shadow:0 0 0 3px #FFFDF7,0 0 0 6px #E9D9B8,0 8px 18px rgba(10,6,20,.45)}
+.seal .ckbox{width:1.5em;height:1.5em;border-radius:6px}
+/* slides 9–10 on the wall (02.12, Elena: «should they go onto the wall too? - yes, please»):
+   the revision words and the silly sentences on the flag · the letter bricks along the bottom.
+   A sight word on the cloth keeps its orange in a light tint. */
+.flag-card .wrd .sight{color:#FFC98A}
+/* a sentence's own marks (?, . , !) are bare text in the word box — on the cloth they are
+   white like the story's (the family card's dark ink was made for a light card) */
+.flag-card .wrd{color:#fff}
+/* the six sentences are wider than the ring: the block is centred on the cloth (x 397–887
+   at 1280, centre 642), as the story is, so its widest row keeps clear of both edges */
+.word-anchor.banner-centre{left:.32%}
+.flag-row4{grid-template-columns:repeat(4,auto);gap:.5vh .5vw}
+.flag-row4 .flag-card .wrd{font-size:clamp(1.3rem,2.6vw,2.2rem)}
+.flag-row4 .read-card .pic{position:relative;width:clamp(38px,3.9vw,50px)}
+.flag-row4 .flag-card .pic .q{font-size:clamp(1.2rem,1.7vw,1.5rem)}
+.flag-row4 .flag-card .pic .emo{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+.flag-row1{grid-template-columns:auto;gap:.5vh}
+.flag-sent{display:flex;flex-direction:row;align-items:center;gap:.8vw;padding:.15vh .6vw;border-radius:14px}
+.flag-sent .wrd{font-size:clamp(1.15rem,2.15vw,1.85rem);white-space:nowrap}
+.flag-row1 .read-card .pic{position:relative;width:clamp(36px,3.8vw,48px)}
+.flag-row1 .flag-card .pic .q{font-size:clamp(1.2rem,1.7vw,1.5rem)}
+.flag-row1 .flag-card .pic .emo{font-size:clamp(1.5rem,2.5vw,2.1rem)}
+/* a sentence's tap sign is the empty disc its picture will fill: no «?» (a sentence often
+   ends with its own question mark — two in a row read as a typo), a dashed ring instead */
+.flag-sent .pic .q{display:none}
+.flag-sent .pic{border:2px dashed rgba(255,236,200,.6);border-radius:50%;box-sizing:border-box}
+.flag-sent.show .pic{border-color:transparent}
+/* a picture file (the drawn man, Sam, the cat in the box, the monkey) fills its disc whole */
+.flag-row4 .flag-card.show .pic img,.flag-row1 .flag-card.show .pic img{position:absolute;inset:0;width:100%;height:100%;
+  max-width:100%;max-height:100%;object-fit:contain;border-radius:0;display:block}
+/* slide 2 · THE LETTERS ON THE WALL'S OWN BRICKS (Elena's ✍️, 02.12 09:40: «Try to place the
+   logo block on the wall. The bricks of the wall themselves play the role of blocks») — no ivory
+   pill: each letter with its logo stands on a real brick of the picture and the brick is the block
+   (its face is the button). Six bricks along the bottom band carry s i t p a n; four bricks of the
+   row above it (the flag covers its middle) carry m d · g o; c goes one row higher. The faces are in px
+   of the 1280 x 800 frame, measured on the picture — which is drawn cover: 1421 px wide, 71 px
+   cropped away on either side, so the picture's own pixels are NOT slide pixels. On the dark stone
+   every logo gets a crisp white keyline: the dark marks (Instagram, TikTok, Disney) and the dark
+   tiles (Apple, Nike) would vanish without it. The Metro file carries a stray sliver 150 px right
+   of its mark — the brick shows the mark's own box only (the file is shared, left as it is). */
+.letter-wall.onbricks{left:0;top:0;width:100%;height:100%}
+.letter-wall.onbricks .know-pill{top:0;height:auto;width:auto;margin:0;padding:0;border:none;border-radius:1.1vw;outline:none;
+  transform:none;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.letter-wall.onbricks .know-pill:hover{transform:none}
+.letter-wall.onbricks .know-pill:hover,.letter-wall.onbricks .know-pill:active,.letter-wall.onbricks .know-pill:focus-visible{
+  box-shadow:inset 0 0 0 .23vw var(--pal-hi,#B9E769)}
+.letter-wall.onbricks .know-pill>span{font-size:2.27vw;line-height:1;text-shadow:0 .16vw .31vw rgba(0,0,0,.85);opacity:.55}
+/* HIDDEN BRAND · CENTRED, DIM LETTER (Elena's ✍️, 02.12 10:21: «Hide the brand make them visible
+   upon a click/tap on the letter. center the letters on the bricks. Make them dimmer»): the
+   letter rests alone in the brick's centre, dim; a tap (the script at the end of the deck)
+   shows the logo under it — it grows out of the brick, the letter slides up to make room; a second tap
+   hides it again (Elena, 02.12 11:1x) */
+.letter-wall.onbricks .know-pill:not(.show) img{height:0;margin-top:0;opacity:0}
+.letter-wall.onbricks .know-pill.show img{margin-top:.234vw}
+.letter-wall.onbricks .know-pill .pc,.letter-wall.onbricks .know-pill .pn2,
+.letter-wall.onbricks .know-pill .pv{color:var(--pal-hi,#B9E769)}      /* lime: the bricks are the buttons (02.12) */
+.letter-wall.onbricks .know-pill img{max-height:none;max-width:none;
+  transition:height .3s cubic-bezier(.2,.8,.25,1),margin-top .3s cubic-bezier(.2,.8,.25,1),opacity .25s ease-out;
+  filter:drop-shadow(.12vw 0 0 #fff) drop-shadow(-.12vw 0 0 #fff) drop-shadow(0 .12vw 0 #fff) drop-shadow(0 -.12vw 0 #fff)
+         drop-shadow(.08vw .08vw 0 #fff) drop-shadow(-.08vw -.08vw 0 #fff) drop-shadow(.08vw -.08vw 0 #fff) drop-shadow(-.08vw .08vw 0 #fff)
+         drop-shadow(0 .23vw .23vw rgba(0,0,0,.6))}
+/* the six bottom bricks · faces y 611-700 */
+.letter-wall.onbricks .lb1{left:8.125%;top:76.375%;width:7.344%;height:11.125%}
+.letter-wall.onbricks .lb2{left:16.25%;top:76.375%;width:13.281%;height:11.125%}
+.letter-wall.onbricks .lb3{left:30.391%;top:76.375%;width:17.656%;height:11.125%}
+.letter-wall.onbricks .lb4{left:49.141%;top:76.375%;width:8.984%;height:11.125%}
+.letter-wall.onbricks .lb5{left:58.906%;top:76.375%;width:11.328%;height:11.125%}
+.letter-wall.onbricks .lb6{left:71.094%;top:76.375%;width:18.906%;height:11.125%}
+.letter-wall.onbricks .lb1 img{height:3.594vw}.letter-wall.onbricks .lb2 img{height:2.344vw}
+.letter-wall.onbricks .lb3 img,.letter-wall.onbricks .lb4 img,.letter-wall.onbricks .lb5 img,.letter-wall.onbricks .lb6 img{height:3.594vw}
+/* THE ROW ABOVE THE BAND, THEN HIGHER (Elena, 02.12 10:3x: «Let the letters take the bottom two
+   rows of the wall and then go high») — row 2 is the course right above the band; the flag covers
+   its middle, so it has two bricks left of the cloth (m, d — d's is the narrow one under the flag's
+   corner) and two right of it (g, o); the eleventh letter goes high: c in the first free brick of
+   row 3, on the left (a new line starts left, like text). Faces y 526-597, c's 431-513 */
+.letter-wall.onbricks .lb7{left:10%;top:65.75%;width:15.156%;height:8.875%}
+.letter-wall.onbricks .lb8{left:25.781%;top:65.75%;width:5.156%;height:8.875%}
+.letter-wall.onbricks .lb9{left:69.375%;top:65.5%;width:11.172%;height:9.125%}
+.letter-wall.onbricks .lb10{left:81.25%;top:65.5%;width:13.672%;height:9.125%}
+.letter-wall.onbricks .lb11{left:1.875%;top:53.875%;width:11.875%;height:10.25%}
+.letter-wall.onbricks .lb7 span,.letter-wall.onbricks .lb8 span,.letter-wall.onbricks .lb9 span,
+.letter-wall.onbricks .lb10 span,.letter-wall.onbricks .lb11 span{font-size:2.031vw}
+.letter-wall.onbricks .lb7 img{height:2.813vw;aspect-ratio:364/458;object-fit:cover;object-position:left center}
+.letter-wall.onbricks .lb8 img{height:2.031vw}.letter-wall.onbricks .lb9 img{height:2.656vw}
+.letter-wall.onbricks .lb10 img{height:2.5vw}.letter-wall.onbricks .lb11 img{height:2.188vw}
+/* SLIDE 2 ONLY · THE PALETTE (Elena, 02.12 10:4x: «Let's try these colours» — turquoise #55DDE0 ·
+   ice blue #A9E6F5 · lime green #B9E769 · coral pink #F58AB5 · lavender #C3B5F5; «turquoise for
+   headings and lime green for little highlights or buttons»; and 11:0x: «we are working with
+   slide 2 only. Don't change other slides yet, please»): the words on the flag in turquoise
+   (consonants) and coral (vowels); the bricks ARE the slide's buttons — their letters and the
+   hover ring lime; the «?» under a word lime too. Scoped to this slide by its data-title; every
+   other slide keeps the deck's colours until Elena's word. The chooser: colour-choices.html. */
+section[data-title="Read with c!"]{--pal-c:#55DDE0;--pal-v:#F58AB5;--pal-hi:#B9E769}
+section[data-title="Read with c!"] .flag-card .wrd .c{color:var(--pal-c)}
+section[data-title="Read with c!"] .flag-card .wrd .v{color:var(--pal-v)}
+section[data-title="Read with c!"] .flag-card .pic .q{color:rgba(185,231,105,.8)}
 </style>
 </head>
 <body>
 <div id="progress"><div id="progress-fill"></div></div>
 <!-- 1 · C -->
 <section class="slide">
-  <div class="pres-row reveal">
-    <div class="big-letter" role="button" tabindex="0" data-snd="c" aria-label="Letter c — tap to hear the sound">
-      <img class="glyph" src="genki-letters/c.png" alt="letter c">
-    </div>
-    <div class="pres-side">
-      <div class="sound-chip f-yellow"><span class="snd">c-c-c…</span><span class="hint">like</span><img class="chiplogo" src="logos/coca-cola-script.png" alt="Coca-Cola"></div>
-      <div class="task" style="margin-top:0">🖐 Tap the letter — trace it in the air!</div>
-      <div class="brand-col">
-        <div class="logo-card" role="button" tabindex="0"><div class="imgbox big"><img src="logos/coca-cola-script.png" alt="Coca-Cola logo"></div><div class="namebox"><span class="q">?</span><span class="nm"><span class="hl">C</span>oca-Cola</span></div></div>
-        <div class="logo-card" role="button" tabindex="0"><div class="imgbox"><img src="logos/colgate-photo.png" alt="Colgate logo"></div><div class="namebox"><span class="q">?</span><span class="nm"><span class="hl">C</span>olgate</span></div></div>
-        <div class="logo-card" role="button" tabindex="0"><div class="imgbox big"><img src="logos/crocs-photo.png" alt="Crocs logo"></div><div class="namebox"><span class="q">?</span><span class="nm"><span class="hl">C</span>rocs</span></div></div>
+  <div class="pres-row wall-stage reveal">
+    <div class="word-anchor">
+      <div class="big-letter wall-letter" role="button" tabindex="0" data-snd="c" aria-label="Letter c — tap to hear the sound">
+        <img class="glyph" src="genki-letters/c-gold.png" alt="letter c">
       </div>
     </div>
+    <div class="logo-card brick b1" role="button" tabindex="0"><div class="imgbox"><img src="logos/coca-cola-script.png" alt="Coca-Cola logo"></div><div class="namebox"><span class="q">?</span><span class="nm"><span class="hl">C</span>oca-Cola</span></div></div>
+    <div class="logo-card brick b2" role="button" tabindex="0"><div class="imgbox"><img src="logos/colgate-photo.png" alt="Colgate logo"></div><div class="namebox"><span class="q">?</span><span class="nm"><span class="hl">C</span>olgate</span></div></div>
+    <div class="logo-card brick b3" role="button" tabindex="0"><div class="imgbox"><img src="logos/crocs-photo.png" alt="Crocs logo"></div><div class="namebox"><span class="q">?</span><span class="nm"><span class="hl">C</span>rocs</span></div></div>
   </div>
 </section>
 
 <!-- 2 · READ c -->
-<section class="slide soft">
-  <h1 class="reveal">Read with <span class="spray">c</span>!</h1>
-  <div class="rule reveal"></div>
-  <div class="read-row reveal">
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">a</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">🥫</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">o</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo">🛏️</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">o</span><span class="c">p</span></div><div class="pic"><span class="q">?</span><span class="emo">👮</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">a</span><span class="c">p</span></div><div class="pic"><span class="q">?</span><span class="emo">🧢</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">a</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo"><img class="inpic" src="logos/ge-cat.png" alt="the cat"></span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">o</span><span class="c">d</span></div><div class="pic"><span class="q">?</span><span class="emo">🐟</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">p</span><span class="v">a</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">🍳</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">n</span><span class="v">a</span><span class="c">p</span></div><div class="pic"><span class="q">?</span><span class="emo">😴</span></div></div>
-  </div>
-  <div class="task reveal">🎯 Read it, then tap!</div>
-
-  <div class="know-block reveal">
-  <div class="know-row">
-    <button class="know-pill" data-snd="s" aria-label="s — Sprite"><span class="pc">s</span><img src="logos/sprite.png" alt="s — Sprite logo"></button>
-    <button class="know-pill" data-snd="i" aria-label="i — Instagram"><span class="pv">i</span><img src="logos/instagram.png" alt="i — Instagram logo"></button>
-    <button class="know-pill" data-snd="t" aria-label="t — TikTok"><span class="pc">t</span><img src="logos/tiktok.png" alt="t — TikTok logo"></button>
-    <button class="know-pill" data-snd="p" aria-label="p — Pepsi"><span class="pc">p</span><img src="logos/pepsi.png" alt="p — Pepsi logo"></button>
-    <button class="know-pill" data-snd="a" aria-label="a — Apple"><span class="pv">a</span><img src="logos/apple.png" alt="a — Apple logo"></button>
-    <button class="know-pill" data-snd="n" aria-label="n — Nike"><span class="pn2">n</span><img src="logos/nike.png" alt="n — Nike logo"></button>
-  </div>
-  <div class="know-row">
-    <button class="know-pill" data-snd="m" aria-label="m — Moscow metro"><span class="pc">m</span><img src="logos/metro.png" alt="m — Moscow metro logo"></button>
-    <button class="know-pill" data-snd="d" aria-label="d — Disney"><span class="pn2">d</span><img src="logos/disney.svg" alt="d — Disney logo" style="max-width:1.9em"></button>
-    <button class="know-pill" data-snd="g" aria-label="g — Google"><span class="pn2">g</span><img src="logos/google-logo.png" alt="g — Google logo"></button>
-    <button class="know-pill" data-snd="o" aria-label="o — Oreo"><span class="pv">o</span><img src="logos/oreo.svg" alt="o — Oreo logo"></button>
-    <button class="know-pill" data-snd="c" aria-label="c — Coca-Cola"><span class="pn2">c</span><img src="logos/coca-cola-script.png" alt="c — Coca-Cola logo"></button>
-  </div>
+<section class="slide" data-title="Read with c!">
+  <div class="wall-stage reveal">
+    <div class="word-anchor flag-words">
+      <div class="read-row flag-row reveal">
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">a</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">🥫</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">o</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo">🛏️</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">o</span><span class="c">p</span></div><div class="pic"><span class="q">?</span><span class="emo">👮</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">a</span><span class="c">p</span></div><div class="pic"><span class="q">?</span><span class="emo">🧢</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">a</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo"><img class="inpic" src="logos/ge-cat.png" alt="the cat"></span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">o</span><span class="c">d</span></div><div class="pic"><span class="q">?</span><span class="emo">🐟</span></div></div>
+      </div>
+    </div>
+    <div class="letter-wall onbricks reveal">
+    <button class="know-pill letter-brick lb1" data-snd="s" aria-label="s — Sprite"><span class="pc">s</span><img src="logos/sprite.png" alt="Sprite logo"></button>
+    <button class="know-pill letter-brick lb2" data-snd="i" aria-label="i — Instagram"><span class="pv">i</span><img src="logos/instagram.png" alt="Instagram logo"></button>
+    <button class="know-pill letter-brick lb3" data-snd="t" aria-label="t — TikTok"><span class="pc">t</span><img src="logos/tiktok.png" alt="TikTok logo"></button>
+    <button class="know-pill letter-brick lb4" data-snd="p" aria-label="p — Pepsi"><span class="pc">p</span><img src="logos/pepsi.png" alt="Pepsi logo"></button>
+    <button class="know-pill letter-brick lb5" data-snd="a" aria-label="a — Apple"><span class="pv">a</span><img src="logos/apple.png" alt="Apple logo"></button>
+    <button class="know-pill letter-brick lb6" data-snd="n" aria-label="n — Nike"><span class="pn2">n</span><img src="logos/nike.png" alt="Nike logo"></button>
+    <button class="know-pill letter-brick lb7" data-snd="m" aria-label="m — Moscow metro"><span class="pc">m</span><img src="logos/metro.png" alt="Moscow metro logo"></button>
+    <button class="know-pill letter-brick lb8" data-snd="d" aria-label="d — Disney"><span class="pn2">d</span><img src="logos/disney.svg" alt="Disney logo"></button>
+    <button class="know-pill letter-brick lb9" data-snd="g" aria-label="g — Google"><span class="pn2">g</span><img src="logos/google-logo.png" alt="Google logo"></button>
+    <button class="know-pill letter-brick lb10" data-snd="o" aria-label="o — Oreo"><span class="pv">o</span><img src="logos/oreo.svg?v=2" alt="Oreo logo"></button>
+    <button class="know-pill letter-brick lb11" data-snd="c" aria-label="c — Coca-Cola"><span class="pn2">c</span><img src="logos/coca-cola-script.png" alt="Coca-Cola logo"></button>
+    </div>
   </div>
 </section>
 
 <!-- 3 · I -->
 <section class="slide">
-  <div class="eyebrow reveal">Revise! An old friend</div>
-  <h1 class="reveal">Remember <span class="spray">I</span>!</h1>
-  <div class="rule reveal"></div>
-  <div class="thebig reveal">I</div>
-  <div class="task reveal">🎯 I sit — the little word!</div>
+  <div class="word-anchor"><div class="thebig-wall reveal">I</div></div>
 </section>
 <!-- 4 · THE -->
 <section class="slide">
-  <div class="eyebrow reveal">Watch out! A little word</div>
-  <h1 class="reveal">Remember <span class="spray">the</span>!</h1>
-  <div class="rule reveal"></div>
-  <div class="thebig reveal">the</div>
-  <div class="task reveal">🎯 the tin · the top — the little word!</div>
+  <div class="word-anchor"><div class="thebig-wall reveal">the</div></div>
 </section>
 <!-- 5 · SAID -->
 <section class="slide">
-  <div class="thebig-wall reveal">said</div>
+  <div class="word-anchor"><div class="thebig-wall reveal">said</div></div>
 </section>
 <!-- 6 · ARE -->
 <section class="slide">
-  <div class="eyebrow reveal">Revise! An old friend</div>
-  <h1 class="reveal">Remember <span class="spray">are</span>!</h1>
-  <div class="rule reveal"></div>
-  <div class="thebig reveal">are</div>
-  <div class="task reveal">🎯 “the dogs are sad” · “the dogs are not sad” — the little word!</div>
+  <div class="word-anchor"><div class="thebig-wall reveal">are</div></div>
 </section>
 <!-- 7 · YOU -->
 <section class="slide">
-  <div class="eyebrow reveal">Your new word!</div>
-  <h1 class="reveal"><span class="spray">You!</span></h1>
-  <div class="rule reveal"></div>
-  <div class="thebig reveal">you</div>
-  <div class="task reveal">🎯 “Can <u>you</u> sit?” · “Can <u>you</u> stand?” — the little word!</div>
+  <div class="word-anchor"><div class="thebig-wall reveal">you</div></div>
 </section>
 <!-- 8 · TEXT 6 -->
-<section class="slide soft">
-  <div class="eyebrow reveal">Your next story — you can read it!</div>
-  <h1 class="reveal"><span class="spray">I can sit and I can stand!</span></h1>
-  <div class="rule reveal"></div>
-  <div class="story-wrap reveal">
-    <div class="story dense">
+<section class="slide" data-title="I can sit and I can stand!">
+  <div class="wall-stage reveal">
+    <div class="story-anchor">
+    <div class="story dense flag-story">
       <div class="stanza">
       <div class="line"><span class="sight">I</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">s</span><span class="v">i</span><span class="c">t</span> <span class="v">a</span><span class="c">n</span><span class="c">d</span> <span class="sight">I</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">st</span><span class="v">a</span><span class="c">n</span><span class="c">d</span>.</div>
       <div class="line"><span class="sight">I</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">sp</span><span class="v">i</span><span class="c">n</span> <span class="v">a</span><span class="c">n</span><span class="c">d</span> <span class="sight">I</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">st</span><span class="v">a</span><span class="c">mp</span>!</div>
@@ -484,107 +641,93 @@ h1{font-family:'Bowlby One SC',cursive;font-weight:400;letter-spacing:0;
       <div class="line"><span class="c">C</span><span class="v">a</span><span class="c">n</span> <span class="sight">you</span> <span class="c">s</span><span class="v">i</span><span class="c">t</span> <span class="v">a</span><span class="c">n</span><span class="c">d</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="sight">you</span> <span class="c">st</span><span class="v">a</span><span class="c">n</span><span class="c">d</span>?</div>
       <div class="line"><span class="c">C</span><span class="v">a</span><span class="c">n</span> <span class="sight">you</span> <span class="c">sp</span><span class="v">i</span><span class="c">n</span> <span class="v">a</span><span class="c">n</span><span class="c">d</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="sight">you</span> <span class="c">st</span><span class="v">a</span><span class="c">mp</span>?</div>
       </div>
-      <div class="canread" id="canread" role="button" tabindex="0"><span class="ckbox" id="ckbox">□</span>I can read!</div>
     </div>
-    <div class="comics">
-      <div class="panel"><span class="emo">🧒🪑</span></div>
-      <div class="panel"><span class="emo">🐱👏</span></div>
-      <div class="panel"><span class="emo">🐱🌀</span></div>
-      <div class="panel"><span class="emo">🧒🦶💥</span></div>
     </div>
-  </div>
-
-  <div class="know-block reveal" style="margin-top:auto">
-  <div class="know-row">
-    <button class="know-pill" data-snd="s" aria-label="s — Sprite"><span class="pc">s</span><img src="logos/sprite.png" alt="s — Sprite logo"></button>
-    <button class="know-pill" data-snd="i" aria-label="i — Instagram"><span class="pv">i</span><img src="logos/instagram.png" alt="i — Instagram logo"></button>
-    <button class="know-pill" data-snd="t" aria-label="t — TikTok"><span class="pc">t</span><img src="logos/tiktok.png" alt="t — TikTok logo"></button>
-    <button class="know-pill" data-snd="p" aria-label="p — Pepsi"><span class="pc">p</span><img src="logos/pepsi.png" alt="p — Pepsi logo"></button>
-    <button class="know-pill" data-snd="a" aria-label="a — Apple"><span class="pv">a</span><img src="logos/apple.png" alt="a — Apple logo"></button>
-    <button class="know-pill" data-snd="n" aria-label="n — Nike"><span class="pn2">n</span><img src="logos/nike.png" alt="n — Nike logo"></button>
-  </div>
-  <div class="know-row">
-    <button class="know-pill" data-snd="m" aria-label="m — Moscow metro"><span class="pc">m</span><img src="logos/metro.png" alt="m — Moscow metro logo"></button>
-    <button class="know-pill" data-snd="d" aria-label="d — Disney"><span class="pn2">d</span><img src="logos/disney.svg" alt="d — Disney logo" style="max-width:1.9em"></button>
-    <button class="know-pill" data-snd="g" aria-label="g — Google"><span class="pn2">g</span><img src="logos/google-logo.png" alt="g — Google logo"></button>
-    <button class="know-pill" data-snd="o" aria-label="o — Oreo"><span class="pv">o</span><img src="logos/oreo.svg" alt="o — Oreo logo"></button>
-    <button class="know-pill" data-snd="c" aria-label="c — Coca-Cola"><span class="pn2">c</span><img src="logos/coca-cola-script.png" alt="c — Coca-Cola logo"></button>
-  </div>
+    <div class="pic-bricks">
+      <div class="pic-brick pb1"><span class="emo">🧒🪑</span></div>
+      <div class="pic-brick pb2"><span class="emo">🧒🌀👣</span></div>
+      <div class="pic-brick pb3"><span class="emo">🐱🪑🐈</span></div>
+      <div class="pic-brick pb4"><span class="emo">🐱🌀🐾</span></div>
+    </div>
+    <div class="canread seal" id="canread" role="button" tabindex="0"><span class="ckbox" id="ckbox">□</span>I can read!</div>
+    <div class="letter-wall reveal">
+    <button class="know-pill letter-brick lb1" data-snd="s" aria-label="s — Sprite"><span class="pc">s</span><img src="logos/sprite.png" alt="Sprite logo"></button>
+    <button class="know-pill letter-brick lb2" data-snd="i" aria-label="i — Instagram"><span class="pv">i</span><img src="logos/instagram.png" alt="Instagram logo"></button>
+    <button class="know-pill letter-brick lb3" data-snd="t" aria-label="t — TikTok"><span class="pc">t</span><img src="logos/tiktok.png" alt="TikTok logo"></button>
+    <button class="know-pill letter-brick lb4" data-snd="p" aria-label="p — Pepsi"><span class="pc">p</span><img src="logos/pepsi.png" alt="Pepsi logo"></button>
+    <button class="know-pill letter-brick lb5" data-snd="a" aria-label="a — Apple"><span class="pv">a</span><img src="logos/apple.png" alt="Apple logo"></button>
+    <button class="know-pill letter-brick lb6" data-snd="n" aria-label="n — Nike"><span class="pn2">n</span><img src="logos/nike.png" alt="Nike logo"></button>
+    <button class="know-pill letter-brick lb7" data-snd="m" aria-label="m — Moscow metro"><span class="pc">m</span><img src="logos/metro.png" alt="Moscow metro logo"></button>
+    <button class="know-pill letter-brick lb8" data-snd="d" aria-label="d — Disney"><span class="pn2">d</span><img src="logos/disney.svg" alt="Disney logo"></button>
+    <button class="know-pill letter-brick lb9" data-snd="g" aria-label="g — Google"><span class="pn2">g</span><img src="logos/google-logo.png" alt="Google logo"></button>
+    <button class="know-pill letter-brick lb10" data-snd="o" aria-label="o — Oreo"><span class="pv">o</span><img src="logos/oreo.svg?v=2" alt="Oreo logo"></button>
+    <button class="know-pill letter-brick lb11" data-snd="c" aria-label="c — Coca-Cola"><span class="pn2">c</span><img src="logos/coca-cola-script.png" alt="Coca-Cola logo"></button>
+    </div>
   </div>
 </section>
 
 <!-- 9 · READ AGAIN -->
-<section class="slide soft">
-  <div class="eyebrow reveal">Revise! All our words</div>
-  <h1 class="reveal">Read again!</h1>
-  <div class="rule reveal"></div>
-  <div class="read-row reveal">
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="v">a</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">🍊</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="v">i</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo"><img class="inpic" src="logos/cat-in-box.svg" alt="the cat in the box"></span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">p</span><span class="v">a</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">🍳</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">p</span><span class="v">i</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">📌</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">t</span><span class="v">i</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">🥫</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">n</span><span class="v">a</span><span class="c">p</span></div><div class="pic"><span class="q">?</span><span class="emo">😴</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">t</span><span class="v">a</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">🌞</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">s</span><span class="v">i</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo"><img class="photo" src="logos/sit.png" alt="a man sits on a chair"></span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="v">a</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo">🎯</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">p</span><span class="v">a</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo">🐶</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">sp</span><span class="v">i</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo"><img class="inpic" src="logos/spit-monkey.png" alt="the monkey spits"></span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">p</span><span class="v">i</span><span class="c">ps</span></div><div class="pic"><span class="q">?</span><span class="emo">🍉</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">S</span><span class="v">a</span><span class="c">m</span></div><div class="pic"><span class="q">?</span><span class="emo"><img class="photo" src="logos/ge-sam-girl.png" alt="Sam"></span></div></div>
-  </div>
-  <div class="task reveal">🎯 Read it, then tap!</div>
-
-  <div class="know-block reveal" style="margin-top:auto">
-  <div class="know-row">
-    <button class="know-pill" data-snd="s" aria-label="s — Sprite"><span class="pc">s</span><img src="logos/sprite.png" alt="s — Sprite logo"></button>
-    <button class="know-pill" data-snd="i" aria-label="i — Instagram"><span class="pv">i</span><img src="logos/instagram.png" alt="i — Instagram logo"></button>
-    <button class="know-pill" data-snd="t" aria-label="t — TikTok"><span class="pc">t</span><img src="logos/tiktok.png" alt="t — TikTok logo"></button>
-    <button class="know-pill" data-snd="p" aria-label="p — Pepsi"><span class="pc">p</span><img src="logos/pepsi.png" alt="p — Pepsi logo"></button>
-    <button class="know-pill" data-snd="a" aria-label="a — Apple"><span class="pv">a</span><img src="logos/apple.png" alt="a — Apple logo"></button>
-    <button class="know-pill" data-snd="n" aria-label="n — Nike"><span class="pn2">n</span><img src="logos/nike.png" alt="n — Nike logo"></button>
-  </div>
-  <div class="know-row">
-    <button class="know-pill" data-snd="m" aria-label="m — Moscow metro"><span class="pc">m</span><img src="logos/metro.png" alt="m — Moscow metro logo"></button>
-    <button class="know-pill" data-snd="d" aria-label="d — Disney"><span class="pn2">d</span><img src="logos/disney.svg" alt="d — Disney logo" style="max-width:1.9em"></button>
-    <button class="know-pill" data-snd="g" aria-label="g — Google"><span class="pn2">g</span><img src="logos/google-logo.png" alt="g — Google logo"></button>
-    <button class="know-pill" data-snd="o" aria-label="o — Oreo"><span class="pv">o</span><img src="logos/oreo.svg" alt="o — Oreo logo"></button>
-    <button class="know-pill" data-snd="c" aria-label="c — Coca-Cola"><span class="pn2">c</span><img src="logos/coca-cola-script.png" alt="c — Coca-Cola logo"></button>
-  </div>
+<section class="slide" data-title="Read again!">
+  <div class="wall-stage reveal">
+    <div class="word-anchor flag-words">
+    <div class="read-row flag-row flag-row4 reveal">
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="v">a</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">🍊</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="v">i</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo"><img class="inpic" src="logos/cat-in-box.svg" alt="the cat in the box"></span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">p</span><span class="v">a</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">🍳</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">p</span><span class="v">i</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">📌</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">t</span><span class="v">i</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo"><img class="photo" src="logos/tin.png" alt="a tin"></span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">n</span><span class="v">a</span><span class="c">p</span></div><div class="pic"><span class="q">?</span><span class="emo">😴</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">t</span><span class="v">a</span><span class="c">n</span></div><div class="pic"><span class="q">?</span><span class="emo">🌞</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">s</span><span class="v">i</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo"><img class="photo" src="logos/sit.png" alt="a man sits on a chair"></span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="v">a</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo">🎯</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">p</span><span class="v">a</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo">🐶</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">sp</span><span class="v">i</span><span class="c">t</span></div><div class="pic"><span class="q">?</span><span class="emo"><img class="inpic" src="logos/spit-monkey.png" alt="the monkey spits"></span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">p</span><span class="v">i</span><span class="c">ps</span></div><div class="pic"><span class="q">?</span><span class="emo">🍉</span></div></div>
+    <div class="read-card flag-card" role="button" tabindex="0"><div class="wrd"><span class="c">S</span><span class="v">a</span><span class="c">m</span></div><div class="pic"><span class="q">?</span><span class="emo"><img class="photo" src="logos/ge-sam-girl.png" alt="Sam"></span></div></div>
+    </div>
+    </div>
+    <div class="letter-wall reveal">
+    <button class="know-pill letter-brick lb1" data-snd="s" aria-label="s — Sprite"><span class="pc">s</span><img src="logos/sprite.png" alt="Sprite logo"></button>
+    <button class="know-pill letter-brick lb2" data-snd="i" aria-label="i — Instagram"><span class="pv">i</span><img src="logos/instagram.png" alt="Instagram logo"></button>
+    <button class="know-pill letter-brick lb3" data-snd="t" aria-label="t — TikTok"><span class="pc">t</span><img src="logos/tiktok.png" alt="TikTok logo"></button>
+    <button class="know-pill letter-brick lb4" data-snd="p" aria-label="p — Pepsi"><span class="pc">p</span><img src="logos/pepsi.png" alt="Pepsi logo"></button>
+    <button class="know-pill letter-brick lb5" data-snd="a" aria-label="a — Apple"><span class="pv">a</span><img src="logos/apple.png" alt="Apple logo"></button>
+    <button class="know-pill letter-brick lb6" data-snd="n" aria-label="n — Nike"><span class="pn2">n</span><img src="logos/nike.png" alt="Nike logo"></button>
+    <button class="know-pill letter-brick lb7" data-snd="m" aria-label="m — Moscow metro"><span class="pc">m</span><img src="logos/metro.png" alt="Moscow metro logo"></button>
+    <button class="know-pill letter-brick lb8" data-snd="d" aria-label="d — Disney"><span class="pn2">d</span><img src="logos/disney.svg" alt="Disney logo"></button>
+    <button class="know-pill letter-brick lb9" data-snd="g" aria-label="g — Google"><span class="pn2">g</span><img src="logos/google-logo.png" alt="Google logo"></button>
+    <button class="know-pill letter-brick lb10" data-snd="o" aria-label="o — Oreo"><span class="pv">o</span><img src="logos/oreo.svg?v=2" alt="Oreo logo"></button>
+    <button class="know-pill letter-brick lb11" data-snd="c" aria-label="c — Coca-Cola"><span class="pn2">c</span><img src="logos/coca-cola-script.png" alt="Coca-Cola logo"></button>
+    </div>
   </div>
 </section>
 
 <!-- 10 · SILLY SENTENCES -->
-<section class="slide soft">
-  <div class="eyebrow reveal">New sentences — you can read them!</div>
-  <h1 class="reveal">Silly sentences!</h1>
-  <div class="rule reveal"></div>
-  <div class="sent-row reveal">
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">C</span><span class="v">a</span><span class="c">n</span> <span class="sight">you</span> <span class="c">p</span><span class="v">o</span><span class="c">p</span>?</div><div class="pic"><span class="q">?</span><span class="emo">🎈</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="sight">The</span> <span class="c">c</span><span class="v">a</span><span class="c">t</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">s</span><span class="v">i</span><span class="c">t</span>.</div><div class="pic"><span class="q">?</span><span class="emo">🐱</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="sight">I</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">d</span><span class="v">i</span><span class="c">g</span>, <span class="c">d</span><span class="v">i</span><span class="c">g</span>, <span class="c">d</span><span class="v">i</span><span class="c">g</span>!</div><div class="pic"><span class="q">?</span><span class="emo">⛏️</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">C</span><span class="v">a</span><span class="c">n</span> <span class="sight">you</span> <span class="c">t</span><span class="v">a</span><span class="c">p</span> <span class="sight">the</span> <span class="c">t</span><span class="v">o</span><span class="c">p</span>?</div><div class="pic"><span class="q">?</span><span class="emo">🌀</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="sight">The</span> <span class="c">d</span><span class="v">o</span><span class="c">g</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">n</span><span class="v">a</span><span class="c">p</span> <span class="v">i</span><span class="c">n</span> <span class="sight">the</span> <span class="c">p</span><span class="v">o</span><span class="c">t</span>.</div><div class="pic"><span class="q">?</span><span class="emo">😴</span></div></div>
-    <div class="read-card" role="button" tabindex="0"><div class="wrd"><span class="c">c</span><span class="v">a</span><span class="c">ts</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">st</span><span class="v">a</span><span class="c">mp</span>!</div><div class="pic"><span class="q">?</span><span class="emo">🐾</span></div></div>
-  </div>
-  <div class="task reveal">🎯 Read first, then tap!</div>
-
-  <div class="know-block reveal" style="margin-top:auto">
-  <div class="know-row">
-    <button class="know-pill" data-snd="s" aria-label="s — Sprite"><span class="pc">s</span><img src="logos/sprite.png" alt="s — Sprite logo"></button>
-    <button class="know-pill" data-snd="i" aria-label="i — Instagram"><span class="pv">i</span><img src="logos/instagram.png" alt="i — Instagram logo"></button>
-    <button class="know-pill" data-snd="t" aria-label="t — TikTok"><span class="pc">t</span><img src="logos/tiktok.png" alt="t — TikTok logo"></button>
-    <button class="know-pill" data-snd="p" aria-label="p — Pepsi"><span class="pc">p</span><img src="logos/pepsi.png" alt="p — Pepsi logo"></button>
-    <button class="know-pill" data-snd="a" aria-label="a — Apple"><span class="pv">a</span><img src="logos/apple.png" alt="a — Apple logo"></button>
-    <button class="know-pill" data-snd="n" aria-label="n — Nike"><span class="pn2">n</span><img src="logos/nike.png" alt="n — Nike logo"></button>
-  </div>
-  <div class="know-row">
-    <button class="know-pill" data-snd="m" aria-label="m — Moscow metro"><span class="pc">m</span><img src="logos/metro.png" alt="m — Moscow metro logo"></button>
-    <button class="know-pill" data-snd="d" aria-label="d — Disney"><span class="pn2">d</span><img src="logos/disney.svg" alt="d — Disney logo" style="max-width:1.9em"></button>
-    <button class="know-pill" data-snd="g" aria-label="g — Google"><span class="pn2">g</span><img src="logos/google-logo.png" alt="g — Google logo"></button>
-    <button class="know-pill" data-snd="o" aria-label="o — Oreo"><span class="pv">o</span><img src="logos/oreo.svg" alt="o — Oreo logo"></button>
-    <button class="know-pill" data-snd="c" aria-label="c — Coca-Cola"><span class="pn2">c</span><img src="logos/coca-cola-script.png" alt="c — Coca-Cola logo"></button>
-  </div>
+<section class="slide" data-title="Silly sentences!">
+  <div class="wall-stage reveal">
+    <div class="word-anchor flag-words banner-centre">
+    <div class="read-row flag-row flag-row1 reveal">
+    <div class="read-card flag-card flag-sent" role="button" tabindex="0"><div class="wrd"><span class="c">C</span><span class="v">a</span><span class="c">n</span> <span class="sight">you</span> <span class="c">p</span><span class="v">o</span><span class="c">p</span>?</div><div class="pic"><span class="q">?</span><span class="emo">🎈</span></div></div>
+    <div class="read-card flag-card flag-sent" role="button" tabindex="0"><div class="wrd"><span class="sight">The</span> <span class="c">c</span><span class="v">a</span><span class="c">t</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">s</span><span class="v">i</span><span class="c">t</span>.</div><div class="pic"><span class="q">?</span><span class="emo">🐱</span></div></div>
+    <div class="read-card flag-card flag-sent" role="button" tabindex="0"><div class="wrd"><span class="sight">I</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">d</span><span class="v">i</span><span class="c">g</span>, <span class="c">d</span><span class="v">i</span><span class="c">g</span>, <span class="c">d</span><span class="v">i</span><span class="c">g</span>!</div><div class="pic"><span class="q">?</span><span class="emo">⛏️</span></div></div>
+    <div class="read-card flag-card flag-sent" role="button" tabindex="0"><div class="wrd"><span class="c">C</span><span class="v">a</span><span class="c">n</span> <span class="sight">you</span> <span class="c">t</span><span class="v">a</span><span class="c">p</span> <span class="sight">the</span> <span class="c">t</span><span class="v">o</span><span class="c">p</span>?</div><div class="pic"><span class="q">?</span><span class="emo"><img class="photo" src="logos/ge-top.png" alt="a spinning top"></span></div></div>
+    <div class="read-card flag-card flag-sent" role="button" tabindex="0"><div class="wrd"><span class="sight">The</span> <span class="c">d</span><span class="v">o</span><span class="c">g</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">n</span><span class="v">a</span><span class="c">p</span> <span class="v">i</span><span class="c">n</span> <span class="sight">the</span> <span class="c">p</span><span class="v">o</span><span class="c">t</span>.</div><div class="pic"><span class="q">?</span><span class="emo">😴</span></div></div>
+    <div class="read-card flag-card flag-sent" role="button" tabindex="0"><div class="wrd"><span class="c">C</span><span class="v">a</span><span class="c">ts</span> <span class="c">c</span><span class="v">a</span><span class="c">n</span> <span class="c">st</span><span class="v">a</span><span class="c">mp</span>!</div><div class="pic"><span class="q">?</span><span class="emo">🐾</span></div></div>
+    </div>
+    </div>
+    <div class="letter-wall reveal">
+    <button class="know-pill letter-brick lb1" data-snd="s" aria-label="s — Sprite"><span class="pc">s</span><img src="logos/sprite.png" alt="Sprite logo"></button>
+    <button class="know-pill letter-brick lb2" data-snd="i" aria-label="i — Instagram"><span class="pv">i</span><img src="logos/instagram.png" alt="Instagram logo"></button>
+    <button class="know-pill letter-brick lb3" data-snd="t" aria-label="t — TikTok"><span class="pc">t</span><img src="logos/tiktok.png" alt="TikTok logo"></button>
+    <button class="know-pill letter-brick lb4" data-snd="p" aria-label="p — Pepsi"><span class="pc">p</span><img src="logos/pepsi.png" alt="Pepsi logo"></button>
+    <button class="know-pill letter-brick lb5" data-snd="a" aria-label="a — Apple"><span class="pv">a</span><img src="logos/apple.png" alt="Apple logo"></button>
+    <button class="know-pill letter-brick lb6" data-snd="n" aria-label="n — Nike"><span class="pn2">n</span><img src="logos/nike.png" alt="Nike logo"></button>
+    <button class="know-pill letter-brick lb7" data-snd="m" aria-label="m — Moscow metro"><span class="pc">m</span><img src="logos/metro.png" alt="Moscow metro logo"></button>
+    <button class="know-pill letter-brick lb8" data-snd="d" aria-label="d — Disney"><span class="pn2">d</span><img src="logos/disney.svg" alt="Disney logo"></button>
+    <button class="know-pill letter-brick lb9" data-snd="g" aria-label="g — Google"><span class="pn2">g</span><img src="logos/google-logo.png" alt="Google logo"></button>
+    <button class="know-pill letter-brick lb10" data-snd="o" aria-label="o — Oreo"><span class="pv">o</span><img src="logos/oreo.svg?v=2" alt="Oreo logo"></button>
+    <button class="know-pill letter-brick lb11" data-snd="c" aria-label="c — Coca-Cola"><span class="pn2">c</span><img src="logos/coca-cola-script.png" alt="Coca-Cola logo"></button>
+    </div>
   </div>
 </section>
 
@@ -848,7 +991,7 @@ window.addEventListener('hashchange',()=>{
     const o=logStore(),row=document.getElementById('logrow');
     if(!row) return;
     const rec2=o[n]||{};
-    const t=slides[n]?(slides[n].querySelector('h1')||slides[n].querySelector('.thebig-wall')||{}).textContent:null;
+    const t=slides[n]?(slides[n].dataset.title||(slides[n].querySelector('h1')||slides[n].querySelector('.thebig-wall')||{}).textContent):null;
     row.innerHTML='<b>Slide '+(n+1)+' / '+slides.length+'</b> — '+(t?t.trim():'the letter');
     const dEl=document.getElementById('annoD'),slEl=document.getElementById('annoSL'),fEl=document.getElementById('annoF'),fxEl=document.getElementById('annoFX');
     if(dEl)dEl.value=rec2.d||''; if(slEl)slEl.value=rec2.sl||''; if(fEl)fEl.value=rec2.free||''; if(fxEl)fxEl.value=rec2.fx||'';
@@ -862,6 +1005,15 @@ window.addEventListener('hashchange',()=>{
   }
   const logBtn=document.getElementById('log-btn');
   if(logBtn) logBtn.addEventListener('click', toggleLog);
+  /* THE WINDOW FOLLOWS THE SLIDE (Elena, 02.12: «there is a problem with the log: on the
+     next slide there is a comment from the previous slide»): with the window open, a slide
+     change left the old slide's comment — and its «Slide N» row — in place. The engine's
+     show() is a global function: wrap it once; while the window is open it re-reads the
+     store for the slide the deck is now on. */
+  if(typeof show==='function'){
+    const __show=show;
+    show=function(i){ __show(i); if(logpanel&&logpanel.classList.contains('open')&&logCur!==cur) logGoto(cur,false); };
+  }
   const logPrev=document.getElementById('logprev'), logNext=document.getElementById('lognext');
   if(logPrev) logPrev.addEventListener('click', ()=>logGoto(Math.max(0,logCur-1),false));
   if(logNext) logNext.addEventListener('click', ()=>logGoto(Math.min(slides.length-1,logCur+1),false));
@@ -938,5 +1090,9 @@ window.addEventListener('hashchange',()=>{
 })();
 </script>
 
+<script>
+// slide 2 · the letters on the wall's own bricks (02.12, Elena: «Hide the brand, make them visible upon a click/tap on the letter»): a tap on a brick shows its brand; a second tap hides it again (Elena, 02.12 11:1x).
+document.addEventListener('click', function (e) { var t = e.target; var b = t && t.closest ? t.closest('.letter-wall.onbricks .know-pill') : null; if (b) b.classList.toggle('show'); }, true);
+</script>
 </body>
 </html>
