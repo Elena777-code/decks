@@ -22,7 +22,23 @@
    drawn pictures — one Cambridge-coursebook-style kid, one picture
    per action, inline <symbol>s defined once and <use>d everywhere
    (sources live in the AI repo: Library/Books/Primary Activity
-   Box/1.6-pictures/). */
+   Box/1.6-pictures/).
+   v13 (2026-12-04): the ✍️ lesson-log installed — the KB1 three-group
+   window with the per-slide 💬/📌 boxes, ported from kb1-2-deck-019;
+   the pill takes the top-right corner; the visible stamp retired (a
+   published deck carries none) — the trail lives here.
+   v14 (2026-12-04, the click-through notes of the same day): slide 4's
+   sheet reads DOWN the columns, every sung line numbered; slide 5: «sing»
+   and «stand up» replace «look at» and «listen to» (two new pictures);
+   slide 6: «Tap your favourite ❤️» — the nine song cards, a tap = a heart.
+   Two layout fixes rode along: the game's tiles are capped by the window's
+   height (the third row used to drop below the screen's edge), and an open
+   ✍️ window takes the right band while the slide keeps clear of it.
+   The 🙋 Pardon pill joins the deck (the every-deck rule of 05.10 — it had
+   never been in this one): top-left corner, the one universal list. The game
+   slide's header moved to the middle to leave that corner free.
+   build 04.12 · v14 (v13 the ✍️ log · v12 09.10 no wifi, straight to the
+   game). */
 :root{
   --mint:#95E1D3;         /* soft mint */
   --mint-deep:#5ecbb8;    /* mint accent for text/icons */
@@ -78,15 +94,83 @@ body{font-family:'Nunito',system-ui,sans-serif;background:var(--cream);color:var
 #tnbody{display:flex;flex-direction:column;gap:.6em;max-width:900px}
 #tnbody .note-step{display:flex;gap:.7em;align-items:flex-start;padding:.7em 1em;border-radius:14px;background:var(--white);box-shadow:0 6px 16px rgba(45,52,54,.08);font-size:clamp(1rem,1.8vw,1.35rem);line-height:1.5}
 #tnbody .note-step .b{font-family:'Fredoka',sans-serif;font-weight:700;color:var(--mint-deep);flex:0 0 auto}
+/* ============ the 🙋 Pardon pill (v14 — the every-deck rule of 05.10) ============
+   THE CORNERS v2: the pill sits in the TOP-LEFT corner, emoji only — the name lives
+   in the tooltip. The list is THE one universal list, verbatim. */
+#pardonbtn{
+  position:fixed;z-index:110;top:calc(10px + .8vh);left:max(10px,1.6vw);right:auto;bottom:auto;
+  font-family:'Fredoka',sans-serif;font-weight:600;
+  font-size:clamp(.95rem,1.4vw,1.2rem);border:none;cursor:pointer;
+  border-radius:99px;padding:.45em .95em;background:rgba(255,255,255,.9);
+  box-shadow:0 4px 12px rgba(45,52,54,.12);color:var(--ink-soft);
+  transition:transform .15s ease,color .15s ease;
+}
+#pardonbtn:hover{transform:scale(1.05);color:var(--ink)}
+/* the same phone-width rule as the ✍️ pill: there a round slide's heading line
+   reaches the corners — the pill hides itself and never covers a heading */
+@media (max-width:480px){#pardonbtn{display:none}}
+/* ============ the ✍️ lesson-log (v13, 2026-12-04 — ported from kb1-2-deck-019) ============
+   THE CORNERS v2: the ✍️ pill top-right (emoji only — the name lives in the
+   tooltip). THE THREE-GROUP LOG: group chips · per-group stores · the
+   per-slide 💬/📌 boxes. */
+#logbtn{
+  position:fixed;z-index:110;top:calc(10px + .8vh);right:max(10px,1.6vw);left:auto;bottom:auto;
+  font-family:'Fredoka',sans-serif;font-weight:600;
+  font-size:clamp(.95rem,1.4vw,1.2rem);border:none;cursor:pointer;
+  border-radius:99px;padding:.45em .95em;background:rgba(255,255,255,.9);
+  box-shadow:0 4px 12px rgba(45,52,54,.12);color:var(--ink-soft);
+  transition:transform .15s ease,color .15s ease;
+}
+#logbtn:hover{transform:scale(1.05);color:var(--ink)}
+/* phone-width screens: there the heading line of a round slide reaches the corner
+   where the pill sits (measured 04.12 at 390 px: 10 px over the last letters) —
+   the pill hides itself and never covers a heading; the log lives on the Mac */
+@media (max-width:480px){#logbtn{display:none}}
+/* ============ the ✍️ V2 window (04.10 — the column: d: · //: · free) ============ */
+#logpanel{position:fixed;right:max(10px,1.6vw);top:calc(60px + 1.2vh);z-index:210;width:min(440px,92vw);background:#fff;border-radius:18px;box-shadow:0 18px 44px rgba(30,30,40,.28);padding:.9em 1em;display:none;flex-direction:column;gap:.5em}
+#logpanel.open{display:flex}
+#logpanel .closer{position:absolute;right:.6em;top:.5em;border:none;background:none;cursor:pointer;font-size:1rem;color:var(--ink-soft)}
+#logpanel .a-head{display:flex;align-items:center;gap:.45em;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(.9rem,1.5vw,1.1rem);padding-right:1.7em}
+/* v13: the spacer no longer competes with the header — in the KB window both are
+   flex:1, so the header got half the row and the slide title was cut away */
+#logpanel .a-sp{flex:0 0 auto}
+#logpanel #logrow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#logpanel .mini-btn{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(.78rem,1.2vw,1rem);border:none;cursor:pointer;border-radius:99px;padding:.4em 1em;background:var(--white);box-shadow:0 4px 12px rgba(45,52,54,.12);color:var(--ink-soft);transition:transform .15s ease}
+#logpanel .mini-btn:hover{transform:scale(1.05)}
+#logpanel #logtick2.on{background:var(--mint);color:var(--ink)}
+#logpanel #logskip.on{background:var(--peach);color:var(--ink)}
+#logpanel .grp-row{display:flex;gap:.4em;align-items:center;margin-top:.1em;padding-right:1.7em}
+#logpanel .grp-lab{font-size:.72rem;color:var(--ink-soft);font-family:'Nunito',sans-serif}
+#logpanel .grp-chip{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(.78rem,1.2vw,1rem);border:2px solid #d8dee6;background:#fff;color:var(--ink-soft);cursor:pointer;border-radius:99px;padding:.25em .8em;transition:all .15s ease}
+#logpanel .grp-chip.on{background:var(--lavender);border-color:var(--lavender-deep);color:#fff}
+#logpanel .markrow{display:flex;gap:.5em}
+#logpanel .markrow .mini-btn{font-size:clamp(.9rem,1.4vw,1.1rem)}
+#logpanel .arow{display:flex;gap:.5em;align-items:center}
+#logpanel .arow label{flex:0 0 3.1em;text-align:right;font-family:ui-monospace,Menlo,monospace;font-weight:800;font-size:.9rem;color:var(--ink-soft)}
+#logpanel .arow input{flex:1;min-width:0;border:2px solid #d8dee6;border-radius:10px;padding:.34em .55em;font-family:'Nunito',sans-serif;font-size:.95rem;background:#fff}
+#logpanel .arow input:focus{outline:none;border-color:#a78bfa}
+/* v13: the fix: box is styled like its neighbours — the KB window styles only the
+   .free boxes, so its fix: field stays a tiny browser default */
+#logpanel .arow.free textarea,#logpanel .arow.fix textarea{width:100%;border:2px dashed #d8dee6;border-radius:10px;padding:.34em .55em;font-family:'Nunito',sans-serif;font-size:.95rem;background:#fff;resize:vertical;min-height:5.6em}
+#logpanel .arow.free textarea:focus,#logpanel .arow.fix textarea:focus{outline:none;border-color:#a78bfa}
+#logpanel .arow.free textarea::placeholder,#logpanel .arow.fix textarea::placeholder{color:#9aa7b3;font-style:italic}
+#logpanel .a-foot{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+#logpanel .a-foot .hintline{flex:1;min-width:4em;font-size:.72rem;color:var(--ink-soft)}
+/* the report card */
+#logrep{align-items:center;justify-content:center}
+#logrep .rep-card{background:#fff;border-radius:18px;padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.7em;width:min(560px,92vw);box-shadow:0 18px 44px rgba(30,30,40,.3)}
+#logrep textarea{width:100%;min-height:220px;border:2px solid #d8dee6;border-radius:12px;padding:.5em .65em;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;background:#fff;resize:vertical}
 /* ============ slides ============ */
 .slide{
   position:absolute;inset:0;
   padding:4.2vh 5vw calc(74px + 2.4vh);
   display:flex;flex-direction:column;gap:1.6vh;
   opacity:0;visibility:hidden;transform:translateX(60px) scale(.985);
-  transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),visibility .5s;
+  transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),visibility .5s,padding .25s ease;
   overflow:auto;
 }
+/* THE FLEX-SHRINK RULE — nothing on a slide collapses; a slide taller than the screen scrolls */
+.slide>*{flex-shrink:0}
 .slide.active{opacity:1;visibility:visible;transform:translateX(0) scale(1)}
 .slide.prev{transform:translateX(-60px) scale(.985)}
 .slide.active .reveal-el{animation:rise .6s cubic-bezier(.22,1,.36,1) forwards}
@@ -123,6 +207,9 @@ h1.title{
   background:var(--peach);border-radius:99px;align-self:flex-start;
   padding:.45em 1.2em;font-size:clamp(1.2rem,2.1vw,1.7rem);font-weight:800;color:var(--ink);
 }
+/* v14: the game slide's three header lines take the middle, like every other slide of this
+   deck — left-aligned, its first line sat under the 🙋 pill of the top-left corner */
+.head-center>.eyebrow,.head-center>h1.title,.head-center>.task{align-self:center;text-align:center}
 /* the stage: each line fills a phone-screen, driven by the track */
 .stage-slide{align-items:center;text-align:center}
 .phone{
@@ -151,9 +238,16 @@ h1.title{
 }
 .phone.bye .phone-pic,.phone.bye .phone-hint{display:none}
 .sheet{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.1vh,12px);width:min(94vw,100%)}
+/* v14: the sheet reads DOWN each column (1-6 left, 7-12 right) — every sung line
+   stands in its own numbered place, repeats included */
+.sheet{grid-auto-flow:column;grid-template-rows:repeat(6,auto)}
+.sheet-card .n{flex:0 0 auto;min-width:1.6em;text-align:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(1.05rem,2.2vh,1.5rem);color:var(--lavender-deep);line-height:1}
 .match{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(12px,2vh,26px);width:min(96vw,100%);align-items:start}
-#m-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.3vh,16px)}
-#m-txts{display:flex;flex-direction:column;gap:clamp(6px,1vh,12px)}
+/* v14: the game FITS the screen — the tiles are capped by the window's height, so on a short
+   screen they shrink instead of the third row dropping below the edge */
+#m-pics{display:grid;grid-template-columns:repeat(3,minmax(0,var(--tile)));justify-content:center;gap:clamp(8px,1.3vh,16px);--tile:calc(30.5vh - 100px)}
+#m-txts{display:flex;flex-direction:column;gap:var(--g)}
+.match{--g:clamp(6px,1vh,12px);--p:clamp(6px,1.1vh,12px);--room:calc((87vh - 214px - 8*var(--g))/9 - 2*var(--p))}
 .mpic,.mtxt{
   background:var(--white);border-radius:24px;box-shadow:var(--shadow);
   cursor:pointer;user-select:none;overflow:hidden;
@@ -162,8 +256,8 @@ h1.title{
 .mpic svg{width:100%;height:auto;display:block}
 .mtxt{
   font-family:'Fredoka',sans-serif;font-weight:700;text-align:center;
-  font-size:clamp(1.35rem,3.3vh,2.2rem);line-height:1.1;color:var(--pink);
-  padding:clamp(8px,1.3vh,15px) clamp(10px,1.2vw,18px);
+  font-size:min(clamp(1.35rem,3.3vh,2.2rem),calc(var(--room)/1.15));line-height:1.1;color:var(--pink);
+  padding:var(--p) clamp(10px,1.2vw,18px);
 }
 .mpic:hover,.mtxt:hover{transform:translateY(-3px)}
 .msel{box-shadow:0 0 0 5px var(--peach),var(--shadow);transform:scale(1.03)}
@@ -171,6 +265,37 @@ h1.title{
 .mpic.mdone svg{filter:saturate(.35)}
 .mbad{animation:mshake .32s ease}
 @keyframes mshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* ============ TAP YOUR FAVOURITE (v14): nine song cards; a tap = a heart, like a like in a messenger ============ */
+.faves{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.5vh,16px);width:min(96vw,1180px,100%)}
+.fav{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(3px,.5vh,6px);
+  padding:clamp(8px,1.2vh,16px) clamp(8px,1vw,18px);
+  background:var(--white);border:none;border-radius:var(--radius);box-shadow:var(--shadow);
+  cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;font-family:inherit;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease;
+}
+.fav:hover{transform:translateY(-4px)}
+.fav:active{transform:scale(.97)}
+.fav-pic{position:relative;display:block;width:min(clamp(84px,16.5vh,172px),100%);aspect-ratio:1}
+.fav-pic svg{width:100%;height:100%;display:block}
+.fav .t{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1rem,2vh,1.4rem);line-height:1.2;color:var(--ink)}
+/* the heart that STAYS on the card — the messenger's «liked» */
+.fav .heart{
+  position:absolute;top:clamp(5px,.9vh,10px);right:clamp(8px,1vw,16px);
+  width:clamp(30px,4.4vh,44px);aspect-ratio:1;border-radius:50%;background:#fff;
+  box-shadow:0 4px 14px rgba(45,52,54,.22);display:flex;align-items:center;justify-content:center;
+  font-size:clamp(18px,2.7vh,27px);opacity:0;transform:scale(.3);pointer-events:none;
+  transition:opacity .16s ease,transform .24s cubic-bezier(.34,1.56,.64,1);
+}
+.fav.liked{box-shadow:0 0 0 5px var(--pink),var(--shadow-lg)}
+.fav.liked .heart{opacity:1;transform:scale(1)}
+/* the BIG heart that pops once over the picture, on the tap */
+.fav .pop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(56px,11vh,120px);opacity:0;pointer-events:none}
+.fav.liked .pop{animation:heartpop .9s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes heartpop{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.3)}55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05) translateY(-14px)}}
+/* v14: the open ✍️ window takes the right band of the screen — the slide lives in the rest,
+   so nothing on a slide hides under the window while Elena writes */
+@media (min-width:900px){body.log-open .slide.active{padding-right:calc(5vw + 470px)}}
 .sheet-card{
   background:var(--white);border-radius:18px;box-shadow:var(--shadow);
   padding:clamp(6px,1.2vh,12px) clamp(8px,1.2vw,16px);
@@ -244,8 +369,9 @@ video{width:min(560px,92%);border-radius:18px;display:block;box-shadow:var(--sha
     <clipPath id="shirtW"><path d="M81 112 Q100 104 119 112 L123 146 Q100 153 77 146 Z"/></clipPath>
     <clipPath id="shirtD"><path d="M81 112 Q100 104 119 112 L123 146 Q100 153 77 146 Z"/></clipPath>
     <clipPath id="shirtT"><path d="M81 112 Q100 104 119 112 L123 146 Q100 153 77 146 Z"/></clipPath>
-    <clipPath id="shirtL"><path d="M75 112 Q94 104 113 112 L117 146 Q94 153 71 146 Z"/></clipPath>
-    <clipPath id="shirtLi"><path d="M75 112 Q94 104 113 112 L117 146 Q94 153 71 146 Z"/></clipPath>
+    <clipPath id="shirtS"><path d="M81 94 Q100 86 119 94 L123 128 Q100 135 77 128 Z"/></clipPath>
+    <clipPath id="shirtU"><path d="M81 112 Q100 104 119 112 L123 146 Q100 153 77 146 Z"/></clipPath>
+    <clipPath id="shirt8g"><path d="M81 112 Q100 104 119 112 L123 146 Q100 153 77 146 Z"/></clipPath>
 
     <!-- 1 · hold your pencil up -->
     <symbol id="pab-hold-up" viewBox="0 0 200 200">
@@ -620,80 +746,177 @@ video{width:min(560px,92%);border-radius:18px;display:block;box-shadow:var(--sha
       </g>
     </symbol>
 
-    <!-- 13 · LOOK AT (the hand shades the eyes — looking at the butterfly) -->
-    <symbol id="pab-look" viewBox="0 0 200 200">
-      <rect width="200" height="200" rx="28" fill="#EAF4FF"/>
-      <ellipse cx="100" cy="181" rx="44" ry="7" fill="#2D3436" opacity=".08"/>
-      <path d="M76 118 Q66 132 66 144" fill="none" stroke="#FFDFC4" stroke-width="11" stroke-linecap="round"/>
-      <circle cx="66" cy="148" r="6.5" fill="#FFDFC4"/>
-      <rect x="80" y="160" width="10" height="16" rx="5" fill="#FFDFC4"/>
-      <rect x="98" y="160" width="10" height="16" rx="5" fill="#FFDFC4"/>
-      <rect x="75" y="172" width="18" height="9" rx="4.5" fill="#FFFFFF"/>
-      <rect x="95" y="172" width="18" height="9" rx="4.5" fill="#FFFFFF"/>
-      <rect x="77" y="142" width="15" height="22" rx="6" fill="#4E6E8E"/>
-      <rect x="96" y="142" width="15" height="22" rx="6" fill="#4E6E8E"/>
-      <path d="M75 112 Q94 104 113 112 L117 146 Q94 153 71 146 Z" fill="#FFFFFF"/>
-      <g clip-path="url(#shirtL)">
-        <rect x="64" y="118" width="60" height="6" fill="#5ECBB8"/>
-        <rect x="64" y="130" width="60" height="6" fill="#5ECBB8"/>
-        <rect x="64" y="142" width="60" height="6" fill="#5ECBB8"/>
+    <!-- SING — sitting on the chair, mouth wide open, big music notes (04.12) -->
+    <symbol id="pab-sing" viewBox="0 0 200 200">
+      <!-- SING — the kid sits on the chair and sings: mouth wide open, a fan of big music notes.
+           Same kid as the rest of the bank: the upper body is the standing one, lifted 18 px. -->
+      <rect width="200" height="200" rx="28" fill="#FFF0F4"/>
+      <ellipse cx="100" cy="181" rx="46" ry="8" fill="#2D3436" opacity=".08"/>
+      <!-- the chair he sits on, seen from the front: the back behind him, the seat under him, four legs -->
+      <rect x="64" y="80" width="72" height="52" rx="9" fill="#C98850"/>
+      <rect x="58" y="130" width="84" height="9" rx="4.5" fill="#C98850"/>
+      <rect x="73" y="139" width="6" height="26" rx="3" fill="#A66A3A"/>
+      <rect x="121" y="139" width="6" height="26" rx="3" fill="#A66A3A"/>
+      <rect x="61" y="139" width="7" height="30" rx="3.5" fill="#B87742"/>
+      <rect x="132" y="139" width="7" height="30" rx="3.5" fill="#B87742"/>
+      <!-- legs hang in front of the seat: the feet are off the floor -->
+      <rect x="86" y="140" width="10" height="16" rx="5" fill="#FFDFC4"/>
+      <rect x="104" y="140" width="10" height="16" rx="5" fill="#FFDFC4"/>
+      <rect x="81" y="153" width="18" height="9" rx="4.5" fill="#FFFFFF"/>
+      <rect x="101" y="153" width="18" height="9" rx="4.5" fill="#FFFFFF"/>
+      <!-- shorts, sitting -->
+      <rect x="80" y="122" width="16" height="22" rx="6" fill="#4E6E8E"/>
+      <rect x="101" y="122" width="16" height="22" rx="6" fill="#4E6E8E"/>
+      <!-- left arm rests towards the lap, right hand opens as he sings -->
+      <path d="M86 98 Q72 108 72 124" fill="none" stroke="#FFDFC4" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="72" cy="128" r="6.5" fill="#FFDFC4"/>
+      <path d="M114 98 Q136 98 146 88" fill="none" stroke="#FFDFC4" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="149" cy="84" r="7" fill="#FFDFC4"/>
+      <!-- t-shirt with stripes -->
+      <path d="M81 94 Q100 86 119 94 L123 128 Q100 135 77 128 Z" fill="#FFFFFF"/>
+      <g clip-path="url(#shirtS)">
+        <rect x="70" y="100" width="60" height="6" fill="#5ECBB8"/>
+        <rect x="70" y="112" width="60" height="6" fill="#5ECBB8"/>
+        <rect x="70" y="124" width="60" height="6" fill="#5ECBB8"/>
       </g>
-      <circle cx="62" cy="76" r="5.5" fill="#FFDFC4"/>
-      <circle cx="126" cy="76" r="5.5" fill="#FFDFC4"/>
-      <circle cx="94" cy="74" r="33" fill="#FFDFC4"/>
-      <path d="M61 72 A33 33 0 0 1 127 72 L127 69 Q121 61 113 65 Q105 53 94 59 Q83 53 75 65 Q67 61 61 69 Z" fill="#7A4A2B"/>
-      <circle cx="86" cy="76" r="3.6" fill="#2D3436"/>
-      <circle cx="110" cy="74" r="3.6" fill="#2D3436"/>
-      <path d="M85 89 Q94 97 103 89" fill="none" stroke="#2D3436" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="73" cy="82" r="4.6" fill="#FF8FAB" opacity=".5"/>
-      <circle cx="115" cy="82" r="4.6" fill="#FF8FAB" opacity=".5"/>
-      <path d="M118 116 Q136 100 128 70" fill="none" stroke="#FFDFC4" stroke-width="11" stroke-linecap="round"/>
-      <rect x="104" y="56" width="34" height="12" rx="6" fill="#FFDFC4" transform="rotate(-8 121 62)"/>
+      <!-- head -->
+      <circle cx="67" cy="58" r="5.5" fill="#FFDFC4"/>
+      <circle cx="133" cy="58" r="5.5" fill="#FFDFC4"/>
+      <circle cx="100" cy="56" r="33" fill="#FFDFC4"/>
+      <!-- hair -->
+      <path d="M67 54 A33 33 0 0 1 133 54 L133 51 Q127 43 119 47 Q111 35 100 41 Q89 35 81 47 Q73 43 67 51 Z" fill="#7A4A2B"/>
+      <!-- singing face: happy closed eyes, a wide open mouth -->
+      <path d="M86 53 Q91 48 96 53" fill="none" stroke="#2D3436" stroke-width="3" stroke-linecap="round"/>
+      <path d="M104 53 Q109 48 114 53" fill="none" stroke="#2D3436" stroke-width="3" stroke-linecap="round"/>
+      <path d="M92 65 Q100 67 108 65 Q106 83 100 83 Q94 83 92 65 Z" fill="#A04535"/>
+      <circle cx="83" cy="64" r="4.6" fill="#FF8FAB" opacity=".5"/>
+      <circle cx="125" cy="64" r="4.6" fill="#FF8FAB" opacity=".5"/>
+      <!-- the voice: sound waves by the mouth -->
+      <g fill="none" stroke="#9A7FFF" stroke-width="2.6" stroke-linecap="round">
+        <path d="M113 72 Q120 68 120 60"/>
+        <path d="M118 80 Q130 74 130 62"/>
+      </g>
+      <!-- two big music notes -->
+      <g fill="#9A7FFF">
+        <ellipse cx="158" cy="46" rx="8.5" ry="6.4" transform="rotate(-18 158 46)"/>
+        <rect x="164.2" y="16" width="3.2" height="30" rx="1.6"/>
+        <path d="M164.2 16 Q174 19 174 28 Q170 22.6 164.2 23.2 Z"/>
+      </g>
       <g fill="#FF8FAB">
-        <ellipse cx="160" cy="52" rx="9" ry="6" transform="rotate(-25 160 52)"/>
-        <ellipse cx="171" cy="60" rx="7" ry="5" transform="rotate(20 171 60)"/>
-        <rect x="164.5" y="52" width="3" height="12" rx="1.5" fill="#7A4A2B"/>
+        <ellipse cx="42" cy="44" rx="7.4" ry="5.5" transform="rotate(-18 42 44)"/>
+        <rect x="47.4" y="20" width="2.8" height="24" rx="1.4"/>
+        <path d="M47.4 20 Q55.6 22.4 55.6 30 Q52.4 25.6 47.4 26.2 Z"/>
       </g>
-      <path d="M148 66 Q152 60 158 58" fill="none" stroke="#9AA7B0" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4"/>
     </symbol>
 
-    <!-- 14 · LISTEN TO (the hand cups the ear — music in the air) -->
-    <symbol id="pab-listen" viewBox="0 0 200 200">
-      <rect width="200" height="200" rx="28" fill="#F3EEFB"/>
-      <ellipse cx="100" cy="181" rx="44" ry="7" fill="#2D3436" opacity=".08"/>
-      <path d="M76 118 Q66 132 66 144" fill="none" stroke="#FFDFC4" stroke-width="11" stroke-linecap="round"/>
-      <circle cx="66" cy="148" r="6.5" fill="#FFDFC4"/>
-      <rect x="80" y="160" width="10" height="16" rx="5" fill="#FFDFC4"/>
-      <rect x="98" y="160" width="10" height="16" rx="5" fill="#FFDFC4"/>
-      <rect x="75" y="172" width="18" height="9" rx="4.5" fill="#FFFFFF"/>
-      <rect x="95" y="172" width="18" height="9" rx="4.5" fill="#FFFFFF"/>
-      <rect x="77" y="142" width="15" height="22" rx="6" fill="#4E6E8E"/>
-      <rect x="96" y="142" width="15" height="22" rx="6" fill="#4E6E8E"/>
-      <path d="M75 112 Q94 104 113 112 L117 146 Q94 153 71 146 Z" fill="#FFFFFF"/>
-      <g clip-path="url(#shirtLi)">
-        <rect x="64" y="118" width="60" height="6" fill="#5ECBB8"/>
-        <rect x="64" y="130" width="60" height="6" fill="#5ECBB8"/>
-        <rect x="64" y="142" width="60" height="6" fill="#5ECBB8"/>
+    <!-- STAND UP — on his feet, arms down, the pink arrow points up (04.12) -->
+    <symbol id="pab-stand-up" viewBox="0 0 200 200">
+      <!-- STAND UP — he is up on his feet, arms down, and a big pink arrow points up over him.
+           Same kid as the rest of the bank; the chair he has just left stays behind him. -->
+      <rect width="200" height="200" rx="28" fill="#EAF4FF"/>
+      <ellipse cx="100" cy="181" rx="46" ry="8" fill="#2D3436" opacity=".08"/>
+      <!-- the chair he has just left -->
+      <rect x="26" y="80" width="9" height="50" rx="4.5" fill="#C98850"/>
+      <rect x="26" y="122" width="36" height="9" rx="4.5" fill="#C98850"/>
+      <rect x="29" y="131" width="7" height="32" rx="3.5" fill="#B87742"/>
+      <rect x="53" y="131" width="7" height="32" rx="3.5" fill="#B87742"/>
+      <!-- legs + shoes -->
+      <rect x="86" y="160" width="10" height="16" rx="5" fill="#FFDFC4"/>
+      <rect x="104" y="160" width="10" height="16" rx="5" fill="#FFDFC4"/>
+      <rect x="81" y="172" width="18" height="9" rx="4.5" fill="#FFFFFF"/>
+      <rect x="101" y="172" width="18" height="9" rx="4.5" fill="#FFFFFF"/>
+      <!-- shorts -->
+      <rect x="83" y="142" width="15" height="22" rx="6" fill="#4E6E8E"/>
+      <rect x="102" y="142" width="15" height="22" rx="6" fill="#4E6E8E"/>
+      <!-- both arms hang down: no pencil, no pointing -->
+      <path d="M86 116 Q74 130 74 142" fill="none" stroke="#FFDFC4" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="74" cy="146" r="6.5" fill="#FFDFC4"/>
+      <path d="M114 116 Q126 130 126 142" fill="none" stroke="#FFDFC4" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="126" cy="146" r="6.5" fill="#FFDFC4"/>
+      <!-- t-shirt with stripes -->
+      <path d="M81 112 Q100 104 119 112 L123 146 Q100 153 77 146 Z" fill="#FFFFFF"/>
+      <g clip-path="url(#shirtU)">
+        <rect x="70" y="118" width="60" height="6" fill="#5ECBB8"/>
+        <rect x="70" y="130" width="60" height="6" fill="#5ECBB8"/>
+        <rect x="70" y="142" width="60" height="6" fill="#5ECBB8"/>
       </g>
-      <circle cx="62" cy="76" r="5.5" fill="#FFDFC4"/>
-      <circle cx="126" cy="76" r="5.5" fill="#FFDFC4"/>
-      <circle cx="94" cy="74" r="33" fill="#FFDFC4"/>
-      <path d="M61 72 A33 33 0 0 1 127 72 L127 69 Q121 61 113 65 Q105 53 94 59 Q83 53 75 65 Q67 61 61 69 Z" fill="#7A4A2B"/>
-      <circle cx="86" cy="72" r="3.6" fill="#2D3436"/>
-      <circle cx="110" cy="70" r="3.6" fill="#2D3436"/>
-      <path d="M85 87 Q94 95 103 87" fill="none" stroke="#2D3436" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="73" cy="80" r="4.6" fill="#FF8FAB" opacity=".5"/>
-      <circle cx="115" cy="80" r="4.6" fill="#FF8FAB" opacity=".5"/>
-      <path d="M120 118 Q136 108 134 90" fill="none" stroke="#FFDFC4" stroke-width="11" stroke-linecap="round"/>
-      <ellipse cx="137" cy="82" rx="9" ry="12" fill="#FFDFC4" transform="rotate(14 137 82)"/>
-      <path d="M133 76 Q136 78 135 82 M137 74 Q140 77 139 81" fill="none" stroke="#E8B98A" stroke-width="2" stroke-linecap="round"/>
-      <g fill="#9A7FFF">
-        <ellipse cx="58" cy="46" rx="7" ry="5" transform="rotate(-20 58 46)"/>
-        <rect x="63.4" y="28" width="3" height="18" rx="1.5" transform="rotate(8 63.4 28)"/>
+      <!-- head -->
+      <circle cx="67" cy="76" r="5.5" fill="#FFDFC4"/>
+      <circle cx="133" cy="76" r="5.5" fill="#FFDFC4"/>
+      <circle cx="100" cy="74" r="33" fill="#FFDFC4"/>
+      <!-- hair -->
+      <path d="M67 72 A33 33 0 0 1 133 72 L133 69 Q127 61 119 65 Q111 53 100 59 Q89 53 81 65 Q73 61 67 69 Z" fill="#7A4A2B"/>
+      <!-- face: looking up at the arrow, smiling -->
+      <circle cx="90" cy="69" r="3.6" fill="#2D3436"/>
+      <circle cx="113" cy="69" r="3.6" fill="#2D3436"/>
+      <path d="M91 87 Q100 95 109 87" fill="none" stroke="#2D3436" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="79" cy="82" r="4.6" fill="#FF8FAB" opacity=".5"/>
+      <circle cx="121" cy="82" r="4.6" fill="#FF8FAB" opacity=".5"/>
+      <!-- the UP arrow -->
+      <g fill="#FF8FAB">
+        <polygon points="100,8 123,33 110,33 110,46 90,46 90,33 77,33"/>
       </g>
-      <g fill="#5ECBB8">
-        <ellipse cx="44" cy="30" rx="5.5" ry="4" transform="rotate(-20 44 30)"/>
-        <rect x="48.2" y="16" width="2.6" height="14" rx="1.3" transform="rotate(8 48.2 16)"/>
+      <!-- rising marks: small arrows on both sides of the big one -->
+      <g fill="none" stroke="#5ECBB8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 52 L70 42 L80 52"/>
+        <path d="M120 52 L130 42 L140 52"/>
+      </g>
+    </symbol>
+
+    <!-- CLAP — the game's quiet card: a smile, no music note, so «sing» has one answer (04.12) -->
+    <symbol id="pab-clap-game" viewBox="0 0 200 200">
+      <!-- picture-card tile -->
+      <rect x="0" y="0" width="200" height="200" rx="28" fill="#FFF6DC"/>
+      <ellipse cx="100" cy="181" rx="42" ry="7" fill="#2D3436" opacity=".08"/>
+      <!-- counting bubbles 1 2 3 -->
+      <g font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="16" fill="#2D3436" text-anchor="middle">
+        <circle cx="30" cy="30" r="12" fill="#FFFFFF" stroke="#5ECBB8" stroke-width="3.5"/>
+        <text x="30" y="36">1</text>
+        <circle cx="100" cy="13" r="11" fill="#FFFFFF" stroke="#FF8FAB" stroke-width="3.5"/>
+        <text x="100" y="18.5">2</text>
+        <circle cx="170" cy="30" r="12" fill="#FFFFFF" stroke="#9A7FFF" stroke-width="3.5"/>
+        <text x="170" y="36">3</text>
+      </g>
+      <!-- kid (scaled a touch smaller so the clap owns the top band) -->
+      <g transform="translate(100,181) scale(.88) translate(-100,-181)">
+        <!-- legs + shoes -->
+        <rect x="86" y="160" width="10" height="16" rx="5" fill="#FFDFC4"/>
+        <rect x="104" y="160" width="10" height="16" rx="5" fill="#FFDFC4"/>
+        <rect x="81" y="172" width="18" height="9" rx="4.5" fill="#FFFFFF"/>
+        <rect x="101" y="172" width="18" height="9" rx="4.5" fill="#FFFFFF"/>
+        <!-- shorts -->
+        <rect x="83" y="142" width="15" height="22" rx="6" fill="#4E6E8E"/>
+        <rect x="102" y="142" width="15" height="22" rx="6" fill="#4E6E8E"/>
+        <!-- t-shirt with stripes -->
+        <path d="M81 112 Q100 104 119 112 L123 146 Q100 153 77 146 Z" fill="#FFFFFF"/>
+        <g clip-path="url(#shirt8g)">
+          <rect x="70" y="118" width="60" height="6" fill="#5ECBB8"/>
+          <rect x="70" y="130" width="60" height="6" fill="#5ECBB8"/>
+          <rect x="70" y="142" width="60" height="6" fill="#5ECBB8"/>
+        </g>
+        <!-- arms up behind the head, hands apart above the hair -->
+        <path d="M87 114 Q60 92 84 32" fill="none" stroke="#FFDFC4" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="84" cy="30" r="7" fill="#FFDFC4"/>
+        <path d="M113 114 Q140 92 116 32" fill="none" stroke="#FFDFC4" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="116" cy="30" r="7" fill="#FFDFC4"/>
+        <!-- head -->
+        <circle cx="67" cy="76" r="5.5" fill="#FFDFC4"/>
+        <circle cx="133" cy="76" r="5.5" fill="#FFDFC4"/>
+        <circle cx="100" cy="74" r="33" fill="#FFDFC4"/>
+        <!-- hair -->
+        <path d="M67 72 A33 33 0 0 1 133 72 L133 69 Q127 61 119 65 Q111 53 100 59 Q89 53 81 65 Q73 61 67 69 Z" fill="#7A4A2B"/>
+        <!-- the quiet face: open eyes and a smile — he claps, he is not singing here -->
+        <circle cx="90" cy="70" r="3.6" fill="#2D3436"/>
+        <circle cx="113" cy="70" r="3.6" fill="#2D3436"/>
+        <path d="M91 87 Q100 95 109 87" fill="none" stroke="#2D3436" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="79" cy="82" r="4.6" fill="#FF8FAB" opacity=".5"/>
+        <circle cx="121" cy="82" r="4.6" fill="#FF8FAB" opacity=".5"/>
+      </g>
+      <!-- clap sparks between the raised hands -->
+      <g stroke="#E8A33D" stroke-width="3" stroke-linecap="round">
+        <path d="M100 40 L100 31"/>
+        <path d="M89 41 L82 35"/>
+        <path d="M111 41 L118 35"/>
       </g>
     </symbol>
 
@@ -811,7 +1034,12 @@ video{width:min(560px,92%);border-radius:18px;display:block;box-shadow:var(--sha
 <!-- 1-4 · THE FOUR ROUNDS — each line fills a phone-screen, driven by the track -->
 <section class="slide stage-slide" data-notes="PREP: a PENCIL per child. PART 1 «Listen» (0:41 — the whole chant): PRESS PLAY — each line fills the phone by itself; «Write, draw, tap-tap-tap» shows word by word (tap = the rubber end!). The class just WATCHES and LISTENS. When the part ends, the deck flips to «Listen and repeat» by itself.">
   <div class="eyebrow reveal-el">🎧 Round 1 · the first song</div>
-  <div class="stamp">build 2026-10-09 · v12 · no wifi, straight to the game</div>
+  <!-- build 04.12 · v14 — the click-through notes: slide 4 reads down the columns (numbered),
+       slide 5 plays «sing» and «stand up» and now fits the screen, slide 6 is «Tap your
+       favourite ❤️»; an open ✍️ window no longer covers the slide; the 🙋 Pardon
+       pill takes the top-left corner.
+       Trail: v13 the ✍️ log · v12 09.10 no wifi, straight to the game. The visible
+       stamp is retired (a published deck carries none) and its corner belongs to the ✍️ pill. -->
   <h1 class="title reveal-el">Listen 👂</h1>
   <div class="phone reveal-el" data-round="0">
     <div class="phone-pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-hold-up"/></svg></div>
@@ -852,30 +1080,30 @@ video{width:min(560px,92%);border-radius:18px;display:block;box-shadow:var(--sha
 
 
 
-<section class="slide stage-slide" data-notes="PART 4 «Now sing by yourselves» (0:41 — the cue + the backing): PRESS PLAY — the class sings the whole chant with the pictures. The backing has no words, so the pictures don't move with the music — they show ALL the lyrics at once, and the class paces itself. The chant here is the FULL version (with «put it down again» twice), exactly as taught in rounds 1-2. When the part ends, the deck flips to the MATCHING GAME by itself.">
+<section class="slide stage-slide" data-notes="PART 4 «Now sing by yourselves» (0:41 — the cue + the backing): PRESS PLAY — the class sings the whole chant with the pictures. The backing has no words, so the pictures don't move with the music — they show ALL the lyrics at once, and the class paces itself. The chant here is the FULL version (with «put it down again» twice), exactly as taught in rounds 1-2. The sheet reads DOWN: lines 1-6 down the left column, then 7-12 down the right one — every sung line in its own numbered place, repeats included. When the part ends, the deck flips to the MATCHING GAME by itself.">
   <div class="eyebrow reveal-el">🎵 Part 4 · by yourselves</div>
   <h1 class="title reveal-el">By yourselves! 🎤</h1>
   <div class="task reveal-el">🎯 Play the music — sing the whole chant with the pictures!</div>
   <div class="sheet reveal-el">
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-hold-up"/></svg><span class="t">Hold your pencil up.</span></div>
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-hold-up"/></svg><span class="t">Hold your pencil up.</span></div>
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-write-word"/></svg><span class="t">Write, draw, tap, tap, tap.</span></div>
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-put-down"/></svg><span class="t">Put it down again.</span></div>
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-put-down"/></svg><span class="t">Put it down again.</span></div>
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-write-word"/></svg><span class="t">Write, draw, tap, tap, tap.</span></div>
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-board"/></svg><span class="t">Point to the blackboard.</span></div>
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-floor"/></svg><span class="t">Point to the floor.</span></div>
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-window"/></svg><span class="t">Point to the window.</span></div>
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-door"/></svg><span class="t">Point to the door.</span></div>
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-clap"/></svg><span class="t">Clap your hands together 1, 2, 3.</span></div>
-    <div class="sheet-card"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-stand"/></svg><span class="t">Now stand up and sing with me.</span></div>
+    <div class="sheet-card"><span class="n">1</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-hold-up"/></svg><span class="t">Hold your pencil up.</span></div>
+    <div class="sheet-card"><span class="n">2</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-hold-up"/></svg><span class="t">Hold your pencil up.</span></div>
+    <div class="sheet-card"><span class="n">3</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-write-word"/></svg><span class="t">Write, draw, tap, tap, tap.</span></div>
+    <div class="sheet-card"><span class="n">4</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-put-down"/></svg><span class="t">Put it down again.</span></div>
+    <div class="sheet-card"><span class="n">5</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-put-down"/></svg><span class="t">Put it down again.</span></div>
+    <div class="sheet-card"><span class="n">6</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-write-word"/></svg><span class="t">Write, draw, tap, tap, tap.</span></div>
+    <div class="sheet-card"><span class="n">7</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-board"/></svg><span class="t">Point to the blackboard.</span></div>
+    <div class="sheet-card"><span class="n">8</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-floor"/></svg><span class="t">Point to the floor.</span></div>
+    <div class="sheet-card"><span class="n">9</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-window"/></svg><span class="t">Point to the window.</span></div>
+    <div class="sheet-card"><span class="n">10</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-door"/></svg><span class="t">Point to the door.</span></div>
+    <div class="sheet-card"><span class="n">11</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-clap"/></svg><span class="t">Clap your hands together 1, 2, 3.</span></div>
+    <div class="sheet-card"><span class="n">12</span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-stand"/></svg><span class="t">Now stand up and sing with me.</span></div>
   </div>
 </section>
 
 
 
 <!-- 3 · THE ACTIONS GAME — no reading, pictures only -->
-<section class="slide" data-notes="MATCHING — pictures ↔ VERBS (Elena's list: write · draw · tap · point to · look at · listen to · hold up · put down · clap). HOW TO PLAY: the teacher reads a verb aloud — then a pupil taps the matching PICTURE and the matching VERB. A correct pair locks green; a wrong pair shakes — try again. Match all 9 and the star banner appears. «Play again» reshuffles the words. The kids can't read yet — YOU are the voice of the cards; the words on screen build the reading bridge.">
+<section class="slide head-center" data-notes="MATCHING — pictures ↔ VERBS (Elena's list of 04.12: write · draw · tap · point to · sing · stand up · hold up · put down · clap — «look at» and «listen to» left the game, they are not in the song). The clap card in the GAME is the quiet clap — a smile, no music note: with «sing» in the same game a singing face on the clap card would give «sing» two right answers; the song's own clap picture is unchanged on the other slides. HOW TO PLAY: the teacher reads a verb aloud — then a pupil taps the matching PICTURE and the matching VERB. A correct pair locks green; a wrong pair shakes — try again. Match all 9 and the star banner appears. «Play again» reshuffles the words. The kids can't read yet — YOU are the voice of the cards; the words on screen build the reading bridge.">
   <div class="eyebrow reveal-el">🎯 Matching game</div>
   <h1 class="title reveal-el">Match them! 🧩</h1>
   <div class="task reveal-el" id="match-task">🎯 Tap a picture — then tap the words! ⭐ <span id="match-score">0</span> / 9</div>
@@ -886,16 +1114,20 @@ video{width:min(560px,92%);border-radius:18px;display:block;box-shadow:var(--sha
   <div class="task reveal-el" id="match-done" style="display:none">⭐ All matched! Brilliant! <span style="cursor:pointer" onclick="matchReset()">🔁 Play again</span></div>
 </section>
 
-<!-- 4 · GOODBYE + HOMEWORK -->
-<section class="slide" data-notes="The homework (light, no printout, no reading): at home the child PERFORMS the chant for Mum &amp; Dad — all the actions, pencil in hand! The RU line is for the parents' chat. Then the goodbye: one last run of the chant — everybody stands and sings it out (the track or your voice), wave, see you!">
-  <div class="eyebrow reveal-el">Homework</div>
-  <h1 class="title reveal-el">At home! 🏠</h1>
-  <div class="accent-line reveal-el"></div>
-  <div class="card peach reveal-el"><p>🎤 <b style="color:var(--lavender-deep)">Teach the chant to Mum &amp; Dad</b> — show them ALL the actions! <svg class="mini-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-hold-up"/></svg> <svg class="mini-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-window"/></svg> <svg class="mini-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-clap"/></svg></p></div>
-  <div class="card pink reveal-el"><p style="font-size:clamp(1rem,1.7vw,1.4rem)">ДЗ: рассказать песенку-зарядку родителям и показать все движения (карандаш в руке!).</p></div>
-  <div class="task reveal-el">🎯 One more time — ALL together, standing! 🧍</div>
-  <div class="card mint reveal-el"><p><svg class="mini-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-hold-up"/></svg> · <svg class="mini-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-put-down"/></svg> · <svg class="mini-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-board"/></svg> · <svg class="mini-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-floor"/></svg> · <svg class="mini-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-window"/></svg> · <svg class="mini-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-door"/></svg> · <svg class="mini-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-clap"/></svg> · <svg class="mini-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-stand"/></svg></p></div>
-  <div class="card lavender reveal-el"><p>Great job today! ⭐ See you! 👋</p></div>
+<!-- 4 · TAP YOUR FAVOURITE — the nine song pictures; a tap puts a heart on the card (04.12) -->
+<section class="slide stage-slide" data-notes="TAP YOUR FAVOURITE (04.12): the nine song pictures with their lines — and nothing else on the slide. A child taps a favourite card: a big heart pops once over the picture and a small heart stays on the card, like a like in a messenger. Tap the card again to take the heart off. Several cards can carry hearts at once — so the hearts also show which action the class likes best. The hearts are not saved: every lesson starts with a clean board. The kids follow the pictures; the lines under them are for you and for parents. The homework is not on this slide.">
+  <h1 class="title reveal-el">Tap your favourite ❤️</h1>
+  <div class="faves reveal-el" id="faves">
+    <button class="fav" type="button" aria-pressed="false"><span class="fav-pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-hold-up"/></svg><span class="pop" aria-hidden="true">❤️</span></span><span class="t">Hold your pencil up.</span><span class="heart" aria-hidden="true">❤️</span></button>
+    <button class="fav" type="button" aria-pressed="false"><span class="fav-pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-write-tap"/></svg><span class="pop" aria-hidden="true">❤️</span></span><span class="t">Write, draw, tap, tap, tap.</span><span class="heart" aria-hidden="true">❤️</span></button>
+    <button class="fav" type="button" aria-pressed="false"><span class="fav-pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-put-down"/></svg><span class="pop" aria-hidden="true">❤️</span></span><span class="t">Put it down again.</span><span class="heart" aria-hidden="true">❤️</span></button>
+    <button class="fav" type="button" aria-pressed="false"><span class="fav-pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-board"/></svg><span class="pop" aria-hidden="true">❤️</span></span><span class="t">Point to the blackboard.</span><span class="heart" aria-hidden="true">❤️</span></button>
+    <button class="fav" type="button" aria-pressed="false"><span class="fav-pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-floor"/></svg><span class="pop" aria-hidden="true">❤️</span></span><span class="t">Point to the floor.</span><span class="heart" aria-hidden="true">❤️</span></button>
+    <button class="fav" type="button" aria-pressed="false"><span class="fav-pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-window"/></svg><span class="pop" aria-hidden="true">❤️</span></span><span class="t">Point to the window.</span><span class="heart" aria-hidden="true">❤️</span></button>
+    <button class="fav" type="button" aria-pressed="false"><span class="fav-pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-door"/></svg><span class="pop" aria-hidden="true">❤️</span></span><span class="t">Point to the door.</span><span class="heart" aria-hidden="true">❤️</span></button>
+    <button class="fav" type="button" aria-pressed="false"><span class="fav-pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-clap"/></svg><span class="pop" aria-hidden="true">❤️</span></span><span class="t">Clap your hands together 1, 2, 3.</span><span class="heart" aria-hidden="true">❤️</span></button>
+    <button class="fav" type="button" aria-pressed="false"><span class="fav-pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-stand"/></svg><span class="pop" aria-hidden="true">❤️</span></span><span class="t">Now stand up and sing with me.</span><span class="heart" aria-hidden="true">❤️</span></button>
+  </div>
 </section>
 
 <div id="nav">
@@ -911,6 +1143,63 @@ video{width:min(560px,92%);border-radius:18px;display:block;box-shadow:var(--sha
   <span class="closer" onclick="toggleNotes(false)">✕ close</span>
   <div class="eyebrow">🗒 Teacher's notes · slide <span id="tnstep"></span></div>
   <div id="tnbody"></div>
+</div>
+
+<button id="pardonbtn" title="Pardon? — class phrases (P)">🙋</button>
+
+<!-- THE 🙋 PARDON LIST — the one universal list, verbatim: six lines, plain English + the icons.
+     A click or P opens it; ✕, Esc or P again closes it. -->
+<div id="pardon" class="overlay">
+  <span class="closer" onclick="togglePardon(false)">✕ close</span>
+  <div class="eyebrow">🙋 Say it in English!</div>
+  <div class="card mint" style="margin-top:2vh;max-width:640px"><p style="font-size:clamp(1.6rem,3vw,2.6rem);font-family:'Fredoka',sans-serif;font-weight:700">
+    🙋 Pardon?<br>
+    ❓ What does <b>___</b> mean?<br>
+    🆘 Can you help me?<br>
+    🔁 Can you repeat, please?<br>
+    🇬🇧 How do you say <b>___</b> in English?<br>
+    🤷 I don't understand.
+  </p></div>
+</div>
+
+<button id="logbtn" title="lesson log (N / C)">✍️</button>
+
+<!-- THE ✍️ V2 WINDOW (04.10): the column — d: · //: · 3-line free (+ the KB1 per-slide 💬/📌 boxes) -->
+<div id="logpanel">
+  <span class="closer" onclick="toggleLog(false)">✕</span>
+  <div class="grp-row" id="grprow"><span class="grp-lab">group</span><button class="grp-chip" data-g="KB1.1">KB1.1</button><button class="grp-chip" data-g="KB1.2">KB1.2</button><button class="grp-chip" data-g="KB1.3">KB1.3</button></div>
+  <div class="a-head"><span id="logrow"></span><span class="a-sp"></span>
+    <button class="mini-btn" id="logprev" title="annotate the previous slide (the deck stays where it is)">‹</button>
+    <button class="mini-btn" id="lognext" title="annotate the next slide (the deck stays where it is)">›</button>
+  </div>
+  <div class="markrow">
+    <button class="mini-btn" id="logtick2" title="tick = this slide was done (the last one covered)">✓ done</button>
+    <button class="mini-btn" id="logskip" title="this slide was skipped for this group">⤼ skipped</button>
+  </div>
+  <div class="arow"><label>d:</label><input id="annoD" type="text" autocomplete="off" spellcheck="false"></div>
+  <div class="arow"><label>//:</label><input id="annoSL" type="text" autocomplete="off" spellcheck="false"></div>
+  <div class="arow free"><textarea id="annoF" rows="3" autocomplete="off" spellcheck="false" placeholder="anything else…"></textarea></div>
+  <div class="arow fix"><label>fix:</label><textarea id="annoFX" rows="3" autocomplete="off" spellcheck="false" placeholder="her sentences to fix…"></textarea></div>
+  <div class="arow free"><textarea id="annoGN" rows="2" autocomplete="off" spellcheck="false" placeholder="💬 for this group only…"></textarea></div>
+  <div class="arow free"><textarea id="annoALL" rows="2" autocomplete="off" spellcheck="false" placeholder="📌 all groups · this slide…"></textarea></div>
+  <div class="a-foot">
+    <button class="mini-btn" id="logcopy">📋 report</button>
+    <span class="hintline" id="loghint"></span>
+    <button class="mini-btn" id="logdone">Done ⌘S</button>
+  </div>
+</div>
+<!-- the report card -->
+<div id="logrep" class="overlay">
+  <span class="closer" onclick="document.getElementById('logrep').classList.remove('open')">✕ close</span>
+  <div class="rep-card">
+    <b style="font-family:'Fredoka',sans-serif">lesson report</b>
+    <textarea id="logrep-text" readonly></textarea>
+    <div style="display:flex;gap:.6em;align-items:center">
+      <button class="mini-btn" id="logrep-copy" style="font-family:'Fredoka',sans-serif;font-weight:600;border:none;cursor:pointer;border-radius:99px;padding:.4em 1em;background:var(--white);box-shadow:0 4px 12px rgba(45,52,54,.12)">copy</button>
+      <button class="mini-btn" id="logrep-clear" title="delete all ticks and comments" style="font-family:'Fredoka',sans-serif;font-weight:600;border:none;cursor:pointer;border-radius:99px;padding:.4em 1em;background:var(--white);box-shadow:0 4px 12px rgba(45,52,54,.12)">🧹 clear</button>
+      <span class="hintline" id="logsent" style="margin-left:auto;font-size:.72rem;color:var(--ink-soft)"></span>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -931,6 +1220,7 @@ function show(n){
     else{s.style.opacity='';s.style.visibility='';s.style.transform='';}
   });},650);
   cur=n;document.body.dataset.slide=n;
+  if(window.logGoto)logGoto(n,false); /* the ✍️ log follows the slide — its own block loads after this one */
   fill.style.width=((n+1)/slides.length*100)+'%';
   cnt.textContent=(n+1)+' / '+slides.length;
   prev.disabled=n===0;next.disabled=n===slides.length-1;
@@ -972,13 +1262,24 @@ function toggleNotes(force){
   ov.classList.toggle('open',open);
 }
 document.getElementById('tnbtn').onclick=()=>toggleNotes();
+/* ============ THE 🙋 PARDON LIST (a click or P; ✕, Esc or P again closes) ============ */
+function togglePardon(force){
+  const ov=document.getElementById('pardon');
+  const open=force===undefined?!ov.classList.contains('open'):force;
+  ov.classList.toggle('open',open);
+}
+document.getElementById('pardonbtn').onclick=()=>togglePardon();
 document.addEventListener('keydown',e=>{
+  /* ⌘S / Ctrl+S = save + close while the log window is open — the one combo we own.
+     Checked BEFORE the field guard: the teacher saves from a field. */
+  if((e.metaKey||e.ctrlKey)&&(e.key==='s'||e.key==='S')&&document.getElementById('logpanel').classList.contains('open')){ e.preventDefault(); logDoneClose(); return; }
   if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
   if(e.metaKey||e.ctrlKey||e.altKey) return; /* ⌘C / Ctrl+C copy must work */
-  if(e.key==='Escape')toggleNotes(false);
-  if((e.key==='t'||e.key==='T'||e.key==='е'||e.key==='Е')&&!e.metaKey&&!e.ctrlKey){e.preventDefault();toggleNotes();}
-  const notesOpen=document.getElementById('tnotes').classList.contains('open');
-  if(notesOpen)return; /* while reading the notes, the board stays put */
+  if(e.key==='Escape'){toggleNotes(false);togglePardon(false);toggleLog(false);document.getElementById('logrep').classList.remove('open');}
+  if((e.key==='t'||e.key==='T'||e.key==='е'||e.key==='Е')){e.preventDefault();toggleNotes();}
+  if((e.key==='c'||e.key==='C'||e.key==='с'||e.key==='С')||(e.key==='n'||e.key==='N'||e.key==='т'||e.key==='Т')){e.preventDefault();toggleLog();}
+  if(e.key==='p'||e.key==='P'||e.key==='з'||e.key==='З'){e.preventDefault();togglePardon();}
+  if(document.querySelector('.overlay.open'))return; /* the notes, the Pardon list or the report card is open — the board stays put */
   if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();go(cur+1);}
   if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
   if(e.key==='Home')go(0);
@@ -1005,11 +1306,11 @@ var MATCH_PAIRS=[
  ['pab-draw-word','draw'],
  ['pab-tap-word','tap'],
  ['pab-board','point to'],
- ['pab-look','look at'],
- ['pab-listen','listen to'],
+ ['pab-sing','sing'],
+ ['pab-stand-up','stand up'],
  ['pab-hold-up','hold up'],
  ['pab-put-down','put down'],
- ['pab-clap','clap']
+ ['pab-clap-game','clap']
 ];
 var mSelPic=null,mSelTxt=null,mDone=0;
 function matchBuild(){
@@ -1213,6 +1514,136 @@ document.getElementById('part4').addEventListener('ended',()=>show(4));
    audio are exempt from browser timer throttling) — timeupdate alone can
    stall there, which reads as «the pictures don't follow the words». */
 setInterval(function(){ rounds.forEach(tickPart); }, 300);
+</script>
+
+<script>
+/* ============ THE ✍️ LESSON-LOG — the V2 window + the three-group log (v13, 2026-12-04) ============
+   Ported from kb1-2-deck-019 (the reference install of the 💬/📌 boxes). Its OWN
+   block, per the own-script-block law: it reads the main script's `slides` and
+   `cur`; show() reaches it through window.logGoto — the deck's first show() runs
+   BEFORE this block, hence the guard there and the catch-up call at the end here.
+   Stores: log-<deck>-<group> (ticks + notes, per group) · log-<deck>-general
+   (the 📌 notes, all groups) · grp-<deck> (the active group). */
+const DECK='pab-1-6-hold-your-pencil-up';
+const GROUPS=['KB1.1','KB1.2','KB1.3'];
+let GRP=(()=>{try{const g=localStorage.getItem('grp-'+DECK);return GROUPS.includes(g)?g:GROUPS[0]}catch(e){return GROUPS[0]}})();
+const grpSave=g=>{GRP=g;try{localStorage.setItem('grp-'+DECK,g)}catch(e){}};
+const logStore=g=>{ g=g||GRP; try{return JSON.parse(localStorage.getItem('log-'+DECK+'-'+g)||'{}')}catch(e){return {}} };
+const logSave=o=>{ try{localStorage.setItem('log-'+DECK+'-'+GRP,JSON.stringify(o))}catch(e){} };
+let logCur=0;
+function logGoto(n,openPanel){
+  logCur=n;
+  const o=logStore(),row=document.getElementById('logrow');
+  if(!row) return;
+  const rec=o[n]||{};
+  const t=slides[n].querySelector('h1.title');
+  row.innerHTML='<b>'+GRP+'</b> · Slide '+(n+1)+' / '+slides.length+' — '+(t?t.textContent:'');
+  const gnEl=document.getElementById('annoGN'); if(gnEl)gnEl.placeholder='💬 this slide · for '+GRP+'…';
+  const dEl=document.getElementById('annoD'),slEl=document.getElementById('annoSL'),fEl=document.getElementById('annoF'),fxEl=document.getElementById('annoFX');
+  if(dEl)dEl.value=rec.d||''; if(slEl)slEl.value=rec.sl||''; if(fEl)fEl.value=rec.free||''; if(fxEl)fxEl.value=rec.fx||'';
+  const gnTa=document.getElementById('annoGN'),allTa=document.getElementById('annoALL');
+  if(gnTa)gnTa.value=rec['gnote']||'';
+  if(allTa){try{const G=JSON.parse(localStorage.getItem('log-'+DECK+'-general')||'{}');allTa.value=(G&&G[logCur])||'';}catch(e){}}
+  const tk=document.getElementById('logtick2'); if(tk)tk.classList.toggle('on',!!rec.done);
+  const sk=document.getElementById('logskip'); if(sk)sk.classList.toggle('on',!!rec.skip);
+  if(openPanel) document.getElementById('logpanel').classList.add('open');
+}
+function toggleLog(force){
+  const ov=document.getElementById('logpanel');
+  const open=force===undefined?!ov.classList.contains('open'):force;
+  if(open){
+    document.getElementById('tnotes').classList.remove('open');
+    logGoto(cur,true);
+  }
+  ov.classList.toggle('open',open);
+  document.body.classList.toggle('log-open',open); /* the slide keeps clear of the open window */
+}
+document.getElementById('logbtn').onclick=()=>toggleLog();
+document.getElementById('logprev').onclick=()=>logGoto(Math.max(0,logCur-1),false);
+document.getElementById('lognext').onclick=()=>logGoto(Math.min(slides.length-1,logCur+1),false);
+['d','sl','free','fx'].forEach(k=>{
+  const el=document.getElementById(k==='d'?'annoD':(k==='sl'?'annoSL':(k==='fx'?'annoFX':'annoF')));
+  if(el) el.addEventListener('input',()=>{ const s=logStore(); s[logCur]=s[logCur]||{}; s[logCur][k]=el.value; logSave(s); autoSend(); });
+});
+const gnBox=document.getElementById('annoGN');
+if(gnBox) gnBox.addEventListener('input',()=>{ const s=logStore(); s[logCur]=s[logCur]||{}; s[logCur].gnote=gnBox.value; logSave(s); autoSend(); });
+const allBox=document.getElementById('annoALL');
+if(allBox) allBox.addEventListener('input',()=>{ let G={}; try{G=JSON.parse(localStorage.getItem('log-'+DECK+'-general')||'{}')||{}}catch(e){} G[logCur]=allBox.value; try{localStorage.setItem('log-'+DECK+'-general',JSON.stringify(G))}catch(e){} autoSendAll(); });
+const logtick2=document.getElementById('logtick2');
+if(logtick2) logtick2.onclick=()=>{ const s=logStore(); s[logCur]=s[logCur]||{}; s[logCur].done=!s[logCur].done; if(s[logCur].done)s[logCur].skip=false; logSave(s); autoSend(); logGoto(logCur,false); };
+const logskip=document.getElementById('logskip');
+if(logskip) logskip.onclick=()=>{ const s=logStore(); s[logCur]=s[logCur]||{}; s[logCur].skip=!s[logCur].skip; if(s[logCur].skip)s[logCur].done=false; logSave(s); autoSend(); logGoto(logCur,false); };
+document.querySelectorAll('#grprow .grp-chip').forEach(ch=>{ ch.onclick=()=>{ grpSave(ch.dataset.g); renderChips(); logGoto(logCur,false); autoSend(); }; });
+function renderChips(){ document.querySelectorAll('#grprow .grp-chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.g===GRP)); }
+renderChips();
+/* The Mac inbox (lesson-reports/) exists only on serve-decks.py — port 8804, the
+   AI repo. This deck lives in the decks repo: on the site and on the 8843 preview
+   the notes stay in THIS browser and travel by 📋 report → copy — the hint says so. */
+const INBOX=/^https?:$/.test(location.protocol)&&location.port==='8804';
+const LOGHINT=INBOX?'auto-sends to the Mac · she sees the screen while you type':'saves in this browser';
+function logDoneClose(){
+  logSave(logStore());
+  const h=document.getElementById('loghint');
+  if(h){h.textContent='saved ✓'; setTimeout(()=>{h.textContent=LOGHINT},1400)}
+  document.getElementById('logpanel').classList.remove('open');
+}
+document.getElementById('logdone').onclick=logDoneClose;
+document.getElementById('loghint').textContent=LOGHINT;
+function buildReport(g){
+  g=g||GRP;
+  const o=logStore(g);
+  let out='✍️ '+DECK+' · '+g+' · lesson log · '+new Date().toLocaleString('en-GB')+'\n';
+  let any=false;
+  let GALL={};
+  try{ GALL=JSON.parse(localStorage.getItem('log-'+DECK+'-general')||'{}')||{}; }catch(e){}
+  slides.forEach((s,i)=>{ const r=o[i];
+    const rows=[];
+    if(r){ if(r.d)rows.push('d: '+r.d); if(r.sl)rows.push('//: '+r.sl); if(r.free)rows.push(r.free); if(r.fx)rows.push(('fix: '+r.fx).replace(/\n/g,'\n   ')); }
+    if(r&&r.gnote&&r.gnote.trim())rows.push('💬 '+r.gnote.replace(/\n/g,'\n   '));
+    if(GALL[i]&&String(GALL[i]).trim())rows.push('📌 (all groups) '+String(GALL[i]).replace(/\n/g,'\n   '));
+    const marked=r&&(r.done||r.skip);
+    if(!marked&&!rows.length) return;
+    out+='· s'+(i+1)+((r&&r.done)?' ✓':'')+((r&&r.skip)?' ⤼ skipped':'')+'\n'+rows.map(x=>'   '+x).join('\n')+'\n'; any=true; });
+  if(!any) out+='(nothing ticked, skipped or noted yet)\n';
+  return out;
+}
+document.getElementById('logcopy').onclick=()=>{
+  document.getElementById('logrep-text').value=buildReport();
+  document.getElementById('logrep').classList.add('open');
+};
+/* copy — with the select + execCommand fallback: on this deck the copied report IS the handover */
+document.getElementById('logrep-copy').onclick=()=>{
+  const ta=document.getElementById('logrep-text'),b=document.getElementById('logrep-copy');
+  const ok=()=>{b.textContent='✓ copied';setTimeout(()=>b.textContent='copy',1200)};
+  const fallback=()=>{try{ta.focus();ta.select();if(document.execCommand('copy'))ok();}catch(e){}};
+  try{ navigator.clipboard.writeText(ta.value).then(ok,fallback); }catch(e){ fallback(); }
+};
+document.getElementById('logrep-clear').onclick=()=>{
+  try{localStorage.removeItem('log-'+DECK+'-'+GRP)}catch(e){}
+  logGoto(logCur,false);
+  document.getElementById('logrep').classList.remove('open');
+};
+const sendT={};
+function autoSendFor(g){
+  if(!INBOX) return;
+  clearTimeout(sendT[g]);
+  sendT[g]=setTimeout(()=>{ try{ fetch('/report?deck='+DECK+'&group='+encodeURIComponent(g),{method:'POST',body:buildReport(g)}); }catch(e){} },800);
+}
+function autoSend(){ autoSendFor(GRP); }
+function autoSendAll(){ GROUPS.forEach(g=>autoSendFor(g)); }
+/* the catch-up: the deck's first show() ran before this block existed */
+logGoto(cur,false);
+</script>
+
+<script>
+/* ============ TAP YOUR FAVOURITE (slide 6, v14): a tap = a heart, like a like in a messenger ============
+   One delegated listener — anything inside a card is the tap. The hearts live in the page
+   only: a reload starts with a clean board. */
+document.getElementById('faves').addEventListener('click',e=>{
+  const c=e.target.closest('.fav'); if(!c)return;
+  const on=c.classList.toggle('liked');
+  c.setAttribute('aria-pressed',on?'true':'false');
+});
 </script>
 
 <script>
