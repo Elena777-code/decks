@@ -190,8 +190,8 @@ summary .nm .tmoji{height:1.25em;width:auto;vertical-align:-0.32em;border-radius
     <div class="sub">Новое задание всегда сверху. Ссылка постоянная — сохраните её.</div>
   </header>
 <details class="hw-row" open>
-<summary><span class="txt"><span class="nm">Урок 22 · He’s / She’s 👦👧 + читаем букву C 📖<span class="new">✨ новое!</span></span><br><span class="dt">чтение: pin — pine — для тех, кто ещё не читал · новое слово «you» + чтение с буквой C — для всех · Wordwall: викторина «Моя семья» · typing: урок 5 (S D F J K L) — играй! · листики: нажми, какие у тебя есть, — и сделай их</span></span></summary>
-<div class="card hw-body u17-ovals" data-pkey="kb1-u22-" data-pn="5" data-pgame="kb1-u22-sheets" data-pylab="листики" data-praw="1" data-ptitle="Урок 22 · He’s / She’s 👦👧 + читаем букву C 📖">
+<summary><span class="txt"><span class="nm">Урок 22 · He’s / She’s 👦👧 + читаем букву C 📖<span class="new">✨ новое!</span></span><br><span class="dt">чтение: pin — pine — для тех, кто ещё не читал · новое слово «you» + чтение с буквой C — для всех · Wordwall: викторина «Моя семья» · typing: урок 5 (S D F J K L) — играй! · листики: нажми, какие у тебя есть, — и сделай их · песенка: Hold your pencil up — с настоящим карандашом · shkola.app: 7_Hold your pencil up</span></span></summary>
+<div class="card hw-body u17-ovals" data-pkey="kb1-u22-" data-pn="7" data-pgame="kb1-u22-sheets" data-pylab="листики" data-praw="1" data-ptitle="Урок 22 · He’s / She’s 👦👧 + читаем букву C 📖">
 <div class="expl">Сделай <b>все</b> задания и отметь их галочкой. В конце нажми «Отправить Мисс Елене» — и получи свой мультик! 🎁</div>
 
 <div class="item task ov1 tap"><span class="ic">📖</span><span class="tt"><span class="n">1 ·</span> <b>Читай — Short i and Long i: pin → pine!</b><small>задание прошлого урока — для тех, кто ещё не читал</small></span><button class="chip" id="pupp-chip-1" data-k="u22-pine">done</button></div>
@@ -231,7 +231,18 @@ summary .nm .tmoji{height:1.25em;width:auto;vertical-align:-0.32em;border-radius
 <p class="pinstr"><b>⛶</b> тапни по листику — станет большим!</p>
 </div>
 
-<div class="progress" id="pupp-prog">Отмечено: 0 из 5</div>
+<div class="item task ov6 tap"><span class="ic">🎵</span><span class="tt"><span class="n">6 ·</span> <b>Песенка про карандаш — Hold your pencil up ✏️</b><small>с настоящим карандашом — слушай, пой, играй!</small></span><button class="chip" id="pupp-chip-6" data-k="u22-pencil">done</button></div>
+<div class="panel" id="u22-panel-6">
+<p class="pinstr">— слушай и делай движения с настоящим карандашом (слайды 1–3), потом спой сам по картинкам (слайд 4), сыграй в игру «картинка — слово» (слайд 5) — и выбери любимую картинку: нажми на неё ❤️ (слайд 6)</p>
+<a class="pbtn" href="../../song/pab-1-6-hold-your-pencil-up.html" target="_blank" style="display:block;text-align:center;text-decoration:none;margin:8px auto;background:#95E1D3;color:#2D3436;border-radius:99px;padding:.5em 1.5em;font-family:'Fredoka',sans-serif;font-weight:700">🎵 Открыть песенку</a>
+</div>
+
+<div class="item task ov7 tap"><span class="ic">📱</span><span class="tt"><span class="n">7 ·</span> <b>Shkola.app — 7_Hold your pencil up ✏️</b><small>игра уже готова — играй!</small></span><button class="chip" id="pupp-chip-7" data-k="u22-shkola">done</button></div>
+<div class="panel" id="u22-panel-7">
+<p class="pinstr">— открой <b>shkola.app</b>: игра <b>«7_Hold your pencil up»</b> уже готова — карточки, послушай, найди пару. 7 слов: <b>write · draw · tap · point to · clap · stand up · sing</b>. Let's see what you can do! 💪</p>
+</div>
+
+<div class="progress" id="pupp-prog">Отмечено: 0 из 7</div>
 <div class="who">
 <input id="pupp-name" placeholder="Имя" autocomplete="off">
 <input id="pupp-surn" placeholder="Ф" maxlength="1" autocomplete="off" title="Первая буква фамилии">
@@ -2426,6 +2437,19 @@ try{
   var K21M='kb1-u21-';
   if(localStorage.getItem(K21M+'u21-typingsl')==='1'&&localStorage.getItem(K21M+'u21-typing')===null) localStorage.setItem(K21M+'u21-typing','1');
   localStorage.removeItem(K21M+'u21-typingsl');localStorage.removeItem(K21M+'seen6');
+}catch(e){}
+/* 04.12 — items 6 «Песенка про карандаш» and 7 «Shkola.app — 7_Hold your pencil up» joined the card «Урок 22» the day
+   it went live. The rule of the card «Урок 17» above, with ONE guard: it runs only the FIRST time a device opens the
+   seven-item card (seen67). A family that had FINISHED the five-item card (its five items ticked, the row «5 из 5»
+   sent) keeps the finished state - both new ticks are theirs. Later the same storage means five done, the new ones
+   not: that family does the new tasks itself. A new one starts at «0 из 7». */
+try{
+  var K22='kb1-u22-';
+  if(localStorage.getItem(K22+'seen67')!=='1'){
+    localStorage.setItem(K22+'seen67','1');
+    var F22=['u22-pine','u22-letterc','u22-wordwall','u22-typing','u22-sheets'].every(function(k){return localStorage.getItem(K22+k)==='1';});
+    if(F22&&localStorage.getItem(K22+'sent')==='1') ['u22-pencil','u22-shkola'].forEach(function(k){ if(localStorage.getItem(K22+k)===null) localStorage.setItem(K22+k,'1'); });
+  }
 }catch(e){}
 (function boot(){
   var n=localStorage.getItem(UNAME_KEY),s=localStorage.getItem(USURN_KEY),g=localStorage.getItem(UGROUP_KEY);
