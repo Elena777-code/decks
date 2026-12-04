@@ -37,8 +37,12 @@
    The 🙋 Pardon pill joins the deck (the every-deck rule of 05.10 — it had
    never been in this one): top-left corner, the one universal list. The game
    slide's header moved to the middle to leave that corner free.
-   build 04.12 · v14 (v13 the ✍️ log · v12 09.10 no wifi, straight to the
-   game). */
+   v15 (2026-12-05): the teacher's tools are SWITCHED OFF on the public site —
+   this page is for children's practice at home, so it carries no ✍️ log and no
+   🗒 notes there; both wake on the preview and on the lesson server, where the
+   deck is made.
+   build 05.12 · v15 (v14 04.12 the click-through round · v13 the ✍️ log ·
+   v12 09.10 no wifi, straight to the game). */
 :root{
   --mint:#95E1D3;         /* soft mint */
   --mint-deep:#5ecbb8;    /* mint accent for text/icons */
@@ -1034,12 +1038,14 @@ video{width:min(560px,92%);border-radius:18px;display:block;box-shadow:var(--sha
 <!-- 1-4 · THE FOUR ROUNDS — each line fills a phone-screen, driven by the track -->
 <section class="slide stage-slide" data-notes="PREP: a PENCIL per child. PART 1 «Listen» (0:41 — the whole chant): PRESS PLAY — each line fills the phone by itself; «Write, draw, tap-tap-tap» shows word by word (tap = the rubber end!). The class just WATCHES and LISTENS. When the part ends, the deck flips to «Listen and repeat» by itself.">
   <div class="eyebrow reveal-el">🎧 Round 1 · the first song</div>
-  <!-- build 04.12 · v14 — the click-through notes: slide 4 reads down the columns (numbered),
+  <!-- build 05.12 · v15 — the teacher's tools (the ✍️ log and the 🗒 notes) are switched off
+       on the public site (the page is for home practice); v14 04.12 — the click-through notes: slide 4 reads down the columns (numbered),
        slide 5 plays «sing» and «stand up» and now fits the screen, slide 6 is «Tap your
        favourite ❤️»; an open ✍️ window no longer covers the slide; the 🙋 Pardon
        pill takes the top-left corner.
-       Trail: v13 the ✍️ log · v12 09.10 no wifi, straight to the game. The visible
-       stamp is retired (a published deck carries none) and its corner belongs to the ✍️ pill. -->
+       Trail: v14 · v13 the ✍️ log · v12 09.10 no wifi, straight to the game. The visible
+       stamp is retired (a published deck carries none); on the site the corners of the
+       ✍️ and 🗒 tools stay empty. -->
   <h1 class="title reveal-el">Listen 👂</h1>
   <div class="phone reveal-el" data-round="0">
     <div class="phone-pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pab-hold-up"/></svg></div>
@@ -1239,8 +1245,14 @@ function go(n){
 }
 prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
 document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+/* THE TEACHER'S TOOLS SLEEP ON THE PUBLIC SITE (05.12): on a page children open at home
+   the ✍️ log and the 🗒 notes are switched off — no buttons, no keys. The flag is set here;
+   the log's block at the end hides both buttons. They wake on the preview and on the
+   lesson server, where the deck is made. */
+window.TOOLS_ASLEEP=/(^|\.)github\.io$/.test(location.hostname);
 /* ============ THE TEACHER'S NOTES (one-deck rule) ============ */
 function toggleNotes(force){
+  if(window.TOOLS_ASLEEP)return; /* asleep on the public site — no notes overlay, no T */
   const ov=document.getElementById('tnotes');
   const open=force===undefined?!ov.classList.contains('open'):force;
   if(open){
@@ -1524,6 +1536,10 @@ setInterval(function(){ rounds.forEach(tickPart); }, 300);
    BEFORE this block, hence the guard there and the catch-up call at the end here.
    Stores: log-<deck>-<group> (ticks + notes, per group) · log-<deck>-general
    (the 📌 notes, all groups) · grp-<deck> (the active group). */
+/* THE TEACHER'S TOOLS SLEEP ON THE PUBLIC SITE (05.12 — the log is a making-time tool; a page
+   children open at home carries no ✍️ log and no 🗒 notes). Asleep, both buttons take no place
+   and their toggles refuse to open. They wake on the preview and on the lesson server. */
+if(window.TOOLS_ASLEEP){document.getElementById('logbtn').style.display='none';document.getElementById('tnbtn').style.display='none';}
 const DECK='pab-1-6-hold-your-pencil-up';
 const GROUPS=['KB1.1','KB1.2','KB1.3'];
 let GRP=(()=>{try{const g=localStorage.getItem('grp-'+DECK);return GROUPS.includes(g)?g:GROUPS[0]}catch(e){return GROUPS[0]}})();
@@ -1549,6 +1565,7 @@ function logGoto(n,openPanel){
   if(openPanel) document.getElementById('logpanel').classList.add('open');
 }
 function toggleLog(force){
+  if(window.TOOLS_ASLEEP)return; /* asleep on the public site — no window, no N / C */
   const ov=document.getElementById('logpanel');
   const open=force===undefined?!ov.classList.contains('open'):force;
   if(open){
