@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALIVE · Some, any, much, many</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+/* ALIVE sheet — the name-free Grammar-shelf twin of the pupil's own copy;
+   same sea + mint palette, Fredoka + Nunito. Keep the two in step. */
+:root{--sea:#2EC4B6;--sea-deep:#1B7A8C;--sea-soft:#DFF5F1;--sea-pale:#F3FBFA;--sun:#FFD166;
+  --ink:#123B44;--ink-soft:#5b7a80;--line:#C4E8E3;--bg:#EAF7F5}
+html,body{background:var(--bg)}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  display:flex;flex-direction:column;align-items:center;gap:8mm;padding:8mm 0}
+.sheet{width:210mm;height:297mm;flex:none;background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(18,59,68,.14);
+  padding:11mm 12mm 9mm;display:flex;flex-direction:column;overflow:hidden}
+.sheet:last-child{break-after:auto}
+@media print{html,body{background:#fff}body{padding:0;gap:0;display:block}.sheet{box-shadow:none;border-radius:0;overflow:visible;break-after:page}}
+
+.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:5mm}
+.wordmark{font-family:'Fredoka',sans-serif;font-weight:700;font-size:19pt;letter-spacing:.16em;color:var(--sea-deep);line-height:1;display:inline-flex;align-items:baseline}
+.wordmark i{width:2.4mm;height:2.4mm;border-radius:50%;background:var(--sun);margin-left:1.6px}
+.meta{font-size:10.5pt;font-weight:700;color:var(--ink-soft)}
+h1{font-family:'Fredoka',sans-serif;font-weight:600;font-size:31pt;line-height:1.15}
+.sub{font-size:12.5pt;font-weight:600;color:var(--ink-soft);margin-top:1mm}
+
+/* THE TABLE — the whole demonstration */
+table.rules{width:100%;border-collapse:separate;border-spacing:0;margin-top:5mm;border:2px solid var(--sea-deep);border-radius:5mm;overflow:hidden}
+.rules th,.rules td{border-bottom:1.5px solid var(--line);padding:2.8mm 5.5mm;text-align:left;vertical-align:middle}
+.rules tr:last-child th,.rules tr:last-child td{border-bottom:none}
+.rules thead th{background:var(--sea-deep);color:#fff;vertical-align:middle;padding:3.4mm 5.5mm}
+.rules thead .corner{width:40mm;font-size:11pt;font-weight:700;font-style:italic;opacity:.95}
+.rules thead .ico{font-size:17pt;margin-right:2.6mm;vertical-align:-2px}
+.rules thead .en{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17pt}
+.rules thead .ru{display:block;font-size:10.5pt;font-weight:700;margin-top:.5mm}
+.rules thead .test{display:inline-block;margin-top:1.6mm;background:rgba(255,255,255,.22);border-radius:3mm;padding:.3mm 3mm;font-size:10pt;font-weight:800}
+.rules tbody th{width:40mm;background:var(--sea-pale);font-weight:800;font-size:14pt;line-height:1.35}
+.rules td.tint{background:var(--sea-soft)}
+.rules td.no{background:repeating-linear-gradient(135deg,#fff 0 3mm,#F1F6F5 3mm 6mm)}
+.w{font-family:'Fredoka',sans-serif;font-weight:600;font-size:23pt;line-height:1.1;display:block;white-space:nowrap}
+.ex{display:block;font-size:13pt;color:var(--ink-soft);margin-top:.9mm}
+.ex b{color:var(--ink)}
+.badge{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-family:'Nunito',sans-serif;font-weight:800;
+  min-width:6.2mm;height:6.2mm;border-radius:50%;background:var(--sea-deep);color:#fff;font-size:11pt;margin-left:2mm;vertical-align:3px}
+.strip{border:2px solid var(--sea);border-radius:5mm;padding:3.2mm 5.5mm 3.8mm;background:var(--sea-pale);margin-top:5mm}
+.strip.note{background:#fff;border-color:var(--sea-deep);border-left:3mm solid var(--sea-deep)}
+.strip h3{font-family:'Fredoka',sans-serif;font-weight:600;font-size:13.5pt;line-height:1.6;margin-bottom:1.2mm}
+.strip h3 .tiny{float:right;font-family:'Nunito',sans-serif;font-weight:700;font-size:11pt;color:var(--ink-soft)}
+.strip .row{display:flex;justify-content:space-between;gap:5mm}
+.strip .row>div{flex:1}
+.strip .row .l1{display:flex;align-items:baseline;gap:2.4mm;font-size:12pt;line-height:1.5;white-space:nowrap}
+.strip .row .l2{font-size:11pt;font-weight:700;color:var(--ink-soft);padding-left:8.6mm;line-height:1.4}
+.strip .sent{font-size:12.5pt}
+.strip .note .l2{padding-left:0}
+.foot{margin-top:auto;padding-top:3mm;border-top:1.5px solid var(--line);display:flex;justify-content:space-between;
+  font-size:10pt;font-weight:700;color:var(--ink-soft)}
+
+/* page 2 — practice */
+.exb{border:2px solid var(--sea-deep);border-radius:5mm;padding:4.4mm 5.5mm 5mm;margin-top:7mm}
+.exh{display:flex;align-items:center;gap:2.8mm;margin-bottom:2.6mm}
+.exh .n{width:9mm;height:9mm;border-radius:50%;background:var(--sea-deep);color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;font-size:14.5pt;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.exh h3{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15.5pt}
+.exb ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:3.4mm 9mm}
+.exb li{font-size:13.5pt;line-height:1.6;display:flex;align-items:baseline;gap:1.2mm}
+.exb li>i{font-style:normal;font-weight:800;color:var(--ink-soft);min-width:6.5mm}
+.gap{display:inline-block;min-width:18mm;border-bottom:1.8px solid var(--ink);height:4.8mm;transform:translateY(1.2mm)}
+.opt{white-space:nowrap;font-weight:800}
+.opt b{color:var(--sea-deep)}
+
+/* small screens — the sheet reflows (print and desktop keep the A4 look) */
+@media screen and (max-width:640px){
+  body{padding:0;gap:0}
+  .sheet{width:100%;height:auto;min-height:0;border-radius:0;box-shadow:none;padding:7mm 4mm 6mm}
+  .sheet+.sheet{margin-top:4mm}
+  .brand{flex-direction:column;gap:1.6mm;margin-bottom:5mm}
+  .wordmark{font-size:17pt}
+  .meta{font-size:9.5pt;text-align:center}
+  h1{font-size:22pt}
+  .sub{font-size:10pt}
+  table.rules{margin-top:5mm}
+  .rules th,.rules td{padding:2.4mm 2.2mm}
+  .rules thead th{padding:3mm 2.2mm}
+  .rules thead .corner{width:21mm;font-size:8.5pt}
+  .rules thead .ico{display:block;font-size:12pt;margin:0 0 .8mm}
+  .rules thead .en{font-size:11pt}
+  .rules thead .ru{font-size:7.5pt}
+  .rules thead .test{font-size:7.5pt;padding:.2mm 2mm;margin-top:1.2mm}
+  .rules tbody th{width:21mm;font-size:9.5pt;padding-left:2.6mm}
+  .w{font-size:15pt;white-space:normal}
+  .ex{font-size:9.5pt;margin-top:.6mm}
+  .badge{min-width:4.6mm;height:4.6mm;font-size:8pt;margin-left:1.2mm;vertical-align:2px}
+  .strip{margin-top:4mm;padding:2.8mm 3.6mm 3.2mm}
+  .strip.note{border-left-width:2.4mm}
+  .strip h3{font-size:11pt;margin-bottom:1.4mm}
+  .strip h3 .tiny{float:none;display:block;font-size:9pt;margin-top:.2mm}
+  .strip .row{flex-direction:column;gap:1.4mm}
+  .strip .row>div{display:block}
+  .strip .row .l1{font-size:11pt;gap:1.6mm;white-space:normal}
+  .strip .sent{font-size:11pt}
+  .strip .row .l2{font-size:9pt;padding-left:6.2mm;line-height:1.3}
+  .strip .note .row .l2{padding-left:0}
+  .exb{padding:3.6mm 4mm 4mm;margin-top:4.5mm}
+  .exh{gap:2.2mm;margin-bottom:2mm}
+  .exh .n{width:7.4mm;height:7.4mm;font-size:12pt}
+  .exh h3{font-size:13pt}
+  .exb ol{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;gap:1.6mm}
+  .exb li{font-size:12pt}
+  .gap{min-width:15mm}
+  .foot{font-size:8.5pt}
+}
+@media screen and (max-width:370px){.w{font-size:13pt}.rules tbody th{font-size:8.5pt}}
+@media print{.sheet{zoom:1!important}}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 · the demonstration -->
+<section class="sheet">
+  <header class="brand"><span class="wordmark">ALIVE<i></i></span><span class="meta">grammar sheet</span></header>
+
+  <h1>Some, any, much, many</h1>
+  <p class="sub">countable &amp; uncountable · исчисляемые и неисчисляемые существительные</p>
+
+  <table class="rules">
+    <thead><tr>
+      <th class="corner">сколько?</th>
+      <th><span class="ico">🍎</span><span class="en">countable</span><span class="ru">исчисляемое</span><span class="test">two apples ✓</span></th>
+      <th><span class="ico">🥛</span><span class="en">uncountable</span><span class="ru">неисчисляемое</span><span class="test">✗ two milks</span></th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <th rowspan="2">несколько<br>немного</th>
+        <td class="tint"><span class="w">some<i class="badge">+</i></span><span class="ex"><b>some</b> apples</span></td>
+        <td class="tint"><span class="w">some<i class="badge">+</i></span><span class="ex"><b>some</b> milk</span></td>
+      </tr>
+      <tr>
+        <td class="tint"><span class="w">any<i class="badge">−</i><i class="badge">?</i></span><span class="ex"><b>any</b> apples</span></td>
+        <td class="tint"><span class="w">any<i class="badge">−</i><i class="badge">?</i></span><span class="ex"><b>any</b> milk</span></td>
+      </tr>
+      <tr>
+        <th>один</th>
+        <td><span class="w">a / an</span><span class="ex"><b>an</b> apple</span></td>
+        <td class="no"><span class="w">—</span><span class="ex">✗ a milk</span></td>
+      </tr>
+      <tr>
+        <th>несколько<br>немного</th>
+        <td><span class="w">a few</span><span class="ex"><b>a few</b> apples</span></td>
+        <td><span class="w">a little</span><span class="ex"><b>a little</b> milk</span></td>
+      </tr>
+      <tr>
+        <th>мало</th>
+        <td><span class="w">few</span><span class="ex"><b>few</b> apples</span></td>
+        <td><span class="w">little</span><span class="ex"><b>little</b> milk</span></td>
+      </tr>
+      <tr>
+        <th>много</th>
+        <td><span class="w">many</span><span class="ex"><b>many</b> apples · How <b>many</b>?</span></td>
+        <td><span class="w">much</span><span class="ex"><b>much</b> milk · How <b>much</b>?</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="strip">
+    <h3>some / any в предложениях</h3>
+    <div class="row">
+      <div><p class="l1"><i class="badge">+</i><span>I have <b>some</b> apples.</span></p><p class="l2">утверждение</p></div>
+      <div><p class="l1"><i class="badge">−</i><span>I don’t have <b>any</b> apples.</span></p><p class="l2">отрицание</p></div>
+      <div><p class="l1"><i class="badge">?</i><span>Do you have <b>any</b> apples?</span></p><p class="l2">вопрос</p></div>
+    </div>
+  </div>
+
+  <div class="strip note">
+    <h3>Но: <b>some</b> — в просьбах и предложениях<span class="tiny">…даже если в конце стоит «?»</span></h3>
+    <div class="row">
+      <div><p class="l1 sent"><b>Would you like some cake?</b></p><p class="l2">предложение · an offer</p></div>
+      <div><p class="l1 sent"><b>Can I have some ice cream?</b></p><p class="l2">просьба · a request</p></div>
+    </div>
+  </div>
+
+  <footer class="foot"><span>ALIVE</span><span>some · any · a · a few · a little · few · little · many · much</span></footer>
+</section>
+
+<!-- PAGE 2 · practice (one-to-one with the table) -->
+<section class="sheet">
+  <header class="brand"><span class="wordmark">ALIVE<i></i></span><span class="meta">grammar sheet</span></header>
+
+  <h1>Practice</h1>
+  <p class="sub">some · any · a · a few · a little · few · little · many · much</p>
+
+  <div class="exb">
+    <div class="exh"><span class="n">1</span><h3>a or some?</h3></div>
+    <ol>
+      <li><i>1.</i><span><span class="gap"></span> apple 🍎</span></li>
+      <li><i>2.</i><span><span class="gap"></span> bananas 🍌</span></li>
+      <li><i>3.</i><span><span class="gap"></span> milk 🥛</span></li>
+      <li><i>4.</i><span><span class="gap"></span> egg 🥚</span></li>
+      <li><i>5.</i><span><span class="gap"></span> sandwich 🥪</span></li>
+      <li><i>6.</i><span><span class="gap"></span> bread 🍞</span></li>
+    </ol>
+  </div>
+
+  <div class="exb">
+    <div class="exh"><span class="n">2</span><h3>some or any?</h3></div>
+    <ol>
+      <li><i>1.</i><span>There are <span class="gap"></span> apples in the bag.</span></li>
+      <li><i>2.</i><span>Is there <span class="gap"></span> milk in the fridge?</span></li>
+      <li><i>3.</i><span>There isn’t <span class="gap"></span> sugar in my tea.</span></li>
+      <li><i>4.</i><span>Would you like <span class="gap"></span> cake?</span></li>
+      <li><i>5.</i><span>Can I have <span class="gap"></span> orange juice, please?</span></li>
+      <li><i>6.</i><span>There aren’t <span class="gap"></span> eggs in the fridge.</span></li>
+    </ol>
+  </div>
+
+  <div class="exb">
+    <div class="exh"><span class="n">3</span><h3>Choose the word.</h3></div>
+    <ol>
+      <li><i>1.</i><span>Hurry up! We have <span class="opt">( few / little )</span> time.</span></li>
+      <li><i>2.</i><span>How <span class="opt">( many / much )</span> apples are there?</span></li>
+      <li><i>3.</i><span>I have <span class="opt">( a few / a little )</span> friends here.</span></li>
+      <li><i>4.</i><span>There is <span class="opt">( a few / a little )</span> milk in the glass.</span></li>
+      <li><i>5.</i><span>How <span class="opt">( many / much )</span> money do you have?</span></li>
+      <li><i>6.</i><span>There are <span class="opt">( few / little )</span> pupils in the class today.</span></li>
+    </ol>
+  </div>
+
+  <footer class="foot"><span>ALIVE</span><span>Practice</span></footer>
+</section>
+
+<script>
+/* tablets and narrow windows (641–860 px): the A4 sheet scales to fit; phones use the reflow above */
+(function(){
+  var sheets=document.querySelectorAll('.sheet');
+  function fit(){
+    var w=document.documentElement.clientWidth,z=1;
+    if(w>640&&w<861){z=(w-24)/794;}
+    for(var i=0;i<sheets.length;i++){sheets[i].style.zoom=(z<1)?z:'';}
+  }
+  fit();
+  window.addEventListener('resize',fit);
+  window.addEventListener('beforeprint',function(){for(var i=0;i<sheets.length;i++){sheets[i].style.zoom='';}});
+  window.addEventListener('afterprint',fit);
+})();
+</script>
+</body>
+</html>
