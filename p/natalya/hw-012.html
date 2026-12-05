@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Natalya's homework · Winter Follies · six phrases to steal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#23272E; --ink-soft:#8B8578; --line:#E4E0D6;
+  --accent:#14655A; --accent-soft:#EDF3F0;
+  --gold:#8a6d1d; --gold-soft:#F6EFDC;
+  --blue:#1F5FA8; --blue-soft:#E8F0FA;
+  --rust:#A2402F; --rust-soft:#F7EAE6;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#EFECE5;
+  padding:4vh 4vw;display:flex;justify-content:center}
+.page{background:var(--paper);border-radius:18px;max-width:780px;width:100%;
+  padding:clamp(1.4rem,4vw,3rem);display:flex;flex-direction:column;gap:1.4rem}
+h1{font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.15;letter-spacing:-.01em}
+h1 em{color:var(--accent);font-style:normal}
+.rule{width:70px;height:4px;border-radius:99px;background:var(--accent);margin:.5em 0 .2em}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(.9rem,2vw,1.4rem)}
+.step .no{display:inline-flex;width:2em;height:2em;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:800;align-items:center;
+  justify-content:center;margin-bottom:.5em}
+.step.rust .no{background:var(--rust)} .step.blue .no{background:var(--blue)}
+.step.gold .no{background:var(--gold)}
+.step p{font-size:clamp(1.02rem,2.1vw,1.3rem);line-height:1.55;margin:.25em 0}
+.step p.how{color:var(--ink-soft);font-style:italic;font-size:clamp(.9rem,1.8vw,1.05rem)}
+.dchip{float:right;border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.3em .85em;font-family:'Inter',sans-serif;font-weight:700;
+  font-size:clamp(.75rem,1.5vw,.92rem);color:var(--ink-soft);cursor:pointer;
+  transition:all .15s;margin:0 0 .4em .6em}
+.dchip:hover{border-color:var(--accent);color:var(--accent)}
+.dchip.done{background:var(--accent);border-color:var(--accent);color:#fff}
+#send-btn,#gram-btn{border:none;border-radius:14px;padding:.7em 1.6em;background:var(--accent);color:#fff;
+  font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1rem,2vw,1.25rem);
+  cursor:pointer;margin-top:.5em}
+#send-btn:hover,#gram-btn:hover{transform:scale(1.03)}
+#send-btn[disabled],#gram-btn[disabled]{opacity:.75;cursor:default;transform:none}
+details{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);
+  margin-top:.7em;overflow:hidden}
+details summary{cursor:pointer;padding:.5em .9em;font-weight:700;color:var(--ink-soft);
+  font-size:clamp(.9rem,1.8vw,1.05rem);list-style:none}
+details summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+details summary:hover{color:var(--ink)}
+details .body{padding:.4em .95em .8em;border-top:1px dashed var(--line);
+  font-size:clamp(1rem,2vw,1.22rem);line-height:1.55}
+details .body b{color:var(--accent)}
+details .body .ru{color:var(--rust);font-weight:700}
+.who{padding:.28em 0;border-bottom:1px dashed var(--line)}
+.who:last-child{border-bottom:none}
+.who b{color:var(--blue)}
+.vlink{font-size:clamp(.9rem,1.8vw,1.05rem)}
+.model{background:var(--blue-soft);border:1px solid #cfdff0;border-radius:12px;
+  padding:.7em .9em;font-size:clamp(1.02rem,2vw,1.25rem);line-height:1.7;margin:.5em 0}
+.model b{color:var(--rust)}
+.bonus{background:var(--gold-soft);border:1px solid #e8dcb8;border-radius:12px;
+  padding:.6em .9em;font-size:clamp(.98rem,1.95vw,1.2rem);line-height:1.55}
+.closing{background:var(--gold-soft);border:1px solid #e8dcb8;border-radius:var(--radius);
+  padding:1em 1.4em;font-size:clamp(1.02rem,2.1vw,1.3rem);line-height:1.55}
+a{color:var(--blue);font-weight:600}
+/* the cartoon, on the page */
+video{width:100%;border-radius:12px;background:#000;display:block;margin-top:.4em}
+/* the six phrase cards — tap a phrase, the meaning opens */
+.pcard{background:#fff}
+.pcard summary{display:flex;align-items:center;gap:.6em;list-style:none;color:var(--ink);
+  font-size:clamp(1.05rem,2.1vw,1.3rem);padding:.55em .9em}
+.pcard summary::before{content:none}
+.pcard summary .pn{display:inline-flex;width:1.7em;height:1.7em;border-radius:50%;
+  background:var(--gold);color:#fff;font-weight:800;align-items:center;
+  justify-content:center;font-size:.8em;flex:0 0 auto}
+.pcard summary .ptap{margin-left:auto;font-size:.72em;font-weight:700;color:var(--ink-soft);
+  border:1.5px solid var(--line);border-radius:99px;padding:.15em .7em;white-space:nowrap}
+.pcard[open] summary{border-bottom:1px dashed var(--line)}
+.pcard[open] summary .ptap{display:none}
+.pcard .body{padding:.6em .95em .8em;font-size:clamp(1rem,2vw,1.22rem);line-height:1.55}
+.pline{font-style:italic;color:#4a463d;margin:.1em 0 .35em}
+.pline b{color:var(--rust);font-style:normal}
+.meaning{font-weight:700;color:var(--accent)}
+.pex{color:#3d382f;margin:.35em 0 .1em}
+.pex b{color:var(--accent)}
+.fun{margin:.35em 0 .1em}
+.fun b{color:var(--gold)}
+details.rud{margin:.35em 0 .1em;border:none;background:none;overflow:visible}
+details.rud summary{padding:.15em 0;font-size:.85em}
+details.rud .body{border-top:none;padding:.1em 0}
+details.rud .body .ru{font-weight:700}
+/* the tiny check — one try each, the answer shows at once */
+.qx{padding:.5em 0;border-bottom:1px dashed var(--line)}
+.qx:last-of-type{border-bottom:none}
+.qno{font-weight:800;color:var(--rust);min-width:1.4em;display:inline-block}
+.qxt{font-size:clamp(1rem,2vw,1.25rem);line-height:1.5}
+.qopts{display:flex;flex-wrap:wrap;gap:.45em;margin:.45em 0 .1em}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.55em .95em;min-height:44px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;
+  font-size:clamp(.95rem,1.9vw,1.15rem);color:var(--ink);transition:all .15s;text-align:left}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.reveal{border-color:var(--accent);color:var(--accent);border-style:dashed}
+.opt.no{background:var(--rust-soft);border-color:var(--rust);color:var(--rust);
+  text-decoration:line-through}
+.opt.fade{opacity:.35}
+.qx.done .opt{cursor:default}
+.qwhy{display:none;margin:.35em 0 .1em;font-size:clamp(.92rem,1.7vw,1.1rem);
+  color:var(--ink-soft);line-height:1.45}
+.qwhy.on{display:block}
+.qwhy b{color:var(--accent)}
+.score{margin-top:.6em;font-weight:800;color:var(--ink-soft);
+  font-size:clamp(1rem,2vw,1.2rem)}
+.score.win{color:var(--accent)}
+.again{display:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.4em 1em;font-family:'Inter',sans-serif;font-weight:700;
+  font-size:clamp(.9rem,1.8vw,1.05rem);color:var(--ink-soft);cursor:pointer;margin-top:.4em}
+.again.show{display:inline-block}
+.again:hover{border-color:var(--accent);color:var(--accent)}
+#met-line{font-weight:800;color:var(--gold);font-style:normal}
+/* the pronoun tale — typed, sent, then checked */
+.hintbtn{border:1.5px dashed var(--line);background:#fff;border-radius:99px;padding:.3em .85em;
+  font-family:'Inter',sans-serif;font-weight:700;font-size:.82em;line-height:1.2;color:var(--ink-soft);
+  cursor:pointer;margin-left:.55em;white-space:normal;text-align:left;transition:all .15s;min-height:38px}
+.hintbtn:hover{border-color:var(--gold);color:var(--gold)}
+.hintbtn.on{border-style:solid;border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+.gin{border:none;border-bottom:2px solid var(--line);background:var(--gold-soft);
+  font-family:'Inter',sans-serif;font-weight:600;font-size:1em;color:var(--ink);
+  padding:.05em .45em;width:5.5em;border-radius:.4em .4em 0 0;transition:all .15s;text-align:center}
+.gin:focus{outline:none;border-bottom-color:var(--accent);background:#fff}
+.gin.ok{background:var(--accent-soft);border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.gin.no{background:var(--rust-soft);border-bottom-color:var(--rust);color:var(--rust);text-decoration:line-through}
+.tale{margin:.4em 0}
+.tl{padding:.5em 0;border-bottom:1px dashed var(--line);font-size:clamp(1.02rem,2.1vw,1.28rem);line-height:2.2}
+.tl:last-child{border-bottom:none}
+.tl .tn{font-weight:800;color:var(--rust);margin-right:.45em}
+details.hint{margin-top:.3em}
+.namebox{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.5em 0 .2em}
+.namebox label{font-weight:700;color:var(--ink-soft);font-size:clamp(.95rem,1.8vw,1.15rem)}
+#pname{border:2px solid var(--line);border-radius:10px;padding:.4em .7em;
+  font-family:'Inter',sans-serif;font-size:clamp(1rem,2vw,1.2rem);color:var(--ink);background:#fff}
+#pname:focus{outline:none;border-color:var(--accent)}
+#pname.missing{border-color:var(--rust)}
+#gram-note{font-size:clamp(.85rem,1.6vw,1rem);color:var(--ink-soft);font-style:italic;margin-top:.4em}
+.verdict{display:none;border:2px solid var(--accent);border-radius:var(--radius);
+  padding:clamp(.9rem,2vw,1.4rem);background:var(--accent-soft);margin-top:.8em}
+.verdict.on{display:block}
+.verdict h2{font-size:clamp(1.15rem,2.4vw,1.5rem);color:var(--accent);margin-bottom:.4em}
+.verdict .score{font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:800;color:var(--accent);margin:0}
+.vrow{padding:.35em 0;border-bottom:1px dashed #cfe0da;font-size:clamp(.98rem,1.9vw,1.18rem);line-height:1.5}
+.vrow:last-child{border-bottom:none}
+.vrow .n{font-weight:800;color:var(--accent)}
+.vrow .ans{color:var(--rust);font-weight:700}
+.vrow .yours{text-decoration:line-through;color:var(--rust)}
+.vrow .why{color:var(--ink-soft);font-size:.9em}
+.note{font-size:clamp(.95rem,1.9vw,1.18rem);line-height:1.6;color:#3a3f47;margin-top:.8em}
+.note b{color:var(--accent)}
+/* the matching game — the previous episode's six phrases */
+.match{margin:.3em 0 1em}
+.mq{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;
+  border-radius:12px;padding:.55em .9em;margin:.45em 0;font-family:'Inter',sans-serif;
+  font-size:clamp(.98rem,1.95vw,1.18rem);line-height:1.45;color:var(--ink);cursor:pointer;
+  transition:border-color .15s,background .15s}
+.mq .mn{font-weight:800;color:var(--rust);margin-right:.45em}
+.mq:hover{border-color:var(--accent)}
+.mq.sel,.ma.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.mq.ok,.ma.ok{background:var(--accent);border-color:var(--accent);color:#fff;cursor:default}
+.mq.ok .mn{color:#fff}
+.mpool{position:sticky;bottom:calc(.5em + env(safe-area-inset-bottom,0px));z-index:3;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.45em;background:var(--paper);
+  border:1.5px solid var(--line);border-radius:14px;padding:.6em .7em .7em;margin:.5em 0;
+  box-shadow:0 -6px 18px rgba(35,39,46,.10)}
+.match.done .mpool{position:static;box-shadow:none}
+.mstatus{grid-column:1/-1;font-size:clamp(.82rem,1.6vw,.95rem);font-weight:700;color:var(--ink-soft);min-height:1.4em}
+.ma{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:.5em .6em;min-height:44px;
+  cursor:pointer;font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(.92rem,1.5vw,1.05rem);
+  color:var(--ink);transition:all .15s;text-align:center}
+.ma:hover{border-color:var(--accent)}
+@keyframes mpop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.pop{animation:mpop .35s ease}
+@keyframes mshake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.shake{animation:mshake .33s ease}
+.mbanner{font-weight:800;color:var(--accent);font-size:clamp(1.05rem,2.1vw,1.3rem);min-height:1.4em;margin:.3em 0 0}
+/* on a phone the phrase pool packs into two columns — it must not eat the screen */
+@media (max-width:560px){
+  .mpool{display:grid;grid-template-columns:1fr 1fr;gap:.4em;padding:.55em .55em .6em}
+  .mpool .mstatus{grid-column:1/-1}
+  .mpool .ma{padding:.4em .5em;min-height:40px;font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div>
+  <h1>Winter Follies — <em>six phrases to steal</em></h1>
+  <div class="rule"></div>
+  <p style="margin-top:.6em;color:var(--ink-soft);font-weight:600">Homework · a cartoon, six new phrases, the six old ones — and a tale with nine gaps</p>
+</div>
+
+<div class="step blue">
+  <button class="dchip" data-k="job1" type="button">done</button>
+  <span class="no">1</span>
+  <p><strong>🎬 A NEW episode — Winter Follies.</strong> The same Moominvalley, the same heroes —
+  and it's WINTER. Your season.</p>
+  <p class="how">Twenty-two minutes — right here on the page. Don't stop to translate: just enjoy it.
+  Some of the humour is for adults, too.</p>
+  <video controls preload="none" playsinline poster="media/moomin-winter-follies-poster.jpg">
+    <source src="media/moomin-winter-follies.mp4" type="video/mp4">
+  </video>
+  <p class="vlink">▶ Or <a href="media/moomin-winter-follies.mp4" target="_blank" rel="noopener">open the video in a new tab</a>
+  · <a href="https://www.youtube.com/watch?v=4TkhCm82ONk" target="_blank" rel="noopener">or watch it on YouTube</a></p>
+  <p class="how">While you watch: listen for <strong>Moomintroll's tale</strong> — the adventure
+  he tells his family: Too-ticky in the bathing house, the ancestor in the stove and the Lady of the Cold.</p>
+</div>
+
+<div class="step gold">
+  <button class="dchip" data-k="job2" type="button">done</button>
+  <span class="no">2</span>
+  <p><strong>🗝 The six phrases — from the cartoon's own lines.</strong>
+  Tap a card: the line, the meaning. The Russian behind the second tap.</p>
+  <details class="pcard"><summary><span class="pn">1</span> a load of old twaddle
+    <span style="color:var(--ink-soft);font-size:.72em">(2:16)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“I’ve never heard such a <b>load of old twaddle</b>.”</p>
+    <p class="meaning">The colorful way to say: <b>nonsense</b>.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body"><span class="ru">чепуха, бред</span></div></details></div></details>
+  <details class="pcard"><summary><span class="pn">2</span> it even beats his crazy tales
+    <span style="color:var(--ink-soft);font-size:.72em">(2:18)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“<b>It even beats one of his crazy tales.</b>”</p>
+    <p class="meaning">The tale is even wilder than one of Moominpappa's own tales.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body">beats = <span class="ru">лучше, чем; превосходит</span></div></details></div></details>
+  <details class="pcard"><summary><span class="pn">3</span> Oh, a compliment!
+    <span style="color:var(--ink-soft);font-size:.72em">(2:21)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“<b>Oh, a compliment!</b>”</p>
+    <p class="meaning">When someone mocks you — and you call it praise.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body"><span class="ru">комплимент</span></div></details></div></details>
+  <details class="pcard"><summary><span class="pn">4</span> someone to be impressed by my great adventure
+    <span style="color:var(--ink-soft);font-size:.72em">(2:40)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“Just need <b>someone to be impressed by my great adventure</b>, that’s all.”</p>
+    <p class="meaning">The deep one: we want our stories to land.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body"><span class="ru">кто-нибудь, кого впечатлит моё великое приключение</span></div></details></div></details>
+  <details class="pcard"><summary><span class="pn">5</span> get in touch with my primal survival instinct
+    <span style="color:var(--ink-soft);font-size:.72em">(3:28)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“I got in touch with my <b>primal moominian survival instinct</b>.”</p>
+    <p class="meaning">Listen to what is inside you.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body">get in touch with = <span class="ru">прислушаться к себе</span></div></details></div></details>
+  <details class="pcard"><summary><span class="pn">6</span> You better hold my paw so I don’t slip over
+    <span style="color:var(--ink-soft);font-size:.72em">(3:22)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“<b>You better hold my paw</b> so I don’t slip over.”</p>
+    <p class="meaning">Practical, warm — and true on any ice.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body"><span class="ru">держи меня за лапу, а то я упаду</span></div></details></div></details>
+  <p class="how"><span id="met-line">Met 0 of 6.</span></p>
+  <div class="bonus">The bonus: <b>bewitching and dangerous</b> (3:07) — about the Lady of the Cold:
+  “She was beautiful and mesmerising… but also bewitching and dangerous.”</div>
+</div>
+
+<div class="step rust">
+  <button class="dchip" data-k="job3" type="button">done</button>
+  <span class="no">3</span>
+  <p><strong>🎯 The tiny check — six taps.</strong> Which phrase fits?
+  <span class="how">Tap the phrase that fits. One try each — the answer shows at once.
+  Scroll up if you want a look at the cards.</span></p>
+
+  <div class="qx" data-qid="q1" data-k="1">
+    <p class="qxt"><span class="qno">1</span> You’re sad because your friend called your story <b>nonsense</b>.</p>
+    <div class="qopts"><button class="opt" type="button">Oh, a compliment!</button><button class="opt" type="button">a load of old twaddle</button></div>
+    <p class="qwhy">→ <b>a load of old twaddle</b> — чепуха. Your story deserved better.</p>
+  </div>
+  <div class="qx" data-qid="q2" data-k="0">
+    <p class="qxt"><span class="qno">2</span> Your sister fixed the bike <b>better than the story you tell</b> about it.</p>
+    <div class="qopts"><button class="opt" type="button">It even beats one of his crazy tales</button><button class="opt" type="button">You better hold my paw so I don’t slip over</button></div>
+    <p class="qwhy">→ <b>It even beats one of his crazy tales</b> — reality is wilder than the tale.</p>
+  </div>
+  <div class="qx" data-qid="q3" data-k="0">
+    <p class="qxt"><span class="qno">3</span> Someone says your dance was <b>ridiculous</b> — and you take it as praise.</p>
+    <div class="qopts"><button class="opt" type="button">Oh, a compliment!</button><button class="opt" type="button">a load of old twaddle</button></div>
+    <p class="qwhy">→ <b>Oh, a compliment!</b> — mockery, received as praise.</p>
+  </div>
+  <div class="qx" data-qid="q4" data-k="1">
+    <p class="qxt"><span class="qno">4</span> You climbed the hill at dawn — <b>and nobody saw it</b>.</p>
+    <div class="qopts"><button class="opt" type="button">get in touch with my primal survival instinct</button><button class="opt" type="button">someone to be impressed by my great adventure</button></div>
+    <p class="qwhy">→ <b>someone to be impressed by my great adventure</b> — we want our stories to land.</p>
+  </div>
+  <div class="qx" data-qid="q5" data-k="1">
+    <p class="qxt"><span class="qno">5</span> The storm woke <b>something old and wild</b> inside you.</p>
+    <div class="qopts"><button class="opt" type="button">someone to be impressed by my great adventure</button><button class="opt" type="button">get in touch with my primal survival instinct</button></div>
+    <p class="qwhy">→ <b>get in touch with my primal survival instinct</b> — прислушаться к себе.</p>
+  </div>
+  <div class="qx" data-qid="q6" data-k="0">
+    <p class="qxt"><span class="qno">6</span> The ice is thin. <b>Your friend is slipping.</b></p>
+    <div class="qopts"><button class="opt" type="button">You better hold my paw so I don’t slip over</button><button class="opt" type="button">It even beats one of his crazy tales</button></div>
+    <p class="qwhy">→ <b>You better hold my paw</b> — practical, warm, true on any ice.</p>
+  </div>
+
+  <p class="score" id="score-line"></p>
+  <button class="again" id="again-btn" type="button">↻ once more</button>
+</div>
+
+<div class="step">
+  <button class="dchip" data-k="job4" type="button">done</button>
+  <span class="no">4</span>
+  <p><strong>✍️ One sentence of your own</strong> — with any of the six phrases.
+  About winter, your family or an adventure you had. Written, brought to the lesson.
+  <span class="how">(The bonus: tell Маруся one phrase — once.)</span></p>
+</div>
+
+<div class="step" style="border-top:4px solid var(--accent)">
+  <button class="dchip" data-k="job5" type="button">done</button>
+  <span class="no">5</span>
+  <p><strong>🧩 The same tale — him, his or her?</strong>
+  Nine words are missing from the lines below. Not sure who is who?
+  Tap «hint» at the end of a line — it names the person.</p>
+  <p class="how">Type all nine. The answers open only after you tap
+  <strong>«Send to Elena»</strong>.</p>
+  <details class="hint"><summary>📖 The rule, in three lines</summary>
+    <div class="body"><b>his</b> + a noun: <i>his story</i> · <b>him</b> alone — after a verb or a
+    preposition: <i>believe him, go after him</i>.<br>
+    <b>her</b> is the same both times: <i>her son</i> and <i>face her</i>.<br>
+    <b>them</b> alone · <b>their</b> + a noun. Look at what follows the gap: a noun — or nothing?</div></details>
+
+  <div class="namebox"><label for="pname">Your name:</label>
+    <input id="pname" autocomplete="off" spellcheck="false" placeholder="type your name…"></div>
+
+  <div class="tale">
+    <div class="tl"><span class="tn">1</span>Moominmamma brought an ice pack for <input class="gin" data-n="1" data-a="her" data-w="her + a noun: her son." autocomplete="off" spellcheck="false"> son. He didn't want it.<button class="hintbtn" type="button" data-h="Moominmamma's son">hint</button></div>
+    <div class="tl"><span class="tn">2</span>Too-ticky was living in the bathing house with an ancestor,
+      and Moomintroll told the family all about <input class="gin" data-n="2" data-a="them" data-w="after the preposition about: about them." autocomplete="off" spellcheck="false">.<button class="hintbtn" type="button" data-h="about Too-ticky and the ancestor">hint</button></div>
+    <div class="tl"><span class="tn">3</span>“Then the ancestor ran away, and I had to go after <input class="gin" data-n="3" data-a="him" data-w="after the preposition after: go after him." autocomplete="off" spellcheck="false">,” he said.<button class="hintbtn" type="button" data-h="after the ancestor">hint</button></div>
+    <div class="tl"><span class="tn">4</span>“Then I had to face <input class="gin" data-n="4" data-a="her" data-w="after the verb face, no noun after it: face her." autocomplete="off" spellcheck="false"> — the Lady of the Cold.”<button class="hintbtn" type="button" data-h="the Lady of the Cold">hint</button></div>
+    <div class="tl"><span class="tn">5</span>He called the Lady “bewitching and dangerous”. “Are you sure you weren't talking
+      about <input class="gin" data-n="5" data-a="him" data-w="after the preposition about: talking about him." autocomplete="off" spellcheck="false">?” somebody asked — and Mr. Brisk skated in.<button class="hintbtn" type="button" data-h="about Mr. Brisk">hint</button></div>
+    <div class="tl"><span class="tn">6</span>“I've got what it takes.” “Then race <input class="gin" data-n="6" data-a="him" data-w="after the verb race, no noun after it: race him." autocomplete="off" spellcheck="false">!”<button class="hintbtn" type="button" data-h="race Mr. Brisk">hint</button></div>
+    <div class="tl"><span class="tn">7</span>Mr. Brisk and Moomintroll: <input class="gin" data-n="7" data-a="their" data-w="their + a noun: their race." autocomplete="off" spellcheck="false"> race was the very next day.<button class="hintbtn" type="button" data-h="the race of Mr. Brisk and Moomintroll">hint</button></div>
+    <div class="tl"><span class="tn">8</span>Moominmamma was kind to <input class="gin" data-n="8" data-a="him" data-w="after the preposition to: kind to him." autocomplete="off" spellcheck="false">,
+      but she didn't believe a word of <input class="gin" data-n="9" data-a="his" data-w="his + a noun: his story." autocomplete="off" spellcheck="false"> story.<button class="hintbtn" type="button" data-h="kind to Moomintroll">hint</button><button class="hintbtn" type="button" data-h="Moomintroll's story">hint</button></div>
+  </div>
+
+  <button id="gram-btn" type="button" disabled>📤 Send to Elena</button>
+  <p id="gram-note"></p>
+  <div class="verdict" id="gram-verdict">
+    <h2>The tale — checked</h2>
+    <div class="score" id="gram-score">—</div>
+    <div id="gram-rows"></div>
+    <div class="note"><b>The whole rule:</b> a noun follows the gap — take the form with a noun
+      (<i>his story, her son, their race</i>). Nothing follows — take the short one
+      (<i>believe him, face her, about them</i>).</div>
+    <button class="again show" id="gram-again" type="button">↻ try again</button>
+  </div>
+</div>
+
+<div class="step blue">
+  <button class="dchip" data-k="job6" type="button">done</button>
+  <span class="no">6</span>
+  <p><strong>🎲 Back to the flying dream — the six phrases from the last episode.</strong></p>
+  <p class="how">Tap a moment, then tap its phrase. A right pair locks — a wrong one shakes.</p>
+  <div class="match" id="old-match">
+    <button class="mq" type="button" data-p="a"><span class="mn">A</span>Moominmamma is ill and weak — her nose is like a giant tomato. The Mymble sees her.</button>
+    <button class="mq" type="button" data-p="b"><span class="mn">B</span>The Mymble has come to help. Moomintroll tells his mother she can rest until she is better.</button>
+    <button class="mq" type="button" data-p="c"><span class="mn">C</span>The Mymble keeps cooking and helping. Moominpappa thanks her — politely, but he has had enough.</button>
+    <button class="mq" type="button" data-p="d"><span class="mn">D</span>Snorkmaiden wants to come along. The others are glad — the bigger the company, the better.</button>
+    <button class="mq" type="button" data-p="e"><span class="mn">E</span>Now everything is getting better. “All right. We should celebrate!”</button>
+    <button class="mq" type="button" data-p="f"><span class="mn">F</span>They are flying straight at the mountains. At least the view will be lovely…</button>
+    <div class="mpool" id="old-pool">
+      <span class="mstatus" id="old-status"></span>
+      <button class="ma" type="button" data-p="a">under the weather</button>
+      <button class="ma" type="button" data-p="b">take it easy</button>
+      <button class="ma" type="button" data-p="c">You shouldn't have!</button>
+      <button class="ma" type="button" data-p="d">The more the merrier</button>
+      <button class="ma" type="button" data-p="e">Things are looking up</button>
+      <button class="ma" type="button" data-p="f">look on the bright side</button>
+    </div>
+    <p class="mbanner" id="old-banner"></p>
+    <button class="again" id="old-again" type="button">↻ once more</button>
+  </div>
+</div>
+
+<div class="step" style="border-top:4px solid var(--accent)">
+  <p><strong>📮 Your progress — one button for Miss Elena.</strong></p>
+  <p class="how">Tick <em>done</em> on each job as you finish it. Then press the button —
+  Miss Elena sees what is done and what is still waiting, before the lesson.</p>
+  <p id="rep-line" style="font-weight:700;color:var(--accent)"></p>
+  <button id="send-btn" type="button">📤 Send my progress</button>
+</div>
+
+<div class="closing">🎬 A NEW episode, six phrases, your winter.
+<i>Things are looking up.</i></div>
+
+</div>
+
+<script>
+/* ── the done chips + the progress send (the standing shape). */
+(function(){
+"use strict";
+var NAMES={job1:'1 · the cartoon — watched',
+ job2:'2 · the six phrases — met (six cards)',
+ job3:'3 · the tiny check — six taps',
+ job4:'4 · one sentence of my own (and the bonus)',
+ job5:'5 · the pronoun tale — nine gaps, typed and sent',
+ job6:'6 · the old phrases — the matching game'};
+var TOTAL=6,QTOTAL=6;
+var DONE={};
+try{DONE=JSON.parse(localStorage.getItem('natalya-hw-012-done')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('natalya-hw-012-done',JSON.stringify(DONE))}catch(e){}report()}
+document.querySelectorAll('.dchip').forEach(function(ch){
+  var k=ch.dataset.k;
+  if(DONE[k]){ch.classList.add('done');ch.textContent='✓ done'}
+  ch.addEventListener('click',function(){
+    DONE[k]=!DONE[k];
+    ch.classList.toggle('done',!!DONE[k]);
+    ch.textContent=DONE[k]?'✓ done':'done';
+    save();
+  });
+});
+function state(){
+  return Object.keys(NAMES).reduce(function(acc,k){
+    (DONE[k]?acc.done:acc.yet).push(k);return acc;
+  },{done:[],yet:[]});
+}
+function qxScore(){
+  var ids=Object.keys(qxState),ok=0,miss=[];
+  ids.forEach(function(qid){var st=qxState[qid];if(st.v==='ok')ok++;else miss.push(qid)});
+  return {n:ids.length,ok:ok,miss:miss};
+}
+function report(){
+  var s=state();
+  document.getElementById('rep-line').textContent=s.done.length
+    ?'Ticked '+s.done.length+' of '+TOTAL+' — '+s.done.map(function(k){return NAMES[k]}).join(' · ')
+    :'Tick «done» on each job as you finish it!';
+}
+var FORM_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSd7B6GMpuy9fSRl7clE7BGHL43qyxEE2baPO725kN6QlJatjw/formResponse";
+var FORM_ENTRY="entry.1917651123";
+document.getElementById('send-btn').addEventListener('click',function(){
+  var s=state(),q=qxScore();
+  var txt='Natalya · homework 12 · '+new Date().toLocaleDateString('en-GB')
+    +' Done ('+s.done.length+'/'+TOTAL+'):';
+  s.done.forEach(function(k){txt+='\n• '+NAMES[k]});
+  if(s.yet.length){txt+='\nNot yet:';s.yet.forEach(function(k){txt+='\n• '+NAMES[k]})}
+  txt+='\nthe phrases check: '+(q.n?q.ok+'/'+q.n+' right':'not done yet')
+    +(q.miss.length?' (slipped: '+q.miss.join(', ')+')':'');
+  try{var g=JSON.parse(localStorage.getItem('natalya-hw-012-gram')||'null');
+    if(g)txt+='\nthe pronoun tale: '+g.right+'/'+g.n+' right'}catch(e){}
+  try{var o=JSON.parse(localStorage.getItem('natalya-hw-012-old')||'null');
+    if(o){var on=Object.keys(o.locked||{}).length;
+      txt+='\nthe old phrases (matching): '+(on?on+'/6'+(o.misses?', '+o.misses+' slips':''):'not started yet')}}catch(e){}
+  var body=new FormData();
+  body.append(FORM_ENTRY,txt);
+  var btn=document.getElementById('send-btn');
+  btn.disabled=true;btn.textContent='Sending…';
+  fetch(FORM_ACTION,{method:'POST',mode:'no-cors',body:body})
+    .then(function(){btn.textContent='Sent to Elena ✓';report()})
+    .catch(function(){btn.disabled=false;btn.textContent='📤 Send my progress'});
+});
+
+/* ── the phrase cards: the met counter */
+var cards=[].slice.call(document.querySelectorAll('.pcard'));
+function met(){
+  var n=cards.filter(function(c){return c.open}).length;
+  document.getElementById('met-line').textContent=(n===cards.length?'All six met. ':'')+'Met '+n+' of '+cards.length+'.';
+}
+cards.forEach(function(c){c.addEventListener('toggle',met)});
+met();
+
+/* ── the tiny check: one attempt per item, the click checks at once, a miss
+   strikes and reveals the key. Every pick is remembered in this browser. */
+var QXKEY='natalya-hw-012-qx';
+var qxState={};
+try{qxState=JSON.parse(localStorage.getItem(QXKEY)||'{}')}catch(e){qxState={}}
+function qxShuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function qxItem(box){
+  var qid=box.dataset.qid,k=(box.dataset.k||'').split(',').map(Number);
+  var holder=box.querySelector('.qopts')||box;
+  var opts=[].slice.call(holder.querySelectorAll('.opt'));
+  opts.forEach(function(o,i){o.dataset.oi=i});
+  qxShuffle(opts).forEach(function(o){holder.appendChild(o)});
+  var why=box.querySelector('.qwhy');
+  function mark(oi,verdict){
+    opts.forEach(function(o){
+      var i=+o.dataset.oi,good=k.indexOf(i)>=0;
+      if(verdict==='ok')o.classList.add(good?'ok':'fade');
+      else if(i===oi)o.classList.add('no');
+      else if(good)o.classList.add('reveal');
+    });
+    box.classList.add('done');
+    if(why)why.classList.add('on');
+  }
+  opts.forEach(function(o){o.addEventListener('click',function(){
+    if(box.classList.contains('done'))return;
+    var oi=+o.dataset.oi,verdict=k.indexOf(oi)>=0?'ok':'no';
+    mark(oi,verdict);
+    qxState[qid]={pick:o.textContent.trim(),v:verdict};
+    try{localStorage.setItem(QXKEY,JSON.stringify(qxState))}catch(e){}
+    score();
+  })});
+  var st=qxState[qid];
+  if(st){
+    var hit=opts.filter(function(x){return x.textContent.trim()===st.pick})[0];
+    if(hit)mark(+hit.dataset.oi,st.v);
+  }
+}
+function score(){
+  var s=qxScore(),el=document.getElementById('score-line'),ag=document.getElementById('again-btn');
+  if(!s.n){el.textContent='';el.className='score';ag.className='again';return}
+  if(s.n<QTOTAL){el.textContent=s.ok+' right of '+s.n+' answered';el.className='score'}
+  else if(s.ok===QTOTAL){el.textContent='✅ '+QTOTAL+' / '+QTOTAL+' — perfect! The six phrases are yours.';el.className='score win'}
+  else{el.textContent=s.ok+' / '+QTOTAL+' — tap «once more» and try again.';el.className='score'}
+  ag.className=(s.n>=QTOTAL||s.miss.length)?'again show':'again';
+}
+document.getElementById('again-btn').addEventListener('click',function(){
+  qxState={};try{localStorage.removeItem(QXKEY)}catch(e){}
+  [].slice.call(document.querySelectorAll('.qx')).forEach(function(b){
+    b.classList.remove('done');
+    var holder=b.querySelector('.qopts');
+    [].slice.call(holder.querySelectorAll('.opt')).forEach(function(o){o.classList.remove('ok','no','reveal','fade')});
+    qxShuffle([].slice.call(holder.querySelectorAll('.opt'))).forEach(function(o){holder.appendChild(o)});
+    var w=b.querySelector('.qwhy');if(w)w.classList.remove('on');
+  });
+  score();
+});
+[].slice.call(document.querySelectorAll('.qx')).forEach(qxItem);
+score();
+report();
+})();
+
+/* ── the pronoun tale: typed, sent, then checked. THE ANSWERS OPEN ONLY
+   AFTER «Send to Elena» (Elena's standing order — the u3-4 pattern). The
+   score stays in this browser for the progress report above. */
+(function(){
+"use strict";
+var FORM_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSd7B6GMpuy9fSRl7clE7BGHL43qyxEE2baPO725kN6QlJatjw/formResponse";
+var FORM_ENTRY="entry.1917651123";
+var GKEY='natalya-hw-012-gram';
+var inputs=[].slice.call(document.querySelectorAll('.tale .gin'));
+var pname=document.getElementById('pname');
+var btn=document.getElementById('gram-btn');
+var note=document.getElementById('gram-note');
+var verdict=document.getElementById('gram-verdict');
+var TOTAL=inputs.length;
+try{pname.value=localStorage.getItem('natalya-name')||''}catch(e){}
+function norm(v){
+  return (v||'').toLowerCase().replace(/[\u2019]/g,"'").replace(/[.,!?;:]/g,'')
+    .replace(/\s+/g,' ').trim();
+}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function filled(){return inputs.every(function(i){return norm(i.value).length>0})}
+function named(){return pname.value.trim().length>0}
+function refresh(){
+  btn.disabled=!(filled()&&named());
+  note.textContent=(!named())?'Write your name first — Miss Elena must know whose work it is.'
+    :(!filled())?'Type all '+TOTAL+' — the button opens.'
+    :'All '+TOTAL+' typed. The answers open after you send.';
+}
+pname.addEventListener('input',function(){
+  try{localStorage.setItem('natalya-name',pname.value)}catch(e){}
+  pname.classList.remove('missing');refresh();
+});
+inputs.forEach(function(i){i.addEventListener('input',function(){i.classList.remove('ok','no');refresh()})});
+btn.addEventListener('click',function(){
+  if(btn.disabled)return;
+  var who=pname.value.trim(),right=0,lines=[];
+  inputs.forEach(function(i){
+    var mine=norm(i.value),keys=norm(i.dataset.a).split('|'),good=keys.indexOf(mine)>=0;
+    if(good)right++;
+    lines.push({n:i.dataset.n,ok:good,mine:mine,key:keys[0],why:i.dataset.w});
+    i.classList.add(good?'ok':'no');i.readOnly=true;
+    if(good)i.value=keys[0];
+  });
+  var txt=who+' · homework 12 · the pronoun tale · '+new Date().toLocaleDateString('en-GB')+'\n'
+    +'answers: '+lines.map(function(l){return l.n+': '+(l.ok?'\u2713 ':'\u2717 ')+l.mine+(l.ok?'':' (the answer: '+l.key+')')}).join(' | ')+'\n'
+    +'score: '+right+'/'+TOTAL;
+  var body=new FormData();body.append(FORM_ENTRY,txt);
+  btn.disabled=true;btn.textContent='Sending\u2026';
+  fetch(FORM_ACTION,{method:'POST',mode:'no-cors',body:body})
+    .then(function(){btn.textContent='Sent to Elena \u2713'})
+    .catch(function(){btn.textContent='Sent (check your connection)'});
+  note.textContent='Sent. The lines are checked below — \u00abtry again\u00bb repeats the task.';
+  try{localStorage.setItem(GKEY,JSON.stringify({right:right,n:TOTAL}))}catch(e){}
+  document.getElementById('gram-score').textContent=right+'/'+TOTAL+' right';
+  document.getElementById('gram-rows').innerHTML=lines.map(function(l){
+    return '<div class="vrow'+(l.ok?'':' miss')+'"><span class="n">'+l.n+'</span> — '
+      +(l.ok?('<b>'+l.key+'</b>'):('<span class="yours">'+(l.mine?esc(l.mine):'—')+'</span> \u2192 <span class="ans">'+l.key+'</span>'))
+      +' <span class="why">'+l.why+'</span></div>';
+  }).join('');
+  verdict.classList.add('on');
+  verdict.scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('gram-again').addEventListener('click',function(){
+  inputs.forEach(function(i){i.value='';i.classList.remove('ok','no');i.readOnly=false});
+  verdict.classList.remove('on');
+  btn.textContent='📤 Send to Elena';
+  refresh();
+  if(inputs[0])inputs[0].focus();
+});
+refresh();
+/* the «hint» buttons — a tap names the person the pronoun stands for */
+[].slice.call(document.querySelectorAll('.hintbtn')).forEach(function(b){
+  b.addEventListener('click',function(){
+    var on=b.classList.toggle('on');
+    b.textContent=on?'\uD83D\uDCA1 '+b.dataset.h:'hint';
+  });
+});
+})();
+
+/* ── the matching game: the six phrases from the previous episode. Tap a
+   moment, tap its phrase — a right pair locks with a pop, a wrong one
+   shakes; «once more» reshuffles. Remembered in this browser; the result
+   rides the progress report. */
+(function(){
+"use strict";
+var MKEY='natalya-hw-012-old',PRAISE=['good','well done','good job','awesome','amazing','brilliant'];
+var game=document.getElementById('old-match'),pool=document.getElementById('old-pool');
+var status=document.getElementById('old-status'),banner=document.getElementById('old-banner');
+var again=document.getElementById('old-again');
+var qs=[].slice.call(game.querySelectorAll('.mq')),as=[].slice.call(pool.querySelectorAll('.ma'));
+var locked={},misses=0,sel=null;
+try{var s=JSON.parse(localStorage.getItem(MKEY)||'null');if(s){locked=s.locked||{};misses=s.misses||0}}catch(e){}
+function save(){try{localStorage.setItem(MKEY,JSON.stringify({locked:locked,misses:misses}))}catch(e){}}
+function count(){return Object.keys(locked).length}
+function deal(){
+  for(var i=as.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=as[i];as[i]=as[j];as[j]=t}
+  as.forEach(function(b){pool.appendChild(b)});
+}
+function paint(){
+  var n=count(),done=n===qs.length;
+  qs.forEach(function(q){q.classList.toggle('ok',!!locked[q.dataset.p]);q.classList.remove('sel')});
+  as.forEach(function(a){a.classList.toggle('ok',!!locked[a.dataset.p]);a.classList.remove('sel')});
+  game.classList.toggle('done',done);
+  again.className=done?'again show':'again';
+  banner.textContent=done?'\u2B50 All six — the flying dream is back!':'';
+  status.textContent=done?qs.length+' of '+qs.length+' matched'
+    :(misses?misses+(misses===1?' slip \u00b7 ':' slips \u00b7 '):'')+'Matched '+n+' of '+qs.length;
+}
+function tap(el,side){
+  if(game.classList.contains('done')||el.classList.contains('ok'))return;
+  if(sel&&sel.side!==side){
+    var first=sel.el;sel=null;first.classList.remove('sel');
+    if(first.dataset.p===el.dataset.p){
+      locked[el.dataset.p]=true;save();
+      [first,el].forEach(function(x){x.classList.add('ok','pop');setTimeout(function(){x.classList.remove('pop')},380)});
+      status.textContent=PRAISE[(count()+misses)%PRAISE.length]+'! \u00b7 '+count()+' of '+qs.length;
+      if(count()===qs.length)setTimeout(paint,900);
+    }else{
+      misses++;save();
+      [first,el].forEach(function(x){x.classList.add('shake');setTimeout(function(){x.classList.remove('shake')},340)});
+      paint();
+    }
+    again.className=(count()===qs.length||misses)?'again show':'again';
+    return;
+  }
+  // nothing selected yet, or the same side again: the selection moves
+  if(sel)sel.el.classList.remove('sel');
+  if(sel&&sel.el===el){sel=null;paint();return}
+  sel={el:el,side:side};el.classList.add('sel');
+  status.textContent=side==='q'?'Now tap its phrase.':'Now tap its moment.';
+}
+qs.forEach(function(q){q.addEventListener('click',function(){tap(q,'q')})});
+as.forEach(function(a){a.addEventListener('click',function(){tap(a,'a')})});
+again.addEventListener('click',function(){
+  locked={};misses=0;sel=null;save();deal();paint();
+  status.scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+deal();paint();
+})();
+</script>
+</body>
+</html>
