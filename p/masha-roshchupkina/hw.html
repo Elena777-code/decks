@@ -18,6 +18,59 @@
 }
 /* light only — Elena, 2026-09-27: the auto night charcoal read as
    «a black deck»; the paper look is the page, at every hour */
+/* ---------- 🎬 the Moomin homework card (the hw-010 shapes, MR palette) ---------- */
+.mchip{float:right;border:2px solid var(--sage-deep);background:#fff;border-radius:99px;
+  padding:.3em .9em;font-family:'Nunito',sans-serif;font-weight:800;
+  font-size:clamp(.75rem,1.5vw,.92rem);color:var(--sage-deep);cursor:pointer;
+  transition:all .15s;margin:0 0 .4em .6em}
+.mchip:hover{border-color:var(--coral);color:var(--coral-deep)}
+.mchip.done{background:var(--sage);border-color:var(--sage);color:#fff}
+#moomin-card video{width:100%;border-radius:12px;background:#000;display:block;margin-top:.4em}
+.mwho{padding:.28em 0;border-bottom:1px dashed var(--line)}
+.mwho:last-child{border-bottom:none}
+.mwho b{color:var(--sage-deep)}
+.mline{font-style:italic;color:#4a463d;margin:.1em 0 .35em}
+.mline b{color:var(--coral-deep);font-style:normal}
+.mmeaning{font-weight:800;color:var(--sage-deep)}
+.mex{color:#3d382f;margin:.35em 0 .1em}
+.mex b{color:var(--sage-deep)}
+.mfun{margin:.35em 0 .1em}
+.mfun b{color:var(--coral-deep)}
+.mrud{color:var(--coral-deep);font-weight:700}
+.mmodel{background:var(--sage-soft);border:1px solid var(--line);border-radius:12px;
+  padding:.7em .9em;font-size:clamp(1rem,2vw,1.22rem);line-height:1.7;margin:.5em 0}
+.mmodel b{color:var(--coral-deep)}
+.mqx{padding:.5em 0;border-bottom:1px dashed var(--line)}
+.mqx:last-of-type{border-bottom:none}
+.mqno{font-weight:800;color:var(--coral-deep);min-width:1.4em;display:inline-block}
+.mqopts{display:flex;flex-wrap:wrap;gap:.45em;margin:.45em 0 .1em}
+.mopt{border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.55em .95em;min-height:44px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;
+  font-size:clamp(.95rem,1.9vw,1.15rem);color:var(--ink);transition:all .15s;text-align:left}
+.mopt:hover{border-color:var(--sage-deep)}
+.mopt.ok{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+.mopt.reveal{border-color:var(--sage-deep);color:var(--sage-deep);border-style:dashed}
+.mopt.no{background:var(--coral-soft);border-color:var(--coral);color:var(--coral-deep);
+  text-decoration:line-through}
+.mopt.fade{opacity:.35}
+.mqx.done .mopt{cursor:default}
+.mqwhy{display:none;margin:.35em 0 .1em;font-size:clamp(.92rem,1.7vw,1.1rem);
+  color:var(--sub);line-height:1.45}
+.mqwhy.on{display:block}
+.mqwhy b{color:var(--sage-deep)}
+.mscore{margin-top:.6em;font-weight:800;color:var(--sub);font-size:clamp(1rem,2vw,1.2rem)}
+.mscore.win{color:var(--sage-deep)}
+.magain{display:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.4em 1em;font-family:'Nunito',sans-serif;font-weight:800;
+  font-size:clamp(.9rem,1.8vw,1.05rem);color:var(--sub);cursor:pointer;margin-top:.4em}
+.magain.show{display:inline-block}
+.magain:hover{border-color:var(--sage-deep);color:var(--sage-deep)}
+#moomin-send{background:var(--grad);color:#fff;border-radius:99px;padding:.6em 2em;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:clamp(1rem,2.4vw,1.2rem);
+  cursor:pointer;margin-top:.5em}
+#moomin-send:hover{transform:scale(1.03)}
+#moomin-send[disabled]{opacity:.75;cursor:default;transform:none}
+#moomin-sent{font-weight:800;color:var(--sage-deep)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);min-height:100vh;
   padding:5vh clamp(14px,5vw,72px) 8vh;background:var(--bg);
@@ -191,13 +244,153 @@ The drill deals a <b>fresh set every run</b> — play it as often as you like.</
     <div class="no">Start here</div>
     <h2>Tonight's plan</h2>
     <p class="hint">Tap the box when it's done — the page remembers, on this device.</p>
-    <div class="plan-row" data-k="ct17"><button class="pbox" aria-label="mark done">✓</button>
-      <div class="plabel" data-to="ct-card">1 · 🧪 The words test — the technology phrases from the lesson (8 lines, no clock — meet them first)</div></div>
-    <div class="plan-row" data-k="wb17"><button class="pbox" aria-label="mark done">✓</button>
-      <div class="plabel">2 · 📘 Workbook p. 3 — lesson 0.2, on paper</div></div>
-    <div class="plan-row" data-k="run17"><button class="pbox" aria-label="mark done">✓</button>
-      <div class="plabel" data-to="start-card">3 · ⚡ One machine run — the drill now rides the new phrases too</div></div>
+    <div class="plan-row" data-k="moomin"><button class="pbox" aria-label="mark done">✓</button>
+      <div class="plabel" data-to="moomin-card">1 · 🎬 The Moomin cartoon — watch it here, meet six phrases, tap the tiny check, write one sentence</div></div>
+    <div class="plan-row" data-k="mrpart2"><button class="pbox" aria-label="mark done">✓</button>
+      <div class="plabel">2 · ✍️ Masha's part — comes with the next task from your lessons</div></div>
+    <div class="plan-row" data-k="wb6-7"><button class="pbox" aria-label="mark done">✓</button>
+      <div class="plabel" data-to="wb-card">3 · 📘 Workbook pp. 6–7 — lessons 1.1 and 1.2, on paper</div></div>
     <p class="plan-progress" id="plan-progress"></p>
+  </div>
+
+  <div class="card hwcard" id="moomin-card">
+    <div class="no">New · the cartoon homework</div>
+    <h2>🎬 The Moomin hot-air balloon — six phrases to steal</h2>
+    <p class="hint">A cartoon, six phrases and one sentence of your own. Watch, tap, write — that's all.</p>
+
+    <button class="mchip" data-k="j1" type="button">done</button>
+    <p style="font-weight:800;margin-top:.2em"><strong>🎬 Watch the cartoon</strong> — Moominvalley: <em>Moominmamma's Flying Dream</em></p>
+    <p class="hint">Twenty-two minutes — right here on the page. Don't stop to translate: just enjoy it — the humour works for everyone.</p>
+    <video controls preload="none" playsinline poster="../../media/kb1-u20-gift-moomin-poster.jpg">
+      <source src="../../media/kb1-u20-gift-moomin.mp4" type="video/mp4">
+    </video>
+    <p style="margin-top:.4em">▶ Or <a href="https://elena777-code.github.io/decks/media/kb1-u20-gift-moomin.mp4" target="_blank" rel="noopener">open the video in a new tab</a>.</p>
+    <details>
+      <summary>who is who</summary>
+      <div class="hint" style="border-top:1px dashed var(--line);padding-top:.4em">
+        <div class="mwho"><b>Moominmamma</b> — the mother. She is ill: her nose is like a giant tomato.</div>
+        <div class="mwho"><b>Moomintroll</b> — her son. He wants to help.</div>
+        <div class="mwho"><b>The Mymble</b> — a visitor with many small children. She “helps”… a lot.</div>
+        <div class="mwho"><b>Little My</b> — the Mymble's small, angry daughter.</div>
+        <div class="mwho"><b>Snorkmaiden</b> — Moomintroll's friend · <b>Snork</b> — her brother, an inventor with glasses.</div>
+        <div class="mwho"><b>Sniff</b> — the small brown one. He loves sticks — and food.</div>
+      </div>
+    </details>
+
+    <button class="mchip" data-k="j2" type="button" style="margin-top:1em">done</button>
+    <p style="font-weight:800;margin-top:.2em"><strong>🗣 Meet the six phrases</strong> — tap each one</p>
+    <p class="hint">Every phrase comes from the cartoon. Tap the phrase — read what it means, and say it aloud. <span id="moomin-met">Met 0 of 6.</span></p>
+
+    <details class="mpcard">
+      <summary><span class="pn">1</span><b>to be under the weather</b><span class="ptap">tap</span></summary>
+      <div class="mbody">
+        <p class="mline">“I'm just sorry to find you so <b>under the weather</b>, Moominmamma.” — the Mymble</p>
+        <p class="mmeaning">= to feel a little ill.</p>
+        <details class="mrud"><summary>по-русски</summary><div class="hint">слегка приболеть, быть «не в форме»</div></details>
+        <p class="mex">I was a bit <b>under the weather</b> yesterday, so I stayed at home.</p>
+      </div>
+    </details>
+    <details class="mpcard">
+      <summary><span class="pn">2</span><b>to take it easy</b><span class="ptap">tap</span></summary>
+      <div class="mbody">
+        <p class="mline">“Mymble's here now, so you can <b>take it easy</b> till you get better.” — Moomintroll</p>
+        <p class="mmeaning">= to rest, and not to work too hard.</p>
+        <details class="mrud"><summary>по-русски</summary><div class="hint">отдохнуть, не перенапрягаться</div></details>
+        <p class="mex">The doctor said I should <b>take it easy</b> for a week.</p>
+      </div>
+    </details>
+    <details class="mpcard">
+      <summary><span class="pn">3</span><b>You shouldn't have!</b><span class="ptap">tap</span></summary>
+      <div class="mbody">
+        <p class="mline">“<b>You shouldn't have</b>, Mymble. Really, I mean it. You should stop.” — Moominpappa</p>
+        <p class="mmeaning">= the polite “thank you” when somebody gives you a present or does you a kindness.</p>
+        <details class="mrud"><summary>по-русски</summary><div class="hint">«Ну что ты! / Не стоило!» — в ответ на подарок или услугу</div></details>
+        <p class="mex">Flowers? For me? <b>You shouldn't have!</b></p>
+        <p class="mfun">😄 <b>Why it is funny here:</b> Papa starts politely — and then means it literally: please stop cooking.</p>
+      </div>
+    </details>
+    <details class="mpcard">
+      <summary><span class="pn">4</span><b>The more the merrier</b><span class="ptap">tap</span></summary>
+      <div class="mbody">
+        <p class="mline">“<b>The more the merrier</b>, Snorkmaiden.” — when she asks to come along</p>
+        <p class="mmeaning">= more people is better.</p>
+        <details class="mrud"><summary>по-русски</summary><div class="hint">чем больше, тем веселее</div></details>
+        <p class="mex">“Can my sister join us?” — “Of course — <b>the more the merrier</b>.”</p>
+      </div>
+    </details>
+    <details class="mpcard">
+      <summary><span class="pn">5</span><b>Things are looking up</b><span class="ptap">tap</span></summary>
+      <div class="mbody">
+        <p class="mline">“<b>Things are looking up</b>, all right. We should celebrate.”</p>
+        <p class="mmeaning">= the situation is getting better.</p>
+        <details class="mrud"><summary>по-русски</summary><div class="hint">дела идут на лад, становится лучше</div></details>
+        <p class="mex"><b>Things are looking up</b>: the days are getting longer.</p>
+        <p class="mfun">😄 <b>Why it is funny here:</b> they are in a hot-air balloon — so everybody really is looking up.</p>
+      </div>
+    </details>
+    <details class="mpcard">
+      <summary><span class="pn">6</span><b>to look on the bright side</b><span class="ptap">tap</span></summary>
+      <div class="mbody">
+        <p class="mline">“<b>Look on the bright side</b>. We're gonna get a much closer view of those lovely mountains.”</p>
+        <p class="mmeaning">= to find something good in a bad situation.</p>
+        <details class="mrud"><summary>по-русски</summary><div class="hint">смотреть на светлую сторону, видеть и хорошее</div></details>
+        <p class="mex">We missed the bus, but <b>let's look on the bright side</b> — we can walk.</p>
+        <p class="mfun">😄 <b>Why it is funny here:</b> the “lovely mountains” are the ones the balloon is flying straight into.</p>
+      </div>
+    </details>
+
+    <button class="mchip" data-k="j3" type="button" style="margin-top:1em">done</button>
+    <p style="font-weight:800;margin-top:.2em"><strong>✅ The tiny check</strong> — six taps</p>
+    <p class="hint">Tap the phrase that fits. One try each — the answer shows at once. Scroll up if you want a look at the cards.</p>
+
+    <div class="mqx" data-qid="q1" data-k="1">
+      <p class="mqxt"><span class="mqno">1</span> It means: <b>to feel a little ill.</b></p>
+      <div class="mqopts"><button class="mopt" type="button">take it easy</button><button class="mopt" type="button">under the weather</button><button class="mopt" type="button">Things are looking up</button></div>
+      <p class="mqwhy">→ <b>under the weather</b> — “I'm a bit under the weather today.”</p>
+    </div>
+    <div class="mqx" data-qid="q2" data-k="0">
+      <p class="mqxt"><span class="mqno">2</span> It means: <b>to rest — and not to work too hard.</b></p>
+      <div class="mqopts"><button class="mopt" type="button">take it easy</button><button class="mopt" type="button">You shouldn't have!</button><button class="mopt" type="button">The more the merrier</button></div>
+      <p class="mqwhy">→ <b>take it easy</b> — “Take it easy for a week.”</p>
+    </div>
+    <div class="mqx" data-qid="q3" data-k="2">
+      <p class="mqxt"><span class="mqno">3</span> You say it when somebody <b>gives you a present</b> or does you a kindness.</p>
+      <div class="mqopts"><button class="mopt" type="button">look on the bright side</button><button class="mopt" type="button">Things are looking up</button><button class="mopt" type="button">You shouldn't have!</button></div>
+      <p class="mqwhy">→ <b>You shouldn't have!</b> — the polite “thank you”.</p>
+    </div>
+    <div class="mqx" data-qid="q4" data-k="0">
+      <p class="mqxt"><span class="mqno">4</span> It means: <b>more people is better.</b></p>
+      <div class="mqopts"><button class="mopt" type="button">The more the merrier</button><button class="mopt" type="button">under the weather</button><button class="mopt" type="button">take it easy</button></div>
+      <p class="mqwhy">→ <b>The more the merrier</b> — the bigger the company, the better.</p>
+    </div>
+    <div class="mqx" data-qid="q5" data-k="1">
+      <p class="mqxt"><span class="mqno">5</span> It means: <b>the situation is getting better.</b></p>
+      <div class="mqopts"><button class="mopt" type="button">You shouldn't have!</button><button class="mopt" type="button">Things are looking up</button><button class="mopt" type="button">The more the merrier</button></div>
+      <p class="mqwhy">→ <b>Things are looking up</b> — they are getting better.</p>
+    </div>
+    <div class="mqx" data-qid="q6" data-k="0">
+      <p class="mqxt"><span class="mqno">6</span> It means: <b>to find something good in a bad situation.</b></p>
+      <div class="mqopts"><button class="mopt" type="button">look on the bright side</button><button class="mopt" type="button">take it easy</button><button class="mopt" type="button">under the weather</button></div>
+      <p class="mqwhy">→ <b>Look on the bright side</b> — there is always something good in it.</p>
+    </div>
+
+    <p class="mscore" id="moomin-score"></p>
+    <button class="magain" id="moomin-again" type="button">↻ once more</button>
+
+    <button class="mchip" data-k="j4" type="button" style="margin-top:1em">done</button>
+    <p style="font-weight:800;margin-top:.2em"><strong>✍️ Your turn — one sentence.</strong></p>
+    <p class="hint">Choose ONE phrase you like. Write ONE sentence about your life — in your notebook, or send it to Miss Elena.</p>
+    <div class="mmodel"><b>My dad was a bit under the weather</b> last week, so I cooked dinner for him.<br>
+    <b>The more the merrier!</b> — bring your friend, too.</div>
+
+    <p id="moomin-sent" style="margin-top:.6em"></p>
+    <button id="moomin-send" type="button">📤 Send my progress</button>
+  </div>
+
+  <div class="card hwcard" id="wb-card">
+    <div class="no">New · the Workbook</div>
+    <h2>📘 Workbook pp. 6–7</h2>
+    <p class="hint">Lessons 1.1 and 1.2 — on paper. We check it at the lesson.</p>
   </div>
 
   <details class="lesson-arch">
@@ -1939,6 +2132,133 @@ function timeUp(){
 }
 try{flushQ();}catch(e){}
 refreshRecall();
+})();
+</script>
+<script>
+/* ---------- 🎬 the Moomin homework (the hw-010 shape, MR keys mr-moomin-*).
+   The send rides the page's own sendViaForm (her form, entry.416346957). ---------- */
+(function(){
+"use strict";
+var JOBS={j1:'1 · the cartoon — watched',
+ j2:'2 · the six phrases — met (six cards)',
+ j3:'3 · the tiny check — six taps',
+ j4:'4 · one sentence of my own'};
+var TOTAL=4,QTOTAL=6;
+var DONE={};
+try{DONE=JSON.parse(localStorage.getItem('mr-moomin-done')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('mr-moomin-done',JSON.stringify(DONE))}catch(e){}report()}
+document.querySelectorAll('#moomin-card .mchip').forEach(function(ch){
+  var k=ch.dataset.k;
+  if(DONE[k]){ch.classList.add('done');ch.textContent='✓ done'}
+  ch.addEventListener('click',function(){
+    DONE[k]=!DONE[k];
+    ch.classList.toggle('done',!!DONE[k]);
+    ch.textContent=DONE[k]?'✓ done':'done';
+    save();
+  });
+});
+function state(){
+  return Object.keys(JOBS).reduce(function(acc,k){
+    (DONE[k]?acc.done:acc.yet).push(k);return acc;
+  },{done:[],yet:[]});
+}
+function report(){
+  var s=state();
+  document.getElementById('moomin-sent').textContent=s.done.length
+    ?'Ticked '+s.done.length+' of '+TOTAL+' — '+s.done.map(function(k){return JOBS[k]}).join(' · ')
+    :'';
+}
+/* the phrase cards: the met counter */
+var cards=[].slice.call(document.querySelectorAll('#moomin-card .mpcard'));
+function met(){
+  var n=cards.filter(function(c){return c.open}).length;
+  document.getElementById('moomin-met').textContent=(n===cards.length?'All six met. ':'')+'Met '+n+' of '+cards.length+'.';
+}
+cards.forEach(function(c){c.addEventListener('toggle',met)});
+met();
+/* the tiny check: one attempt per item, the click checks at once, a miss
+   strikes and reveals the key. Every pick is remembered in this browser. */
+var QXKEY='mr-moomin-qx';
+var qxState={};
+try{qxState=JSON.parse(localStorage.getItem(QXKEY)||'{}')}catch(e){qxState={}}
+function qxShuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function qxItem(box){
+  var qid=box.dataset.qid,k=(box.dataset.k||'').split(',').map(Number);
+  var holder=box.querySelector('.mqopts')||box;
+  var opts=[].slice.call(holder.querySelectorAll('.mopt'));
+  opts.forEach(function(o,i){o.dataset.oi=i});
+  qxShuffle(opts).forEach(function(o){holder.appendChild(o)});
+  var why=box.querySelector('.mqwhy');
+  function mark(oi,verdict){
+    opts.forEach(function(o){
+      var i=+o.dataset.oi,good=k.indexOf(i)>=0;
+      if(verdict==='ok')o.classList.add(good?'ok':'fade');
+      else if(i===oi)o.classList.add('no');
+      else if(good)o.classList.add('reveal');
+    });
+    box.classList.add('done');
+    if(why)why.classList.add('on');
+  }
+  opts.forEach(function(o){o.addEventListener('click',function(){
+    if(box.classList.contains('done'))return;
+    var oi=+o.dataset.oi,verdict=k.indexOf(oi)>=0?'ok':'no';
+    mark(oi,verdict);
+    qxState[qid]={pick:o.textContent.trim(),v:verdict};
+    try{localStorage.setItem(QXKEY,JSON.stringify(qxState))}catch(e){}
+    score();
+  })});
+  var st=qxState[qid];
+  if(st){
+    var hit=opts.filter(function(x){return x.textContent.trim()===st.pick})[0];
+    if(hit)mark(+hit.dataset.oi,st.v);
+  }
+}
+function qxScore(){
+  var ids=Object.keys(qxState),ok=0,miss=[];
+  ids.forEach(function(qid){var st=qxState[qid];if(st.v==='ok')ok++;else miss.push(qid)});
+  return {n:ids.length,ok:ok,miss:miss};
+}
+function score(){
+  var s=qxScore(),el=document.getElementById('moomin-score'),ag=document.getElementById('moomin-again');
+  if(!s.n){el.textContent='';el.className='mscore';ag.className='magain';return}
+  if(s.n<QTOTAL){el.textContent=s.ok+' right of '+s.n+' answered';el.className='mscore'}
+  else if(s.ok===QTOTAL){el.textContent='✅ '+QTOTAL+' / '+QTOTAL+' — perfect! The six phrases are yours.';el.className='mscore win'}
+  else{el.textContent=s.ok+' / '+QTOTAL+' — tap «once more» and try again.';el.className='mscore'}
+  ag.className=(s.n>=QTOTAL||s.miss.length)?'magain show':'magain';
+}
+document.getElementById('moomin-again').addEventListener('click',function(){
+  qxState={};try{localStorage.removeItem(QXKEY)}catch(e){}
+  [].slice.call(document.querySelectorAll('#moomin-card .mqx')).forEach(function(b){
+    b.classList.remove('done');
+    var holder=b.querySelector('.mqopts');
+    [].slice.call(holder.querySelectorAll('.mopt')).forEach(function(o){o.classList.remove('ok','no','reveal','fade')});
+    qxShuffle([].slice.call(holder.querySelectorAll('.mopt'))).forEach(function(o){holder.appendChild(o)});
+    var w=b.querySelector('.mqwhy');if(w)w.classList.remove('on');
+  });
+  score();
+});
+[].slice.call(document.querySelectorAll('#moomin-card .mqx')).forEach(qxItem);
+score();
+report();
+/* the progress send: the page's own form (her form), one press */
+document.getElementById('moomin-send').addEventListener('click',function(){
+  var s=state(),q=qxScore();
+  var txt='Masha · the Moomin homework · '+new Date().toLocaleDateString('en-GB')
+    +' Done ('+s.done.length+'/'+TOTAL+'):';
+  s.done.forEach(function(k){txt+='\n• '+JOBS[k]});
+  if(s.yet.length){txt+='\nNot yet:';s.yet.forEach(function(k){txt+='\n• '+JOBS[k]})}
+  txt+='\nthe phrases check: '+(q.n?q.ok+'/'+q.n+' right':'not done yet')
+    +(q.miss.length?' (slipped: '+q.miss.join(', ')+')':'');
+  var btn=document.getElementById('moomin-send');
+  btn.disabled=true;btn.textContent='Sending…';
+  if(window.sendViaForm){
+    window.sendViaForm(txt);
+    btn.textContent='Sent to Elena ✓';
+    document.getElementById('moomin-sent').textContent='Miss Elena sees what is done — before the lesson.';
+  }else{
+    btn.disabled=false;btn.textContent='📤 Send my progress';
+  }
+});
 })();
 </script>
 </body>
