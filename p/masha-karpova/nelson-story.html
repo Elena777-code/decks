@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masha K. · Nelson — the whole story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Masha K. — «NELSON — THE WHOLE STORY» (Leonardo English #641,
+   Part 1), born 2026-12-07 on Elena's order: «Create HW for
+   Mashulik to practice and listen to the full episode».
+   The whole episode in 16 chapters (one player, the next chapter
+   starts by itself) and SEVEN STOPS on the way — a different task
+   each: who's who · the Nile in order · true/false + the truth ·
+   catch the details · Nelson's plan · a word check · your minute
+   + your opinion. NOT ONE GAP SET: the lesson of 02.12 (the same
+   task nine times reads as monotony — and the answers were
+   readable on the screen). She answers first, the key after Check.
+   Everything is a tap — nothing to drag. Paper & sage, LIGHT ONLY.
+   ============================================================ */
+:root{
+  --paper:#f6f2ea; --card:#fff; --ink:#37322a; --sub:#8b8578;
+  --sage:#7f9c88; --sage-deep:#5e8169; --sage-soft:#edf2ec;
+  --terra:#c97a6d; --terra-deep:#b3564a; --terra-soft:#f9ede9;
+  --gold:#8a6d1d; --gold-soft:#f6efdc;
+  --line:#e8e1d3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+  background:var(--paper);min-height:100vh;padding:clamp(1rem,4vw,2.5rem)}
+main{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+.eyebrow{font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+h1{font-family:'Lora',Georgia,serif;font-weight:700;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15}
+h1 em{color:var(--sage-deep);font-style:normal}
+.rule{width:64px;height:4px;border-radius:99px;background:var(--sage);margin-top:.4em}
+p.lead{font-size:clamp(1rem,2vw,1.18rem);line-height:1.55;color:#57503f}
+p.lead strong{color:var(--sage-deep)}
+.stamp{display:block;margin-top:.35em;font-size:.76rem;color:var(--sub);letter-spacing:.04em}
+.hint{font-size:clamp(.85rem,1.6vw,.98rem);color:var(--sub);font-style:italic;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:clamp(1rem,3vw,1.5rem);text-align:left}
+.no{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:.3em}
+h2{font-family:'Lora',Georgia,serif;font-weight:700;font-size:clamp(1.2rem,2.8vw,1.5rem);margin:.1em 0 .5em}
+.task{font-size:clamp(1rem,2vw,1.2rem);line-height:1.55;font-weight:600}
+.btnrow{display:flex;gap:.8em;align-items:center;flex-wrap:wrap;margin-top:1em}
+.act{border:none;border-radius:99px;padding:.6em 1.5em;cursor:pointer;font-family:'Nunito',sans-serif;
+  font-weight:800;font-size:1rem;min-height:44px;background:var(--sage);color:#fff;transition:transform .15s,filter .15s}
+.act:hover{transform:scale(1.04);filter:brightness(1.06)}
+.act.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.score{font-weight:800;color:var(--sage-deep);line-height:1.4}
+.sent{font-weight:800;color:var(--sage-deep)}
+.fb{font-weight:800;margin-left:.25em}
+/* not «.no»/«.ok» — .no is the uppercase eyebrow style of this engine */
+.fb.good{color:var(--sage-deep)} .fb.bad{color:var(--terra-deep)}
+.backline a{color:var(--sage-deep);font-weight:800;text-decoration:none;border-bottom:2px solid var(--sage-soft)}
+.backline a:hover{border-bottom-color:var(--sage)}
+
+/* the name */
+.name-row{display:flex;flex-wrap:wrap;gap:.7em;align-items:center;margin-top:.4em}
+.name-row label{font-weight:800;font-size:.95rem;color:var(--sub);flex:1 1 100%}
+#name-box{border:2px solid var(--line);border-radius:12px;background:#fff;font-family:'Nunito',sans-serif;
+  font-weight:800;font-size:1.05rem;color:var(--ink);padding:.55em .9em;min-width:min(260px,70vw);min-height:44px;outline:none}
+#name-box:focus{border-color:var(--sage)}
+
+/* the player */
+#au{width:100%;max-width:520px;display:block;margin-top:.2em}
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:.5em;margin-top:1em}
+.chap{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"n t" "n m";column-gap:.65em;align-items:center;text-align:left;
+  border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:.55em .7em;cursor:pointer;
+  font-family:'Nunito',sans-serif;min-height:60px;transition:border-color .15s}
+.chap .n{grid-area:n;font-weight:800;color:#fff;background:var(--sage);border-radius:99px;width:1.9em;height:1.9em;
+  display:grid;place-items:center;font-size:.95em}
+.chap .t{grid-area:t;font-weight:800;color:var(--ink);font-size:.95rem;line-height:1.25}
+.chap .m{grid-area:m;font-size:.78rem;color:var(--sub);font-weight:700;display:flex;gap:.45em;align-items:center;flex-wrap:wrap;margin-top:.1em}
+.chap.on{border-color:var(--sage-deep);background:var(--sage-soft)}
+.chap.on .n{background:var(--sage-deep)}
+.badge{font-size:.7rem;font-weight:800;border-radius:99px;padding:.12em .6em;letter-spacing:.03em}
+.badge.l{background:var(--sage-soft);color:var(--sage-deep)}
+.badge.n{background:var(--gold-soft);color:var(--gold)}
+.badge.h{background:var(--terra-soft);color:var(--terra-deep)}
+.legend{display:flex;gap:.9em;flex-wrap:wrap;margin-top:.7em;font-size:.8rem;font-weight:700;color:var(--sub)}
+.legend span{display:inline-flex;gap:.4em;align-items:center}
+/* the route */
+.route{margin-top:1.2em;border-top:1.5px dashed var(--line);padding-top:.9em}
+.route .rt{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-bottom:.3em}
+.rrow{display:flex;gap:.7em;align-items:center;padding:.28em 0;font-weight:700;font-size:.97rem;line-height:1.4}
+.pbox{flex-shrink:0;width:1.7em;height:1.7em;border-radius:9px;border:2.5px solid var(--sage-deep);
+  display:grid;place-items:center;font-size:1.05em;color:transparent;background:var(--card)}
+.rrow.done .pbox{background:var(--sage);border-color:var(--sage);color:#fff}
+.rrow.done span:last-child{color:var(--sub)}
+/* the mini player that rides at the bottom of the phone screen */
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1.5px solid var(--line);
+  box-shadow:0 -4px 14px rgba(0,0,0,.08);padding:.5em .9em;display:flex;align-items:center;gap:.7em}
+.mini.hidden{display:none}
+.mini .mp{width:44px;height:44px;border-radius:99px;border:none;background:var(--sage);color:#fff;font-size:1.1rem;cursor:pointer;flex-shrink:0}
+.mini .mt{flex:1;min-width:0;font-weight:800;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.mini .mt small{display:block;color:var(--sub);font-weight:700;font-size:.78rem}
+.mini .bar{position:absolute;left:0;top:-3px;height:3px;background:var(--sage);width:0}
+body.hasmini{padding-bottom:74px}
+
+/* a stop */
+.hear{display:inline-flex;align-items:center;gap:.4em;border:1.5px solid var(--sage);background:var(--sage-soft);color:var(--sage-deep);
+  border-radius:99px;padding:.5em 1.1em;font-family:'Nunito',sans-serif;font-weight:800;font-size:.98rem;min-height:44px;cursor:pointer}
+.hear:hover{background:var(--sage);color:#fff}
+.words{margin:.9em 0;padding:.7em .95em;background:var(--paper);border-radius:14px;border:1.5px dashed var(--line)}
+.words .wh{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-bottom:.2em}
+.wrow{display:flex;gap:.6em;flex-wrap:wrap;padding:.18em 0;font-size:.97rem;line-height:1.5}
+.wrow b{color:var(--sage-deep)}
+.q{margin:.8em 0;padding-bottom:.6em;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:none}
+.q>.ask,.tf>.ask{font-size:clamp(1rem,2vw,1.12rem);line-height:1.6;font-weight:600}
+.q>.ask b,.tf>.ask b{color:var(--sage-deep)}
+.opts{display:flex;gap:.5em;flex-wrap:wrap;margin:.45em 0 .15em}
+.opt{border:1.5px solid var(--gold);background:var(--gold-soft);color:var(--gold);
+  border-radius:14px;padding:.55em 1em;font-family:'Nunito',sans-serif;font-weight:800;font-size:.98rem;cursor:pointer;
+  transition:all .15s;user-select:none;min-height:44px;text-align:left}
+.opt.picked{background:var(--gold);color:#fff;border-color:var(--gold)}
+.opt.right{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+.opt.wrongpick{background:var(--terra-deep);border-color:var(--terra-deep);color:#fff;text-decoration:line-through}
+.truth{display:none;margin:.2em 0 .1em 1.2em}
+.truth.show{display:block}
+.truth .tl{font-weight:800;color:var(--terra-deep);font-size:.92rem}
+/* put in order — TAP, never drag */
+.ev{display:flex;gap:.7em;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--paper);
+  border-radius:14px;padding:.6em .8em;margin:.45em 0;font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;color:var(--ink);
+  cursor:pointer;min-height:54px;line-height:1.45}
+.ev .num{flex-shrink:0;width:1.9em;height:1.9em;border-radius:99px;border:2.5px solid var(--sage-deep);
+  display:grid;place-items:center;color:transparent;font-weight:800;background:var(--card)}
+.ev.picked{border-color:var(--sage);background:var(--sage-soft)}
+.ev.picked .num{background:var(--sage);border-color:var(--sage);color:#fff}
+.ev.right .num{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+.ev.wrong .num{background:var(--terra-deep);border-color:var(--terra-deep);color:#fff}
+.ev .fix{margin-left:auto;color:var(--terra-deep);font-weight:800;white-space:nowrap;font-size:.92rem}
+/* typing */
+.typerow{display:flex;gap:.7em;align-items:baseline;flex-wrap:wrap;margin:.7em 0;font-size:clamp(1rem,2vw,1.12rem);line-height:1.6;font-weight:600}
+.typerow input{border:none;border-bottom:2px solid var(--sage);background:var(--sage-soft);border-radius:6px 6px 0 0;
+  padding:.25em .6em;font-family:'Nunito',sans-serif;font-weight:800;font-size:1.05em;color:var(--ink);min-width:9ch;text-align:center;min-height:40px}
+.typerow input:focus{outline:none;border-bottom-color:var(--sage-deep)}
+.typerow input.right{border-bottom-color:var(--sage-deep);color:var(--sage-deep)}
+.typerow input.wrong{border-bottom-color:var(--terra-deep);background:var(--terra-soft);color:var(--terra-deep)}
+/* pick three */
+.pick3{display:flex;flex-direction:column;gap:.5em;margin:.6em 0}
+.pick3 .opt{border-radius:14px;text-align:left;line-height:1.45}
+/* speaking + opinion */
+.speak{margin-top:1em;padding:.9em 1em;border-radius:14px;background:var(--gold-soft);border:1.5px solid var(--gold)}
+.speak h3{font-family:'Lora',Georgia,serif;font-weight:700;font-size:1.12rem;margin-bottom:.3em}
+.speak p{font-size:.98rem;line-height:1.6;font-weight:600}
+.tickrow{display:flex;gap:.6em;align-items:flex-start;margin-top:.7em;font-weight:800;font-size:.97rem;line-height:1.45;cursor:pointer}
+.tickrow input{width:1.5em;height:1.5em;accent-color:var(--sage-deep);flex-shrink:0;margin-top:.05em}
+.opq{display:flex;flex-direction:column;gap:.45em;margin:.5em 0}
+.opq label{display:flex;gap:.6em;align-items:flex-start;font-size:.98rem;line-height:1.5;font-weight:700;padding:.55em .7em;
+  border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:var(--paper)}
+.opq label:has(input:checked){border-color:var(--sage);background:var(--sage-soft)}
+.opq input{width:1.4em;height:1.4em;accent-color:var(--sage-deep);flex-shrink:0;margin-top:.15em}
+textarea.op{width:100%;min-height:9em;border:2px solid var(--line);border-radius:12px;padding:.6em .7em;resize:vertical;outline:none;
+  background:var(--paper);font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;color:var(--ink);margin-top:.4em}
+textarea.op:focus{border-color:var(--sage)}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Masha K. · English · Listening</p>
+  <h1>Nelson — the <em>whole story</em></h1>
+  <div class="rule"></div>
+  <p class="lead">The story you started in the lesson — now all of it: <strong>sixteen chapters, 24 minutes</strong>. Six chapters you already know; the other ten are new — two of them only half. Listen chapter by chapter, and after some of them comes a short stop: a question to tap, to type, to say out loud — or to think about. <strong>Everything here works with a tap. There is nothing to drag.</strong></p>
+
+  <!-- THE NAME -->
+  <div class="card">
+    <div class="no">First · once</div>
+    <div class="name-row">
+      <label for="name-box">Your name — every result goes to Elena with it.</label>
+      <input id="name-box" autocomplete="off" spellcheck="false" placeholder="your name">
+    </div>
+  </div>
+
+  <!-- THE PLAYER -->
+  <div class="card" id="player">
+    <div class="no">🎧 The whole episode · 16 chapters · 24 minutes</div>
+    <h2>Listen to the story</h2>
+    <p class="hint">Tap any chapter to play it — the next one starts by itself. You can stop any time and come back tomorrow.</p>
+    <audio id="au" controls preload="none"></audio>
+    <div class="btnrow">
+      <button class="act" id="playall">▶ Play from chapter 1</button>
+      <button class="act ghost" id="stopall">■ Stop</button>
+    </div>
+    <div class="chaps" id="chaps"></div>
+    <div class="legend"><span><span class="badge l">✔ lesson</span> you heard it with Elena</span><span><span class="badge n">new</span></span><span><span class="badge h">half new</span> you heard half of it</span></div>
+    <div class="route" id="route"></div>
+  </div>
+
+  <!-- STOP 1 -->
+  <div class="card" id="stop-1">
+    <div class="no">Stop 1 of 7 · after chapter 4</div>
+    <h2>Who’s who?</h2>
+    <button class="hear" data-a="2" data-b="3">▶ Listen: chapters 3–4 · Fanny, war — and Naples</button>
+    <div class="words"><div class="wh">📖 Words you will meet</div>
+      <div class="wrow"><b>a widow</b><span>— a woman whose husband has died</span></div>
+      <div class="wrow"><b>an ambassador</b><span>— a country’s representative, living in another country</span></div>
+      <div class="wrow"><b>your superiors</b><span>— the people who are above you at work</span></div>
+    </div>
+    <p class="task">Tap the right answer for each line.</p>
+    <div id="t1"></div>
+    <div class="btnrow"><button class="act" id="check1">✅ Check · send to Elena</button><span class="score" id="score1"></span><span class="sent" id="sent1"></span></div>
+  </div>
+
+  <!-- STOP 2 -->
+  <div class="card" id="stop-2">
+    <div class="no">Stop 2 of 7 · after chapter 8</div>
+    <h2>The Nile — in order</h2>
+    <button class="hear" data-a="7" data-b="7">▶ Listen: chapter 8 · The Nile</button>
+    <div class="words"><div class="wh">📖 Words you will meet</div>
+      <div class="wrow"><b>to slip out</b><span>— to leave quietly or secretly</span></div>
+      <div class="wrow"><b>anchored</b><span>— held in one place by an anchor</span></div>
+      <div class="wrow"><b>to chase shadows</b><span>— to spend a long time looking for something that cannot be found</span></div>
+    </div>
+    <p class="task">Tap the sentences one by one, in the order they happen in the story. Your first tap gets number 1.</p>
+    <div id="t2"></div>
+    <div class="btnrow"><button class="act" id="check2">✅ Check · send to Elena</button><button class="act ghost" id="ord-again">↺ Start again</button><span class="score" id="score2"></span><span class="sent" id="sent2"></span></div>
+  </div>
+
+  <!-- STOP 3 -->
+  <div class="card" id="stop-3">
+    <div class="no">Stop 3 of 7 · after chapter 9</div>
+    <h2>True or false?</h2>
+    <button class="hear" data-a="8" data-b="8">▶ Listen: chapter 9 · A star — and annoyed</button>
+    <div class="words"><div class="wh">📖 Words you will meet</div>
+      <div class="wrow"><b>a baron</b><span>— one of the lowest ranks of the nobility</span></div>
+      <div class="wrow"><b>prize money</b><span>— the money a sailor received from captured enemy ships</span></div>
+      <div class="wrow"><b>utterly</b><span>— completely</span></div>
+    </div>
+    <p class="task">Read each sentence. True or false? <strong>If it is false, the page asks you for the truth.</strong></p>
+    <div id="t3"></div>
+    <div class="btnrow"><button class="act" id="check3">✅ Check · send to Elena</button><span class="score" id="score3"></span><span class="sent" id="sent3"></span></div>
+  </div>
+
+  <!-- STOP 4 -->
+  <div class="card" id="stop-4">
+    <div class="no">Stop 4 of 7 · after chapter 11</div>
+    <h2>Catch the details</h2>
+    <button class="hear" data-a="9" data-b="10">▶ Listen: chapters 10–11 · Emma, Horatia</button>
+    <div class="words"><div class="wh">📖 Words you will meet</div>
+      <div class="wrow"><b>a quayside</b><span>— the area next to the water where ships stop</span></div>
+      <div class="wrow"><b>a scandal</b><span>— an event that shocks people, because it is seen as wrong</span></div>
+      <div class="wrow"><b>the establishment</b><span>— the most powerful people in a country</span></div>
+    </div>
+    <p class="task">Four short answers — the years, the number and the name. Type them in.</p>
+    <div id="t4"></div>
+    <div class="btnrow"><button class="act" id="check4">✅ Check · send to Elena</button><span class="score" id="score4"></span><span class="sent" id="sent4"></span></div>
+    <div class="speak">
+      <h3>🎙 Your turn to speak — you are Emma</h3>
+      <p>It is September 1798. Nelson’s ships are sailing into the bay, and you have organised a hero’s welcome. Meet him: <strong>three or four sentences, out loud.</strong> Record them as a voice message and send it to Elena.</p>
+      <label class="tickrow"><input type="checkbox" id="tick1"> I have sent my voice message to Elena</label>
+    </div>
+  </div>
+
+  <!-- STOP 5 -->
+  <div class="card" id="stop-5">
+    <div class="no">Stop 5 of 7 · after chapter 15</div>
+    <h2>Nelson’s plan</h2>
+    <button class="hear" data-a="14" data-b="14">▶ Listen: chapter 15 · Nelson’s plan</button>
+    <div class="words"><div class="wh">📖 Words you will meet</div>
+      <div class="wrow"><b>a column</b><span>— a long line of ships, one behind the other</span></div>
+      <div class="wrow"><b>to surrender</b><span>— to stop fighting and accept that you have lost</span></div>
+      <div class="wrow"><b>to have the upper hand</b><span>— to have an advantage over the other side</span></div>
+    </div>
+    <p class="task">His ships would sail straight at the enemy, not in a traditional line. <strong>Tap the THREE sentences that are true about his plan.</strong></p>
+    <div class="pick3" id="t5"></div>
+    <div class="typerow"><span>In how many columns would his ships sail?</span><input id="cols" autocomplete="off" inputmode="numeric" size="5"> <span class="fb" data-f="cols"></span></div>
+    <div class="btnrow"><button class="act" id="check5">✅ Check · send to Elena</button><span class="score" id="score5"></span><span class="sent" id="sent5"></span></div>
+  </div>
+
+  <!-- STOP 6 -->
+  <div class="card" id="stop-6">
+    <div class="no">Stop 6 of 7 · the words from all the new chapters</div>
+    <h2>Word check</h2>
+    <p class="task">You met all of these on the way. Tap the right meaning.</p>
+    <div id="t6"></div>
+    <div class="btnrow"><button class="act" id="check6">✅ Check · send to Elena</button><span class="score" id="score6"></span><span class="sent" id="sent6"></span></div>
+  </div>
+
+  <!-- STOP 7 -->
+  <div class="card" id="stop-7">
+    <div class="no">Stop 7 of 7 · the last chapter, and the whole story</div>
+    <h2>Your minute — and your opinion</h2>
+    <div class="speak">
+      <h3>🎙 Your minute</h3>
+      <p>Retell the end of the story — from the first shot to the column in London — <strong>in one minute, in your own words.</strong> Record it and send the voice message to Elena.</p>
+      <label class="tickrow"><input type="checkbox" id="tick2"> I have sent my one-minute voice message to Elena</label>
+    </div>
+    <p class="task" style="margin-top:1em"><strong>Your opinion.</strong> Choose ONE question and write three or four sentences. It goes to Elena with your results.</p>
+    <div class="opq" id="opq"></div>
+    <textarea class="op" id="opinion" placeholder="I think…" autocomplete="off"></textarea>
+    <p class="hint" style="margin-top:.3em"><b>vain</b> — too proud of yourself</p>
+    <div class="btnrow"><button class="act" id="send7">📤 Send to Elena</button><span class="score" id="score7"></span><span class="sent" id="sent7"></span></div>
+  </div>
+
+  <p class="hint backline" style="text-align:center">← <a href="hw.html">back to my homework</a></p>
+  <span class="stamp" style="text-align:center">build 07.12 · v1 · the whole episode in 16 chapters · seven stops · English Learning for Curious Minds, episode 641</span>
+</main>
+
+<footer style="color:var(--sub);font-size:.78rem;font-weight:600;margin-top:4vh;text-align:center">Masha K. · English · Nelson — the whole story</footer>
+
+<div id="mini" class="mini hidden">
+  <div class="bar" id="mbar"></div>
+  <button class="mp" id="mplay" aria-label="play or pause">▶</button>
+  <div class="mt" id="mtitle"><small>Nelson — the whole story</small><span></span></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ELENA: the results fly to HER OWN form «Mashulik» (wired 05.10) */
+var FORM_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSes5aESy1eVaZIKQljbhK1XKlpXhqmpmN3hprsv7o1tGEeZiA/formResponse";
+var FORM_ENTRY="entry.1570749775";
+var PAGE="Nelson — the whole story";
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function norm(s){return (s||"").toString().trim().toLowerCase().replace(/\s+/g," ").replace(/[.!?]+$/,"");}
+function stamp(){return new Date().toLocaleString();}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return "";}
+
+/* ---------- the name (the same one the question machine asks for) ---------- */
+var nameBox=$("name-box");
+nameBox.value=ls("mashak-qm-name")||"";
+nameBox.addEventListener("input",function(){ls("mashak-qm-name",nameBox.value.trim());});
+function name(){return (ls("mashak-qm-name")||"").trim();}
+function askName(){nameBox.style.borderColor="var(--terra-deep)";nameBox.placeholder="write your name first";
+  nameBox.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){nameBox.focus();},450);}
+
+/* ---------- reports ---------- */
+function sendViaForm(txt){
+  if(!FORM_ACTION)return;
+  var frame=document.createElement("iframe");
+  frame.name="ns-post-"+Date.now();
+  frame.style.cssText="position:absolute;width:0;height:0;border:0;left:-999px";
+  document.body.appendChild(frame);
+  var f=document.createElement("form");
+  f.method="POST";f.action=FORM_ACTION;f.target=frame.name;
+  var inp=document.createElement("input");
+  inp.type="hidden";inp.name=FORM_ENTRY;inp.value=txt;
+  f.appendChild(inp);document.body.appendChild(f);
+  try{f.submit();}catch(e){}
+  setTimeout(function(){document.body.removeChild(f);document.body.removeChild(frame);},4000);}
+function flushQueue(){
+  var q=[];try{q=JSON.parse(localStorage.getItem("mashak-ns-queue")||"[]");}catch(e){}
+  if(!q.length||!FORM_ACTION)return;
+  try{sendViaForm(q[0]);q.shift();localStorage.setItem("mashak-ns-queue",JSON.stringify(q));}catch(e){}}
+function queue(txt){
+  var q=[];try{q=JSON.parse(localStorage.getItem("mashak-ns-queue")||"[]");}catch(e){}
+  q.push(txt);if(q.length>12)q=q.slice(-12);
+  try{localStorage.setItem("mashak-ns-queue",JSON.stringify(q));}catch(e){}}
+function report(stop,label,body){
+  var lines=["MASHA K. · HW · "+PAGE+" · "+label+" · "+stamp(),"Name: "+(name()||"—")].concat(body);
+  var txt=lines.join("\n");
+  queue(txt);flushQueue();
+  $("sent"+stop).textContent="sent to Elena ✅";
+  return txt;}
+function scoreLine(ok,total){return ok+" of "+total+" right"+(ok===total?" — beautiful! 🌟":"");}
+
+/* ---------- the route: seven stops that tick themselves ---------- */
+var ROUTE=["Who’s who?","The Nile — in order","True or false","Catch the details","Nelson’s plan","Word check","Your minute + your opinion"];
+function doneList(){try{return JSON.parse(localStorage.getItem("mashak-ns-done")||"{}");}catch(e){return {};}}
+function markDone(i){var d=doneList();d[i]=true;try{localStorage.setItem("mashak-ns-done",JSON.stringify(d));}catch(e){}paintRoute();}
+function paintRoute(){var d=doneList(),r=$("route");r.innerHTML="";r.appendChild(el("div","rt","Your route · it ticks itself"));
+  ROUTE.forEach(function(t,i){var row=el("div","rrow"+(d[i+1]?" done":""));row.appendChild(el("span","pbox","✓"));row.appendChild(el("span",null,(i+1)+". "+t));r.appendChild(row);});}
+paintRoute();
+
+/* ---------- the player: one episode, sixteen chapters ---------- */
+var CH=[
+ ["The small boy","1:57","l"],
+ ["Fearless","1:25","l"],
+ ["Fanny","1:23","n"],
+ ["War and Naples","1:26","n"],
+ ["The eye","0:38","l"],
+ ["St Vincent","1:32","l"],
+ ["The arm","1:02","l"],
+ ["The Nile","1:50","n"],
+ ["A star","1:32","n"],
+ ["Emma","1:46","n"],
+ ["Horatia","0:38","n"],
+ ["Copenhagen","0:48","n"],
+ ["The numbers","1:38","h"],
+ ["The signal","0:42","h"],
+ ["The plan","3:15","n"],
+ ["The death","2:24","l"]];
+var BADGE={l:"✔ lesson",n:"new",h:"half new"};
+var A=$("au"),cur=-1,upto=15;
+function src(i){return "media/ns-"+(i<9?"0":"")+(i+1)+".mp3";}
+function play(i,last){
+  cur=i;upto=(last===undefined?15:last);
+  A.src=src(i);
+  A.play().catch(function(){});
+  paint();}
+function paint(){
+  var chips=$("chaps").children;
+  for(var i=0;i<chips.length;i++)chips[i].classList.toggle("on",i===cur);
+  var mini=$("mini");
+  if(cur<0){mini.classList.add("hidden");document.body.classList.remove("hasmini");return;}
+  mini.classList.remove("hidden");document.body.classList.add("hasmini");
+  $("mplay").textContent=A.paused?"▶":"⏸";
+  $("mtitle").lastChild.textContent=(cur+1)+" · "+CH[cur][0];}
+CH.forEach(function(c,i){
+  var b=el("button","chap");b.type="button";
+  b.appendChild(el("span","n",String(i+1)));b.appendChild(el("span","t",c[0]));
+  var m=el("span","m");m.appendChild(el("span",null,c[1]));m.appendChild(el("span","badge "+c[2],BADGE[c[2]]));b.appendChild(m);
+  b.addEventListener("click",function(){play(i);});
+  $("chaps").appendChild(b);});
+A.addEventListener("ended",function(){if(cur<upto)play(cur+1,upto);else paint();});
+A.addEventListener("playing",paint);A.addEventListener("pause",paint);
+A.addEventListener("timeupdate",function(){var d=A.duration||0;$("mbar").style.width=(d?A.currentTime/d*100:0)+"%";});
+$("playall").addEventListener("click",function(){play(0);});
+$("stopall").addEventListener("click",function(){A.pause();});
+$("mplay").addEventListener("click",function(){if(cur<0){play(0);return;}if(A.paused)A.play().catch(function(){});else A.pause();});
+$("mtitle").addEventListener("click",function(){$("player").scrollIntoView({behavior:"smooth",block:"start"});});
+Array.prototype.forEach.call(document.querySelectorAll(".hear"),function(h){
+  h.addEventListener("click",function(){play(+h.getAttribute("data-a"),+h.getAttribute("data-b"));});});
+
+/* ---------- tap-and-choose (stops 1 and 6) ---------- */
+function choose(host,items){
+  var pick={};
+  items.forEach(function(it,ix){
+    var q=el("div","q");q.appendChild(el("p","ask",it.ask));
+    var row=el("div","opts");
+    it.opts.forEach(function(o){
+      var b=el("button","opt",o[0]);b.type="button";b.setAttribute("data-ok",o[1]?"1":"0");
+      b.addEventListener("click",function(){pick[ix]=b;
+        Array.prototype.forEach.call(row.children,function(x){x.classList.remove("picked","right","wrongpick");});
+        b.classList.add("picked");fb.className="fb";fb.textContent="";});
+      row.appendChild(b);});
+    q.appendChild(row);var fb=el("span","fb");q.appendChild(fb);host.appendChild(q);});
+  return {
+    count:function(){return Object.keys(pick).length;},
+    grade:function(){
+      var ok=0,answered=0,misses=[];
+      items.forEach(function(it,ix){
+        var q=host.children[ix],row=q.children[1],fb=q.children[2],c=pick[ix],btns=row.children;
+        fb.className="fb";fb.textContent="";
+        Array.prototype.forEach.call(btns,function(x){x.classList.remove("right","wrongpick");});
+        var right=null;
+        Array.prototype.forEach.call(btns,function(x){if(x.getAttribute("data-ok")==="1")right=x;});
+        if(!c){right.classList.add("right");fb.className="fb bad";fb.textContent="→ "+it.key;
+          misses.push("  · "+it.s+" — her: — · key: "+it.key);return;}
+        answered++;
+        if(c===right){ok++;c.classList.add("right");fb.className="fb good";fb.textContent="✓";}
+        else{c.classList.add("wrongpick");right.classList.add("right");fb.className="fb bad";fb.textContent="✗ → "+it.key;
+          misses.push("  · "+it.s+" — her: "+c.textContent+" · key: "+it.key);}});
+      return {ok:ok,total:items.length,answered:answered,misses:misses};}};}
+
+function checkChoose(stop,label,engine){
+  if(!name()){askName();return;}
+  var g=engine.grade();
+  if(!g.answered){$("score"+stop).textContent="tap your answers first 💛";return;}
+  var body=["Score: "+g.ok+" / "+g.total];
+  if(g.misses.length){body.push("Missed ("+g.misses.length+"):");body=body.concat(g.misses);}
+  report(stop,label,body);
+  $("score"+stop).textContent=scoreLine(g.ok,g.total);
+  markDone(stop);}
+
+var T1=choose($("t1"),[
+ {s:"the warship",key:"the Agamemnon",
+  ask:"1 — Nelson’s first ship of the war: a sixty-four-gun warship called…",
+  opts:[["HMS Victory",false],["the Agamemnon",true],["L’Orient",false]]},
+ {s:"the young widow from Nevis",key:"Fanny",
+  ask:"2 — A young widow he met on the island of Nevis — gentle, sensible, and quickly devoted to him:",
+  opts:[["Fanny",true],["Emma",false],["Horatia",false]]},
+ {s:"the ambassador in Naples",key:"Sir William Hamilton",
+  ask:"3 — The British ambassador in Naples — an old and cultured man whom Nelson greatly admired:",
+  opts:[["Captain Hardy",false],["King William the Fourth",false],["Sir William Hamilton",true]]},
+ {s:"the ambassador’s wife",key:"Lady Hamilton",
+  ask:"4 — The ambassador’s wife — a dazzlingly beautiful young woman:",
+  opts:[["Lady Hamilton",true],["the Queen of Naples",false],["Fanny",false]]},
+ {s:"the letters",key:"his superiors",
+  ask:"5 — In the years of peace Nelson was sent home on half pay. He wrote letters begging ___ for a ship.",
+  opts:[["his uncle",false],["his superiors",true],["his father",false]]}]);
+$("check1").addEventListener("click",function(){checkChoose(1,"Stop 1 · Who’s who",T1);});
+
+var T6=choose($("t6"),[
+ {s:"a widow",key:"a woman whose husband has died",ask:"1 — a widow",
+  opts:[["a woman whose husband has died",true],["a woman who has never married",false],["a sailor’s wife",false]]},
+ {s:"prize money",key:"money from captured enemy ships",ask:"2 — prize money",
+  opts:[["money the king paid him every year",false],["money a sailor received from captured enemy ships",true],["money paid to the enemy to stop a war",false]]},
+ {s:"to chase shadows",key:"to look for something that cannot be found",ask:"3 — to chase shadows",
+  opts:[["to run after somebody in the dark",false],["to spend a long time looking for something that cannot be found",true],["to follow a ship at a distance",false]]},
+ {s:"a scandal",key:"an event that shocks people",ask:"4 — a scandal",
+  opts:[["a public celebration",false],["an event that shocks people, because it is seen as wrong",true],["a secret that nobody knows",false]]},
+ {s:"to have the upper hand",key:"to have an advantage",ask:"5 — to have the upper hand",
+  opts:[["to hold a weapon",false],["to ask for help",false],["to have an advantage over the other side",true]]},
+ {s:"to surrender",key:"to stop fighting and accept defeat",ask:"6 — to surrender",
+  opts:[["to stop fighting and accept that you have lost",true],["to attack suddenly",false],["to leave a battle to get more ammunition",false]]}]);
+$("check6").addEventListener("click",function(){checkChoose(6,"Stop 6 · Word check",T6);});
+
+/* ---------- stop 2 · TAP IN ORDER (never drag) ---------- */
+var EV=[
+ {o:4,t:"Some British ships sailed between the French ships and the shore."},
+ {o:1,t:"A huge French fleet slipped out of Toulon, carrying Napoleon’s army."},
+ {o:5,t:"The French flagship, L’Orient, caught fire and exploded."},
+ {o:2,t:"For two exhausting months, Nelson chased shadows."},
+ {o:6,t:"By morning, the French Mediterranean fleet had ceased to exist."},
+ {o:3,t:"He found the French fleet anchored at the mouth of the river Nile."}];
+var evBtns=[],seq=0;
+EV.forEach(function(ev){
+  var b=el("button","ev");b.type="button";
+  b.appendChild(el("span","num"));b.appendChild(el("span","tx",ev.t));b.appendChild(el("span","fix"));
+  b._n=0;
+  b.addEventListener("click",function(){
+    if(b._n)return;
+    seq++;b._n=seq;b.querySelector(".num").textContent=String(seq);b.classList.add("picked");});
+  $("t2").appendChild(b);evBtns.push(b);});
+$("ord-again").addEventListener("click",function(){
+  seq=0;evBtns.forEach(function(b){b._n=0;b.className="ev";b.querySelector(".num").textContent="";b.querySelector(".fix").textContent="";});
+  $("score2").textContent="";});
+$("check2").addEventListener("click",function(){
+  if(!name()){askName();return;}
+  if(!seq){$("score2").textContent="tap the sentences in order first 💛";return;}
+  var ok=0,misses=[];
+  evBtns.forEach(function(b,i){
+    var o=EV[i].o,fx=b.querySelector(".fix");fx.textContent="";
+    b.classList.remove("right","wrong");
+    if(b._n===o){ok++;b.classList.add("right");}
+    else{b.classList.add("wrong");fx.textContent="→ "+o;
+      misses.push("  · "+EV[i].t.slice(0,44)+"… — her place: "+(b._n||"—")+" · true place: "+o);}});
+  var body=["Score: "+ok+" / 6"];
+  if(misses.length){body.push("Out of place ("+misses.length+"):");body=body.concat(misses);}
+  report(2,"Stop 2 · The Nile in order",body);
+  $("score2").textContent=scoreLine(ok,6);
+  markDone(2);});
+
+/* ---------- stop 3 · TRUE OR FALSE — and the truth ---------- */
+var TF=[
+ {s:"the Sultan’s diamond",truth:true,ask:"1 — The Sultan of the Ottoman Empire sent him a diamond ornament for his hat."},
+ {s:"the baron",truth:false,key:"He was annoyed — a baron was the lowest rank, and he felt he deserved better.",
+  ask:"2 — Nelson was thrilled when Britain made him a baron.",
+  fixes:[["He was annoyed — a baron was the lowest rank of the aristocracy, and he felt he deserved better.",true],
+         ["He was annoyed — he did not want any title at all.",false]]},
+ {s:"the hunger for praise",truth:true,ask:"3 — He had an almost childlike hunger for praise, for medals, for recognition."},
+ {s:"the family fortune",truth:false,key:"No great family fortune — only his pay and his prize money.",
+  ask:"4 — Nelson came from a rich and famous family.",
+  fixes:[["He had no great family fortune — everything he had came from his pay and his prize money.",true],
+         ["His family was rich, but he refused to use its money.",false]]},
+ {s:"after the battle",truth:false,key:"Wounded in the head, his ships battered, utterly exhausted.",
+  ask:"5 — After the battle of the Nile he felt fine, and was ready to fight again the next day.",
+  fixes:[["He was sad, because nobody in Britain had heard of his victory.",false],
+         ["He had been wounded in the head, his ships were battered, and he was utterly exhausted.",true]]}];
+var tfState=[];
+TF.forEach(function(it,ix){
+  var st={mark:null,fix:null};tfState.push(st);
+  var q=el("div","q tf");
+  q.appendChild(el("p","ask",it.ask));
+  var fb=el("span","fb");
+  var row=el("div","opts");
+  [true,false].forEach(function(val){
+    var b=el("button","opt",val?"True":"False");b.type="button";
+    b.addEventListener("click",function(){
+      st.mark=val;
+      Array.prototype.forEach.call(row.children,function(x){x.classList.remove("picked","right","wrongpick");});
+      b.classList.add("picked");fb.className="fb";fb.textContent="";
+      if(tr)tr.classList.toggle("show",val===false);});
+    row.appendChild(b);});
+  q.appendChild(row);
+  var tr=null,frow=null,ffb=null;
+  if(it.fixes){
+    tr=el("div","truth");
+    tr.appendChild(el("div","tl","So what is the truth?"));
+    frow=el("div","opts");
+    it.fixes.forEach(function(f){
+      var b=el("button","opt",f[0]);b.type="button";b.setAttribute("data-ok",f[1]?"1":"0");
+      b.addEventListener("click",function(){st.fix=b;
+        Array.prototype.forEach.call(frow.children,function(x){x.classList.remove("picked","right","wrongpick");});
+        b.classList.add("picked");ffb.className="fb";ffb.textContent="";});
+      frow.appendChild(b);});
+    tr.appendChild(frow);ffb=el("span","fb");tr.appendChild(ffb);
+    q.appendChild(tr);}
+  q.appendChild(fb);
+  $("t3").appendChild(q);});
+$("check3").addEventListener("click",function(){
+  if(!name()){askName();return;}
+  var ok=0,total=TF.length,answered=0,misses=[];
+  TF.forEach(function(it,ix){
+    var st=tfState[ix],q=$("t3").children[ix],row=q.children[1],fb=q.lastChild;
+    fb.className="fb";fb.textContent="";
+    Array.prototype.forEach.call(row.children,function(x){x.classList.remove("right","wrongpick");});
+    var tBtn=row.children[0],fBtn=row.children[1],right=it.truth?tBtn:fBtn;
+    if(st.mark===null){
+      right.classList.add("right");fb.className="fb bad";fb.textContent="→ "+(it.truth?"True":"False");
+      misses.push("  · "+(ix+1)+" "+it.s+" — her: — · key: "+(it.truth?"true":"false"));}
+    else{
+      answered++;
+      var picked=st.mark?tBtn:fBtn;
+      if(st.mark===it.truth){ok++;picked.classList.add("right");fb.className="fb good";fb.textContent="✓";}
+      else{picked.classList.add("wrongpick");right.classList.add("right");fb.className="fb bad";
+        fb.textContent="✗ — it’s "+(it.truth?"true":"false");
+        misses.push("  · "+(ix+1)+" "+it.s+" — her: "+(st.mark?"true":"false")+" · key: "+(it.truth?"true":"false"));}}
+    if(it.fixes){
+      total++;
+      var tr=q.children[2],frow=tr.children[1],ffb=tr.children[2];
+      tr.classList.add("show");
+      ffb.className="fb";ffb.textContent="";
+      Array.prototype.forEach.call(frow.children,function(x){x.classList.remove("right","wrongpick");});
+      var fright=null;
+      Array.prototype.forEach.call(frow.children,function(x){if(x.getAttribute("data-ok")==="1")fright=x;});
+      if(!st.fix){fright.classList.add("right");ffb.className="fb bad";ffb.textContent="→ the truth is in green";
+        misses.push("    the truth — her: — · key: "+it.key);}
+      else if(st.fix===fright){ok++;fright.classList.add("right");ffb.className="fb good";ffb.textContent="✓";}
+      else{st.fix.classList.add("wrongpick");fright.classList.add("right");ffb.className="fb bad";ffb.textContent="✗ — the truth is in green";
+        misses.push("    the truth — her: "+st.fix.textContent+" · key: "+it.key);}}});
+  if(!answered){$("score3").textContent="tap True or False first 💛";return;}
+  var body=["Score: "+ok+" / "+total];
+  if(misses.length){body.push("Missed ("+misses.length+"):");body=body.concat(misses);}
+  report(3,"Stop 3 · True or false",body);
+  $("score3").textContent=scoreLine(ok,total);
+  markDone(3);});
+
+/* ---------- stop 4 · TYPE THE DETAILS ---------- */
+var D=[
+ {s:"the year he sailed into the Bay of Naples",ask:"1 — In September of which year did Nelson sail into the Bay of Naples?",keys:["1798"],key:"1798",size:6},
+ {s:"the years between the two meetings",ask:"2 — Emma was waiting for him on the quayside. How many years earlier had they first met?",keys:["5","five","5 years","five years"],key:"five",size:7},
+ {s:"the year he came home",ask:"3 — In which year did Nelson finally come home to England?",keys:["1800"],key:"1800",size:6},
+ {s:"the child’s name",ask:"4 — The father of Emma’s child was kept a secret, but the child’s name was a clue. What was her name?",keys:["horatia"],key:"Horatia",size:9}];
+D.forEach(function(d,i){
+  var row=el("div","typerow");row.appendChild(el("span",null,d.ask));
+  var inp=document.createElement("input");inp.id="d"+(i+1);inp.autocomplete="off";inp.spellcheck=false;inp.size=d.size;inp.setAttribute("inputmode",i===3?"text":"numeric");
+  row.appendChild(inp);row.appendChild(el("span","fb"));$("t4").appendChild(row);});
+$("check4").addEventListener("click",function(){
+  if(!name()){askName();return;}
+  var ok=0,answered=0,misses=[];
+  D.forEach(function(d,i){
+    var inp=$("d"+(i+1)),fb=$("t4").children[i].children[2],v=norm(inp.value);
+    inp.classList.remove("right","wrong");fb.className="fb";fb.textContent="";
+    if(!v){fb.className="fb bad";fb.textContent="→ "+d.key;misses.push("  · "+d.s+" — her: — · key: "+d.key);return;}
+    answered++;
+    if(d.keys.indexOf(v)>-1){ok++;inp.classList.add("right");fb.className="fb good";fb.textContent="✓";}
+    else{inp.classList.add("wrong");fb.className="fb bad";fb.textContent="✗ → "+d.key;misses.push("  · "+d.s+" — her: "+inp.value.trim()+" · key: "+d.key);}});
+  if(!answered){$("score4").textContent="type your answers first 💛";return;}
+  var body=["Score: "+ok+" / 4"];
+  if(misses.length){body.push("Missed ("+misses.length+"):");body=body.concat(misses);}
+  body.push("Voice message (you are Emma): "+($("tick1").checked?"sent ✓":"not yet"));
+  report(4,"Stop 4 · Catch the details",body);
+  $("score4").textContent=scoreLine(ok,4);
+  markDone(4);});
+
+/* ---------- stop 5 · PICK THE THREE ---------- */
+var P3=[
+ ["It would cut the Franco-Spanish fleet in half, so the British could focus their attack.",true],
+ ["The British ships would stay in a safe, traditional line.",false],
+ ["The British could fire at the poorly protected fronts and backs of the enemy ships.",true],
+ ["It would create chaos — and in chaos, the better-trained British sailors had the upper hand.",true],
+ ["The enemy would surrender before the fighting started.",false],
+ ["The French and Spanish ships would be able to sail away to Cadiz.",false]];
+var p3pick={},p3btns=[];
+P3.forEach(function(o,i){
+  var b=el("button","opt",o[0]);b.type="button";b.setAttribute("data-ok",o[1]?"1":"0");
+  b.addEventListener("click",function(){
+    if(!p3pick[i]&&Object.keys(p3pick).length>=3){$("score5").textContent="only three — tap one of them again to un-tap it";return;}
+    if(p3pick[i]){delete p3pick[i];b.classList.remove("picked");}else{p3pick[i]=b;b.classList.add("picked");}
+    b.classList.remove("right","wrongpick");});
+  $("t5").appendChild(b);p3btns.push(b);});
+$("check5").addEventListener("click",function(){
+  if(!name()){askName();return;}
+  if(!Object.keys(p3pick).length&&!norm($("cols").value)){$("score5").textContent="tap three sentences and type the number first 💛";return;}
+  var ok=0,misses=[];
+  p3btns.forEach(function(b,i){
+    var isOk=b.getAttribute("data-ok")==="1",picked=!!p3pick[i];
+    b.classList.remove("right","wrongpick");
+    if(isOk&&picked){ok++;b.classList.add("right");}
+    else if(isOk&&!picked){b.classList.add("right");misses.push("  · missed: "+P3[i][0]);}
+    else if(!isOk&&picked){b.classList.add("wrongpick");misses.push("  · wrong pick: "+P3[i][0]);}
+    else{ok++;}});
+  var cols=$("cols"),cfb=document.querySelector('.fb[data-f="cols"]'),cv=norm(cols.value);
+  cols.classList.remove("right","wrong");cfb.className="fb";cfb.textContent="";
+  if(!cv){cfb.className="fb bad";cfb.textContent="→ two";misses.push("  · the columns — her: — · key: two");}
+  else if(["2","two"].indexOf(cv)>-1){ok++;cols.classList.add("right");cfb.className="fb good";cfb.textContent="✓";}
+  else{cols.classList.add("wrong");cfb.className="fb bad";cfb.textContent="✗ → two";misses.push("  · the columns — her: "+cols.value.trim()+" · key: two");}
+  var body=["Score: "+ok+" / 7"];
+  if(misses.length){body.push("Missed ("+misses.length+"):");body=body.concat(misses);}
+  report(5,"Stop 5 · Nelson’s plan",body);
+  $("score5").textContent=scoreLine(ok,7);
+  markDone(5);});
+
+/* ---------- the voice-message ticks ---------- */
+function ticks(){try{return JSON.parse(localStorage.getItem("mashak-ns-ticks")||"{}");}catch(e){return {};}}
+[["tick1","emma"],["tick2","minute"]].forEach(function(t){
+  var c=$(t[0]);c.checked=!!ticks()[t[1]];
+  c.addEventListener("change",function(){var k=ticks();k[t[1]]=c.checked;try{localStorage.setItem("mashak-ns-ticks",JSON.stringify(k));}catch(e){}});});
+
+/* ---------- stop 7 · the opinion ---------- */
+var OPQ=[
+ "At Copenhagen, Nelson ignored an order — and won the battle. Is it right to disobey an order when you are sure you are right?",
+ "Nelson stood on deck in his finest uniform, with every medal — and a marksman saw him. Brave, proud — or both?",
+ "He had an almost childlike hunger for praise and medals. Can a hero be vain?",
+ "Hero, gambler — or both? What do you think of Nelson?"];
+OPQ.forEach(function(q,i){
+  var l=document.createElement("label");var r=document.createElement("input");r.type="radio";r.name="opq";r.value=String(i+1);
+  l.appendChild(r);l.appendChild(document.createTextNode(q));$("opq").appendChild(l);});
+$("send7").addEventListener("click",function(){
+  if(!name()){askName();return;}
+  var q=document.querySelector('input[name="opq"]:checked'),txt=$("opinion").value.trim();
+  if(!q){$("score7").textContent="choose one question first 💛";return;}
+  if(txt.length<30){$("score7").textContent="write three or four sentences first 💛";return;}
+  var body=["Question "+q.value+": "+OPQ[+q.value-1],
+    "My opinion: "+txt.replace(/\s*\n+\s*/g," / "),
+    "Voice message (the end of the story, one minute): "+($("tick2").checked?"sent ✓":"not yet")];
+  report(7,"Stop 7 · Your opinion",body);
+  $("score7").textContent="thank you — Elena reads it with your results 🌟";
+  markDone(7);});
+
+/* the load-time flush goes LAST */
+flushQueue();
+})();
+</script>
+</body>
+</html>
