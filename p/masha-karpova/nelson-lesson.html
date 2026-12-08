@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masha K. · Nelson and Lady Hamilton — Part 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F1E3; --ink:#0A1622; --ink-soft:#6B6455; --line:#DCD2BC;
+  --accent:#17344B; --accent-soft:#E8EDF2; --teal:#2E8C86; --goldframe:#C9A24B;
+  --gold:#8a6d1d; --gold-soft:#F6EFDC;
+  --blue:#1D5FBF; --blue-soft:#E8F0FC; --red:#C0392B; --red-soft:#FBEBE8;
+  --green:#1E7D32; --green-soft:#E9F4EA; --yellow:#B8860B; --yellow-soft:#FBF3D9;
+  --purple:#6B3FA0; --purple-soft:#F1EAF8;
+  --radius:14px;
+  --grad:linear-gradient(90deg,#C9A24B,#2E8C86);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);overflow:hidden;background:#EFECE5}
+
+/* ---------- fixed chrome ---------- */
+#bar{position:fixed;top:0;left:0;height:5px;width:0;z-index:100;
+  background:var(--grad);transition:width .45s cubic-bezier(.22,1,.36,1)}
+#nav{position:fixed;right:max(10px,1.6vw);bottom:calc(10px + .8vh);z-index:100;
+  display:flex;gap:8px;align-items:center;background:rgba(25,22,30,.82);
+  backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);
+  border-radius:99px;padding:8px 14px;font-size:clamp(.9rem,1.4vw,1.1rem);color:rgba(255,255,255,.9)}
+#nav button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;
+  width:2.1em;height:2.1em;border-radius:50%;font-size:1em;cursor:pointer;
+  transition:transform .15s ease,opacity .15s ease}
+#nav button:hover:not(:disabled){transform:scale(1.08);border-color:#2BD9E8}
+#nav button:disabled{opacity:.3;cursor:default}
+
+/* ---------- slides (flex-shrink guard) ---------- */
+.slide{position:absolute;inset:0;padding:max(5.5vh,58px) 6vw calc(74px + 2.4vh);
+  display:flex;flex-direction:column;justify-content:flex-start;gap:1.8vh;
+  opacity:0;visibility:hidden;transform:translateX(60px) scale(.985);
+  transition:all .5s cubic-bezier(.22,1,.36,1);overflow:auto;background:var(--paper)}
+.slide>*{flex-shrink:0}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-60px) scale(.985)}
+.slide.active .reveal{animation:rise .6s both}
+.slide.active .reveal:nth-child(2){animation-delay:.07s}
+.slide.active .reveal:nth-child(3){animation-delay:.14s}
+.slide.active .reveal:nth-child(4){animation-delay:.21s}
+.slide.active .reveal:nth-child(5){animation-delay:.28s}
+.slide.active .reveal:nth-child(6){animation-delay:.35s}
+.slide.active .reveal:nth-child(7){animation-delay:.42s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---------- sheet elements ---------- */
+.eyebrow{font-family:'Cinzel',Georgia,serif;font-size:clamp(.78rem,1.3vw,1rem);font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.15;letter-spacing:-.01em}
+h1 em{color:var(--teal);font-style:normal}
+.rule{width:70px;height:4px;border-radius:99px;background:var(--accent)}
+p.lead{font-size:clamp(1.1rem,1.9vw,1.45rem);line-height:1.55;color:#4a463d;max-width:75ch}
+p.lead strong, p.lead b{color:var(--accent)}
+.picframe{border:2px solid #C9A24B;border-radius:12px;padding:5px;background:#fff;box-shadow:0 4px 14px rgba(10,22,34,.1)}
+img.pic{display:block;width:100%;height:auto;border-radius:8px}
+.bank{display:flex;flex-wrap:wrap;gap:.4em;margin:.4em 0 .2em}
+.bank span{border:1.5px solid #C9A24B;background:var(--gold-soft);color:#7A5F16;border-radius:99px;padding:.12em .8em;font-weight:700;font-size:clamp(.85rem,1.5vw,1.05rem)}
+audio{width:min(430px,88%);height:38px;vertical-align:middle}
+.sayb{border:1.5px solid #C9A24B;background:var(--gold-soft);border-radius:99px;width:2em;height:2em;
+  cursor:pointer;font-size:.95em;line-height:1;transition:transform .15s;margin-left:.3em;vertical-align:middle}
+.sayb:hover{transform:scale(1.12);background:#C9A24B;color:#fff}
+.task{font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.55;font-weight:500}
+.task strong{color:var(--accent)}
+.tag{display:inline-block;font-size:clamp(.8rem,1.3vw,1rem);font-weight:800;
+  letter-spacing:.05em;color:var(--ink-soft);border:1.5px solid var(--line);
+  border-radius:99px;padding:.18em .75em;background:#fff;white-space:nowrap}
+.stamp{font-size:clamp(.72rem,1.1vw,.85rem);color:var(--ink-soft);font-weight:600;
+  letter-spacing:.04em}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(.85rem,1.6vw,1.3rem)}
+.card.tint{background:var(--accent-soft);border-color:#d5e2dd}
+.card.gold{background:var(--gold-soft);border-color:#e8dcb8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.7rem,1.6vw,1.2rem)}
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chip{border:1.5px solid var(--line);border-radius:99px;padding:.28em .8em;
+  font-size:clamp(.95rem,1.6vw,1.25rem);font-weight:600;background:#fff;user-select:none}
+.item{display:flex;gap:.7em;align-items:baseline;padding:.45em 0;border-bottom:1px dashed var(--line);
+  font-size:clamp(1.05rem,1.85vw,1.4rem);line-height:1.5}
+.item:last-child{border-bottom:none}
+.item .no{font-weight:800;color:var(--accent);min-width:1.4em}
+.flip{cursor:pointer;border-radius:8px;transition:background .2s}
+.flip:hover{background:var(--accent-soft)}
+/* hidden answers take NO space (running prose stays whole) — reveal = instant */
+.flip .back{display:none;color:var(--accent);font-weight:700;font-size:.92em}
+.flip.shown .back{display:inline}
+/* the bare stems (spell them to me): the WHOLE line is the click, the spelling shows as a block */
+.spell .cue{color:var(--accent);font-weight:700;font-size:.8em;white-space:nowrap}
+.spell .back{display:none;font-size:clamp(1rem,1.6vw,1.22em);font-weight:600;line-height:1.75;margin-top:.15em}
+.spell.shown .back{display:block}
+.spell.shown .cue{display:none}
+.hint{font-size:clamp(.88rem,1.4vw,1.08rem);color:var(--ink-soft);font-style:italic}
+
+/* the tense colour code: present = blue · continuous now = green · past = red · future = yellow · present perfect = purple */
+.pres{color:var(--blue);font-weight:700;background:var(--blue-soft);
+  border-radius:.3em;padding:.04em .22em}
+.presc{color:var(--green);font-weight:700;background:var(--green-soft);
+  border-radius:.3em;padding:.04em .22em}
+.past{color:var(--red);font-weight:700;background:var(--red-soft);
+  border-radius:.3em;padding:.04em .22em}
+.fut{color:var(--yellow);font-weight:700;background:var(--yellow-soft);
+  border-radius:.3em;padding:.04em .22em}
+.perf{color:var(--purple);font-weight:700;background:var(--purple-soft);
+  border-radius:.3em;padding:.04em .22em}
+
+@media (max-width:900px){.grid2{grid-template-columns:1fr 1fr}}
+
+/* ---------- fullscreen reading text ---------- */
+body.bigtext .eyebrow,body.bigtext h1,body.bigtext .rule,body.bigtext .lead,
+body.bigtext .task,body.bigtext .card,body.bigtext .hint,body.bigtext .chips,body.bigtext #nav{display:none!important}
+body.bigtext .slide{padding:2vh 2vw;background:#fff}
+#fso{position:fixed;inset:0;z-index:200;background:var(--paper);display:none;
+  overflow:auto;padding:6vh 7vw 10vh}
+#fso.open{display:block}
+#fso .fsoinner{max-width:min(92vw,84ch);margin:0 auto;font-size:clamp(1.35rem,2.7vw,2.15rem);
+  line-height:1.7;color:var(--ink)}
+#fso .fsoinner h3{font-size:1.15em;margin-bottom:.5em}
+#fso .fsoinner .sp{margin-bottom:1em}
+
+/* ---------- 🙋 Pardon? pill (pupil phrases; TOP-LEFT — corners V2) ---------- */
+#pardonBtn{position:fixed;left:max(10px,1.6vw);top:calc(10px + .8vh);z-index:110;
+  border:1px solid rgba(255,255,255,.35);background:rgba(20,101,90,.88);backdrop-filter:blur(10px);
+  color:#fff;font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(.8rem,1.2vw,.95rem);
+  padding:.4em 1em;border-radius:99px;cursor:pointer;transition:transform .15s ease}
+#pardonBtn:hover{transform:scale(1.06);border-color:#2BD9E8}
+#pardon{position:fixed;inset:0;z-index:250;background:rgba(34,48,63,.45);display:none;
+  align-items:center;justify-content:center;padding:4vh 4vw}
+#pardon.on{display:flex}
+#pardon .p-card{background:#fff;border-radius:18px;box-shadow:0 18px 44px rgba(30,30,40,.3);
+  padding:1.2em 1.4em;width:min(520px,92vw);display:flex;flex-direction:column;gap:.55em}
+#pardon .p-card h3{font-size:1.1rem;color:var(--accent)}
+#pardon .p-card .ph{font-size:clamp(1.05rem,1.8vw,1.3rem);font-weight:600;line-height:1.5}
+#pardon .p-card .ph span{margin-right:.45em}
+#pardon .p-card .p-close{align-self:flex-end;border:1.5px solid var(--line);background:#fff;
+  border-radius:99px;padding:.2em .9em;cursor:pointer;font-family:'Inter',sans-serif;font-size:.9rem}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button id="pardonBtn" title="Pardon? — class phrases (P)">🙋</button>
+
+<!-- 1 · 1 -->
+<section class="slide scroll">
+  <div class="eyebrow reveal">Leonardo English #641 · Part 1</div>
+  <h1 class="reveal">Nelson &amp; Lady Hamilton — <em>the life of Horatio Nelson</em></h1>
+  <div class="rule reveal"></div>
+  <p class="lead reveal">A small, sickly boy from a country village — and the greatest naval hero Britain has ever had. Today: his story, in pieces, told by a podcast — and you, predicting it, listening, filling the gaps, and finally <strong>reporting the news</strong>.</p>
+  <div class="grid2 reveal" style="align-items:start;grid-template-columns:1fr 2fr 1fr">
+    <div class="picframe" style="grid-column:2"><img class="pic" src="media/l015/pic/trafalgar_stanfield.jpg" alt="The Battle of Trafalgar — a sea painting with ships and smoke"></div>
+  </div>
+</section>
+
+<!-- 2 · 2 -->
+<section class="slide scroll">
+  <div class="eyebrow reveal">The picture hook · a proverb</div>
+  <h1 class="reveal">Don’t judge a book <em>by its cover</em></h1>
+  <div class="rule reveal"></div>
+  <div class="grid2 reveal" style="align-items:start">
+    <div class="picframe"><img class="pic" src="media/l015/pic/nelson_abbott.jpg" alt="Horatio Nelson in uniform — the portrait of 1798 by Lemuel Francis Abbott"></div>
+    <div>
+      <p class="task reveal">This man is the most famous sailor in British history. <strong>Look at the portrait</strong> — the uniform, the medals, the face. What do you see? What kind of person do you expect?</p>
+      <p class="task reveal" style="margin-top:1vh">Now the truth: he was small. He was often ill. He got seasick <em>all his life</em>. Half the seas he fought on, he couldn’t properly see. He had <strong>one arm</strong>.</p>
+      <p class="hint reveal">«Don’t judge a book by its cover» — today’s story is that proverb, in uniform.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · 3 -->
+<section class="slide">
+  <div class="eyebrow reveal">Before the story · a game</div>
+  <h1 class="reveal">Two truths <em>and a lie</em></h1>
+  <div class="rule reveal"></div>
+  <div class="card gold reveal">
+    <p class="task" style="font-size:clamp(1.05rem,1.85vw,1.45rem)">Three sentences about Nelson. <strong>Two are true. One is a lie.</strong> Which one?</p>
+  </div>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>At Nelson’s wedding, the bride was given away by <strong>a future king</strong>.</span></div>
+    <div class="item"><span class="no">2</span><span>He captured <strong>two enemy ships</strong>, one after the other — with his sword in his hand.</span></div>
+    <div class="item"><span class="no">3</span><span>He always wore <strong>an eyepatch</strong> over his blind eye.</span></div>
+  </div>
+  <p class="hint reveal">Keep your answer — the episode will tell. <i>(an eyepatch — a small cover worn over one eye · the bride — the woman on her wedding day)</i></p>
+  <div class="card reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">🔑</span><span>The key — after listening <span class="back">→ the lie is <b>3</b>: he <b>never</b> wore an eyepatch — look at the portrait again: no patch. 1 and 2 are true.</span></span></div>
+  </div>
+</section>
+
+<!-- 4 · 4 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Predict the story · before any listening</div>
+  <h1 class="reveal">Seven <em>predictions</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">You know the title: a sailor, an eye, an arm, a great battle. <strong>Write your numbers down</strong> — I’m writing my predictions too. At the end we check: who was closer?</p>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>Nelson joined the navy at the age of ___</span></div>
+    <div class="item"><span class="no">2</span><span>He became a captain at the age of ___</span></div>
+    <div class="item"><span class="no">3</span><span>He lost an eye and an arm. Which came first?</span></div>
+    <div class="item"><span class="no">4</span><span>At his last battle: ___ British ships against ___ enemy ships</span></div>
+    <div class="item"><span class="no">5</span><span>How many enemy ships were captured or destroyed?</span></div>
+    <div class="item"><span class="no">6</span><span>How did he die — in bed, in a battle at sea, or as an old man?</span></div>
+    <div class="item"><span class="no">7</span><span>Where in London can you see him today?</span></div>
+  </div>
+</section>
+
+<!-- 5 · 5 -->
+<section class="slide scroll">
+  <div class="eyebrow reveal">Part 1 · The small boy · vocabulary + audio 1a</div>
+  <h1 class="reveal">Before you <em>listen</em> — three words</h1>
+  <div class="rule reveal"></div>
+  <div class="grid2 reveal" style="align-items:start">
+    <div class="picframe"><img class="pic" src="media/l015/pic/burnham_village.jpg" alt="Burnham Thorpe today — cottages and farmland"></div>
+    <div>
+      <div class="card tint">
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem)"><b>sickly</b> — often ill and physically weak. <i>a sickly child stays home from school.</i></p>
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem);margin-top:.5em"><b>courage</b> — your word from last week: being brave when something is scary. <i>soldiers need courage.</i></p>
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem);margin-top:.5em"><b>an uncle</b> — your father’s or mother’s brother. <i>You know this one — Vitya is your uncle.</i></p>
+      </div>
+      <p style="margin-top:.8vh"><span class="tag">🎧 AUDIO 1a · 1:57</span> <audio controls preload="none" src="media/l015/p1a.mp3"></audio></p>
+      <p class="hint">The village in the picture is Burnham Thorpe — where Nelson was born. Listen: was the small boy strong?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · 6 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Part 1 · fill the gaps · set A</div>
+  <h1 class="reveal">Set A — <em>the boy</em></h1>
+  <div class="rule reveal"></div>
+  <div class="bank reveal"><span>healthy</span><span>uncle</span><span>courage</span><span>twelve</span><span>navy</span></div>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>He was a small boy, and not a <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ healthy</span></span> one.</span></div>
+    <div class="item"><span class="no">2</span><span>He had an <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ uncle</span></span> who was a captain in the Royal Navy.</span></div>
+    <div class="item"><span class="no">3</span><span>…buried somewhere inside that small, sickly body, a limitless supply of ambition and <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ courage</span></span>.</span></div>
+    <div class="item"><span class="no">4</span><span>At the age of <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ twelve</span></span>, he asked to go to sea with his uncle.</span></div>
+    <div class="item"><span class="no">5</span><span>But he took the boy on, and Nelson joined the <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ navy</span></span>, and essentially never left.</span></div>
+  </div>
+  <p class="task reveal" style="margin-top:.5vh">And your line: <strong>«At twelve, Nelson went to sea. At twelve, I…»</strong> — finish it truthfully!</p>
+</section>
+
+<!-- 7 · 7 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Part 1 · Fearless · audio 1b + set B</div>
+  <h1 class="reveal">Fearless — <em>and a polar bear</em></h1>
+  <div class="rule reveal"></div>
+  <div class="grid2 reveal" style="align-items:start">
+    <div class="picframe"><img class="pic" src="media/l015/pic/bear.jpg" alt="A polar bear — the Arctic expedition story"></div>
+    <div>
+      <div class="card tint">
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem)"><b>fearless</b> — <i>fear + less: without fear.</i> Your family: scared · afraid · frightened · terrified · <b>fearless</b>.</p>
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem);margin-top:.5em"><b>a lieutenant</b> <button class="sayb" onclick="say('lieutenant')">🔊</button> — a low-ranking officer in the navy. <b>an admiral</b> <button class="sayb" onclick="say('admiral')">🔊</button> — a very senior naval officer who commands a group of warships.</p>
+      </div>
+      <p style="margin-top:.8vh"><span class="tag">🎧 AUDIO 1b · 1:25</span> <audio controls preload="none" src="media/l015/p1b.mp3"></audio></p>
+      <p class="hint">The flash first: <b>healthy · uncle · courage · twelve · navy</b> — ten seconds, say them back. Then listen: the Arctic, a polar bear, and a gun that misfired.</p>
+    </div>
+  </div>
+  <div class="bank reveal"><span>fearless</span><span>fifteen</span><span>bear</span><span>misfired</span><span>skin</span><span>lieutenant</span><span>captain</span><span>seasickness</span></div>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>To his uncle’s surprise, his nephew turned out to be <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ fearless</span></span>.</span></div>
+    <div class="item"><span class="no">2</span><span>There is a story from an expedition to the Arctic, when Nelson was <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ fifteen</span></span>.</span></div>
+    <div class="item"><span class="no">3</span><span>He came across a polar <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ bear</span></span> that, of course, tried to attack him. His gun <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ misfired</span></span>.</span></div>
+    <div class="item"><span class="no">4</span><span>…he explained that he had wanted the bear’s <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ skin</span></span>, as a present for his father.</span></div>
+    <div class="item"><span class="no">5</span><span>He was a <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ lieutenant</span></span> at eighteen and a <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ captain</span></span> at twenty.</span></div>
+    <div class="item"><span class="no">6</span><span>…he suffered from terrible <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ seasickness</span></span> all his life.</span></div>
+  </div>
+</section>
+
+<!-- 8 · 8 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Part 2 · An eye · audio 2a + set C</div>
+  <h1 class="reveal">The <em>eye</em></h1>
+  <div class="rule reveal"></div>
+  <div class="grid2 reveal" style="align-items:start">
+    <div class="picframe"><img class="pic" src="media/l015/pic/calvi.jpg" alt="Calvi, Corsica — the siege where Nelson lost the sight of his right eye"></div>
+    <div>
+      <div class="card tint">
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem)"><b>to shrug it off</b> — to treat it as unimportant. <i>He lost the sight in one eye and shrugged it off.</i> <span style="opacity:.7">(shoulder shrug 🤷 — the gesture IS the word)</span></p>
+      </div>
+      <p style="margin-top:.8vh"><span class="tag">🎧 AUDIO 2a · 0:38</span> <audio controls preload="none" src="media/l015/p2a.mp3"></audio></p>
+      <p class="hint">Calvi, on the island of Corsica — 1794. Prediction 3 checks here: which came first, the eye or the arm? The eye.</p>
+    </div>
+  </div>
+  <div class="bank reveal"><span>Corsica</span><span>right</span><span>shrugged</span><span>eyepatch</span></div>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>In 1794, during the siege of Calvi, on the island of <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ Corsica</span></span>, a French cannonball smashed into the ground in front of him.</span></div>
+    <div class="item"><span class="no">2</span><span>He lost most of the sight in his <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ right</span></span> eye.</span></div>
+    <div class="item"><span class="no">3</span><span>He <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ shrugged</span></span> it off. In his letters, he seemed almost proud of it, and he never wore an <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ eyepatch</span></span>.</span></div>
+  </div>
+</section>
+
+<!-- 9 · 9 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Part 2 · St Vincent · audio 2b + set D</div>
+  <h1 class="reveal">The battle that <em>made his name</em></h1>
+  <div class="rule reveal"></div>
+  <div class="grid2 reveal" style="align-items:start">
+    <div class="picframe"><img class="pic" src="media/l015/pic/stvincent.jpg" alt="The battle of Cape St Vincent, 1797"></div>
+    <div>
+      <div class="card tint">
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem)"><b>to make one’s name</b> — to become famous. <i>That battle made his name.</i></p>
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem);margin-top:.5em"><b>to gamble</b> — to take a risk. <i>He gambled with his ships, with his men, and with his own body.</i></p>
+      </div>
+      <p style="margin-top:.8vh"><span class="tag">🎧 AUDIO 2b · 1:32</span> <audio controls preload="none" src="media/l015/p2b.mp3"></audio></p>
+      <p class="hint">Fifteen British ships against twenty-seven Spanish. Nelson pulled his ship out of the line — without orders.</p>
+    </div>
+  </div>
+  <div class="bank reveal"><span>1797</span><span>fifteen</span><span>twenty-seven</span><span>orders</span><span>admiral</span><span>gambled</span></div>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>Then, in February <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ 1797</span></span>, came the battle that made his name.</span></div>
+    <div class="item"><span class="no">2</span><span>Off Cape St Vincent, on the coast of Portugal, a British fleet of <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ fifteen</span></span> ships met a Spanish fleet of <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ twenty-seven</span></span>.</span></div>
+    <div class="item"><span class="no">3</span><span>He pulled his ship out of the line of battle, without <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ orders</span></span>, and threw it directly into the path of the Spanish fleet.</span></div>
+    <div class="item"><span class="no">4</span><span>Instead, Britain made him a national hero, a knight, and an <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ admiral</span></span>.</span></div>
+    <div class="item"><span class="no">5</span><span>He <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ gambled</span></span>, again and again, with his ships, with his men, and with his own body.</span></div>
+  </div>
+</section>
+
+<!-- 10 · 10 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Part 2 · Tenerife · audio 2c + set E</div>
+  <h1 class="reveal">An <em>arm</em>, by lamplight</h1>
+  <div class="rule reveal"></div>
+  <div class="grid2 reveal" style="align-items:start">
+    <div class="picframe"><img class="pic" src="media/l015/pic/tenerife_wounded.jpg" alt="Nelson wounded at Tenerife, July 1797"></div>
+    <div>
+      <div class="card tint">
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem)"><b>to amputate</b> — to cut off an arm or a leg in a medical operation. <i>The arm was amputated that night, by lamplight.</i></p>
+      </div>
+      <p style="margin-top:.8vh"><span class="tag">🎧 AUDIO 2c · 1:02</span> <audio controls preload="none" src="media/l015/p2c.mp3"></audio></p>
+      <p class="hint">Prediction 3, second half: the arm — 1797, five months after the eye. The treasure task hides in this piece too (slide 22).</p>
+    </div>
+  </div>
+  <div class="bank reveal"><span>Tenerife</span><span>arm</span><span>amputated</span><span>half</span><span>health</span><span>dutiful</span><span>healed</span></div>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>Five months later, he led a night attack on a Spanish port in <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ Tenerife</span></span>, in the Canary Islands.</span></div>
+    <div class="item"><span class="no">2</span><span>As Nelson stepped out of his boat, a piece of grapeshot shattered his right <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ arm</span></span> above the elbow. The arm was <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ amputated</span></span> that night, by lamplight.</span></div>
+    <div class="item"><span class="no">3</span><span>Within <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ half</span></span> an hour, it was said, Nelson was giving orders again.</span></div>
+    <div class="item"><span class="no">4</span><span>Back home, he was nursed back to <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ health</span></span> by his <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ dutiful</span></span> wife, Fanny, who patiently dressed the wound every day until it finally <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ healed</span></span>.</span></div>
+  </div>
+  <p class="task reveal" style="margin-top:.5vh">And notice sentence 4 — <strong>you will meet it again</strong> in the word-class rounds. Remember it!</p>
+</section>
+
+<!-- 11 · 11 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Part 5 · Trafalgar in numbers · audio 5a + set I</div>
+  <h1 class="reveal">The numbers of <em>Trafalgar</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">The last battle — 21 October 1805, off Cape Trafalgar. <strong>Write the numbers as you hear them</strong> — predictions 4 and 5 check here.</p>
+  <p style="margin:.5vh 0"><span class="tag">🎧 AUDIO 5a · 0:46</span> <audio controls preload="none" src="media/l015/p5a.mp3"></audio></p>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>Their fleet was a combined <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ thirty-three (33)</span></span> ships, almost <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ 30,000</span></span> men, and <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ 2,600</span></span> guns.</span></div>
+    <div class="item"><span class="no">2</span><span>His fleet had <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ twenty-seven (27)</span></span> ships, <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ 17,000</span></span> men and just over <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ 2,000</span></span> guns.</span></div>
+    <div class="item"><span class="no">3</span><span>On paper, the numbers favoured the <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ enemy</span></span>. In reality, almost everything else favoured <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ Britain</span></span>.</span></div>
+  </div>
+</section>
+
+<!-- 12 · 12 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Part 5 · the signal · audio 5b + set J</div>
+  <h1 class="reveal">England <em>expects</em></h1>
+  <div class="rule reveal"></div>
+  <div class="grid2 reveal" style="align-items:start">
+    <div class="picframe"><img class="pic" src="media/l015/pic/victory_portsmouth.jpg" alt="HMS Victory at Portsmouth today"></div>
+    <div>
+      <div class="card tint">
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem)"><b>a flagship</b> — the main ship of a group of warships, carrying its commander. <i>HMS Victory, Nelson’s flagship.</i></p>
+      </div>
+      <p style="margin-top:.8vh"><span class="tag">🎧 AUDIO 5b · 0:21</span> <audio controls preload="none" src="media/l015/p5b.mp3"></audio></p>
+      <p class="hint">Twenty-one seconds — the most famous signal in British history. You can still read it on HMS Victory today, in Portsmouth.</p>
+    </div>
+  </div>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>…he ordered a signal to be run up the masts of his flagship, <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ HMS Victory</span></span>.</span></div>
+    <div class="item"><span class="no">2</span><span>England expects that every man will do his <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ duty</span></span>.</span></div>
+  </div>
+</section>
+
+<!-- 13 · 13 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Part 5 · the death and the funeral · audio 5c + set K</div>
+  <h1 class="reveal">Three hours — and <em>immortality</em></h1>
+  <div class="rule reveal"></div>
+  <div class="grid2 reveal" style="align-items:start">
+    <div class="picframe"><img class="pic" src="media/l015/pic/funeral_thames.jpg" alt="Nelson’s funeral barge on the Thames"></div>
+    <div>
+      <div class="card tint">
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem)"><b>a marksman</b> — a person who is very skilled at shooting. <i>A marksman’s bullet struck Nelson.</i></p>
+        <p class="lead" style="font-size:clamp(.98rem,1.6vw,1.22rem);margin-top:.5em"><b>a funeral</b> — the ceremony when someone dies. <b>mourning</b> — the deep sadness people show after someone dies.</p>
+      </div>
+      <p style="margin-top:.8vh"><span class="tag">🎧 AUDIO 5c · 2:25</span> <audio controls preload="none" src="media/l015/p5c.mp3"></audio></p>
+      <p class="hint">The longest piece — the bullet, the three hours, Hardy’s kiss, eighteen ships, the barrel of brandy, the funeral, and the column in Trafalgar Square.</p>
+    </div>
+  </div>
+  <div class="bank reveal"><span>shoulder</span><span>spine</span><span>three</span><span>eighteen</span><span>none</span><span>Hardy</span><span>funeral</span><span>brandy</span><span>fifty</span></div>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>The bullet struck Nelson in the <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ shoulder</span></span> and passed down through his <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ spine</span></span>.</span></div>
+    <div class="item"><span class="no">2</span><span>…he clung onto life for another <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ three</span></span> hours.</span></div>
+    <div class="item"><span class="no">3</span><span>Of the thirty-three French and Spanish ships, <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ eighteen</span></span> were captured or destroyed. Britain lost <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ none</span></span>.</span></div>
+    <div class="item"><span class="no">4</span><span>He asked his old friend Captain <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ Hardy</span></span> to kiss him.</span></div>
+    <div class="item"><span class="no">5</span><span>Britain gave Nelson the greatest <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ funeral</span></span> in its history.</span></div>
+    <div class="item"><span class="no">6</span><span>His body was brought home preserved in a barrel of <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ brandy</span></span>.</span></div>
+    <div class="item"><span class="no">7</span><span>…on top of a column more than <span class="flip" onclick="this.classList.toggle('shown')">______ <span class="back">→ fifty</span></span> metres tall, stands a statue of a small, one-armed man, gazing out towards the sea.</span></div>
+  </div>
+</section>
+
+<!-- 14 · 14 -->
+<section class="slide scroll">
+  <div class="eyebrow reveal">For home · or for a second lesson</div>
+  <h1 class="reveal">Three more pieces — <em>the story between</em></h1>
+  <div class="rule reveal"></div>
+  <p class="lead reveal">The parts we skipped today — the Nile, Emma, and the blind eye. Each one is a piece of the episode + its gap set. They keep for home.</p>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>🌊 <b>The Nile</b> (10:37–12:27) — Napoleon, chased shadows, the flagship <i>L’Orient</i> exploding at night. Set F: Toulon · shadows · Nile · morning · immediately · L’Orient · exploded.</span>
+      <audio controls preload="none" src="media/l015/p3.mp3" style="display:block;margin-top:.3em"></audio></div>
+    <div class="item"><span class="no">2</span><span>💫 <b>Emma</b> (13:59–15:45) — Naples, the quayside, the blacksmith’s daughter, the ambassador’s wife, «he did not come home to Fanny», and the clue in the child’s name: Horatia. Set G: Naples · quayside · blacksmith · ambassador · 1800 · Fanny · Horatia.</span>
+      <audio controls preload="none" src="media/l015/p4a.mp3" style="display:block;margin-top:.3em"></audio></div>
+    <div class="item"><span class="no">3</span><span>🙈 <b>Copenhagen and the blind eye</b> (16:22–17:10) — the signal to withdraw, the telescope lifted to the blind eye: «I really do not see the signal». Set H: signal · withdraw · telescope · blind · won.</span>
+      <audio controls preload="none" src="media/l015/p4b.mp3" style="display:block;margin-top:.3em"></audio></div>
+  </div>
+</section>
+
+<!-- 15 · 15 -->
+<section class="slide scroll">
+  <div class="eyebrow reveal">Word formation · one habit to change · read the frame</div>
+  <h1 class="reveal">Read the <em>frame</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">Your families page told us something exact: <strong>you own the adjectives</strong> — and the words that beat you all asked for a <em>different part of speech</em>. So today: before you write, <strong>read the frame.</strong></p>
+  <div class="card tint reveal">
+    <p class="lead" style="font-size:clamp(.95rem,1.6vw,1.2rem)"><b>a NOUN</b> — the / a / his + ___ · little + ___ · a preposition + ___ <span style="color:var(--ink-soft)">· <i>has little ___ for praise</i> · <i>back to ___</i></span></p>
+    <p class="lead" style="font-size:clamp(.95rem,1.6vw,1.2rem)"><b>an ADJECTIVE</b> — a / the / his + ___ + noun · to be + ___ <span style="color:var(--ink-soft)">· <i>a ___ boy</i> · <i>would never be ___ to his country</i></span></p>
+    <p class="lead" style="font-size:clamp(.95rem,1.6vw,1.2rem)"><b>an ADVERB</b> — a verb + ___ · ___ + an adjective <span style="color:var(--ink-soft)">· <i>attacked ___</i> · <i>___ exhausted</i></span></p>
+    <p class="lead" style="font-size:clamp(.95rem,1.6vw,1.2rem)"><b>a VERB</b> — the subject’s action; after <i>to</i>; after <i>could not</i> <span style="color:var(--ink-soft)">· <i>until it finally ___</i></span></p>
+  </div>
+  <p class="lead reveal" style="margin-top:.5vh"><strong>How we use this:</strong> read the four frames with me now — then every round that follows asks exactly these questions. The frame decides the word, not the habit.</p>
+  <p class="task reveal" style="margin-top:.5vh">Exam format: the stem in CAPITALS — <strong>one word</strong> in the gap. Four rounds. Round three is your own words — inside this story.</p>
+</section>
+
+<!-- 16 · 16 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Word formation · round 1 · noun or adjective?</div>
+  <h1 class="reveal">Round 1 — read the <em>frame</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">Exam format — the stem in capitals, <strong>one word</strong>. Say the whole sentence, name the part of speech, then click.</p>
+  <div class="card reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span>Britain was at peace, and a navy at peace has little USE for ambitious young captains. <span class="back">→ use — little + ___ asks for a NOUN</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span>A one-eyed, one-armed admiral, he wrote, would never be USE to his country again. <span class="back">→ useful — to be + ___ asks for an ADJECTIVE</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span>Back home, he was nursed back to HEALTH by his DUTY wife, Fanny, who patiently dressed the wound every day until it finally HEAL. <span class="back">→ health (the noun) · dutiful (the adjective) · healed (the verb — after finally)</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span>He was a small boy, and not a HEALTH one. <span class="back">→ healthy — a ___ + noun: an ADJECTIVE</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">5</span><span>England expects that every man will do his DUTY. <span class="back">→ duty — his + ___ asks for a NOUN</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">6</span><span>…he had an almost childlike hunger for praise, for medals, for RECOGNISE. <span class="back">→ recognition — for + ___ asks for a NOUN</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">7</span><span>After the Nile, FAME came to Nelson from all over Europe. <span class="back">→ fame — the NOUN! The famous trap, reversed: the frame says the subject is a thing</span></span></div>
+  </div>
+</section>
+
+<!-- 17 · 17 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Word formation · round 2 · the flip</div>
+  <h1 class="reveal">The <em>flip</em>: un- · im- · in- · -less</h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">The negative prefixes — un- · im- · in- · -less — and one of them takes two steps. <strong>Say it, then click.</strong></p>
+  <div class="card reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span>To his uncle’s surprise, his nephew turned out to be FEAR. <span class="back">→ fearless — fear + less (your fear family!)</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span>Some of his ships did something the French thought was POSSIBLE. <span class="back">→ impossible — im- before p</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span>…inside that small, sickly body, a LIMIT supply of ambition and courage. <span class="back">→ limitless</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span>This required almost DESCRIBE bravery. <span class="back">→ indescribable — in- + describe + able</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">5</span><span>…and FORTUNE, history has not been kind to her. <span class="back">→ unfortunately — an adverb here! (fortune → unfortunate → unfortunately)</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">6</span><span>…he made himself POPULAR by rigidly enforcing British trade laws against American merchants. <span class="back">→ unpopular</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">7</span><span>Professionally, though, he remained TOUCH. <span class="back">→ untouchable</span></span></div>
+  </div>
+</section>
+
+<!-- 18 · 18 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Word formation · round 3 · your own words · this story</div>
+  <h1 class="reveal">Your words, <em>his story</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">The words you already own — now inside Nelson’s story. <strong>Say it, then click.</strong></p>
+  <div class="card reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span>Now, her story is so COLOUR that the entire next two episodes will be dedicated to it. <span class="back">→ colourful — BrE keeps the ou!</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span>To state the obvious, it was an incredibly DANGER strategy. <span class="back">→ dangerous</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span>His daring victories against France made him FAME across Europe. <span class="back">→ famous — the episode’s own summary line</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span>…and one of the most FAME women in Europe. <span class="back">→ famous — the most + ___ asks for an ADJECTIVE</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">5</span><span>He dined with the British ambassador, Sir William Hamilton, an old and CULTURE man he greatly admired. <span class="back">→ cultured — the lure is «cultural»: a cultured MAN (manners), cultural EVENTS (art)</span></span></div>
+  </div>
+</section>
+
+<!-- 19 · 19 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">The bare stems · no sentences · nowhere to hide</div>
+  <h1 class="reveal">Spell them <em>to me</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">No sentences this time. <strong>For each stem, spell the WHOLE family aloud</strong> — every member, the positive ones AND the -less / un- ones, letter by letter. Then <strong>click the line</strong> — the spelling of every member appears.</p>
+  <div class="card reveal">
+<div class="item flip spell" onclick="this.classList.toggle('shown')"><span class="no">1</span><span>USE — the whole family: the verb, the adjective, its opposite, the noun. <span class="cue">▸ the spelling</span><span class="back"><b>use</b> — u-s-e<br><b>useful</b> — u-s-e-f-u-l<br><b>useless</b> — u-s-e-l-e-s-s<br>the noun — <b>use</b> — u-s-e <i>(the same four letters: «has little use for»)</i></span></span></div>
+<div class="item flip spell" onclick="this.classList.toggle('shown')"><span class="no">2</span><span>HEALTH — the whole family: the noun, the adjective, its opposite, the verb. <span class="cue">▸ the spelling</span><span class="back"><b>health</b> — h-e-a-l-t-h<br><b>healthy</b> — h-e-a-l-t-h-y<br><b>unhealthy</b> — u-n-h-e-a-l-t-h-y<br><b>heal</b> — h-e-a-l <i>(the verb: healed — the e comes back)</i></span></span></div>
+<div class="item flip spell" onclick="this.classList.toggle('shown')"><span class="no">3</span><span>DUTY — the whole family: the noun, the adjective, the adverb. <span class="cue">▸ the spelling</span><span class="back"><b>duty</b> — d-u-t-y<br><b>dutiful</b> — d-u-t-i-f-u-l <i>(the y becomes i)</i><br><b>dutifully</b> — d-u-t-i-f-u-l-l-y <i>(the adverb)</i></span></span></div>
+<div class="item flip spell" onclick="this.classList.toggle('shown')"><span class="no">4</span><span>FEAR — the whole family: the noun and BOTH adjectives — with fear and without it. <span class="cue">▸ the spelling</span><span class="back"><b>fear</b> — f-e-a-r<br><b>fearless</b> — f-e-a-r-l-e-s-s<br><b>fearful</b> — f-e-a-r-f-u-l<br><i>fearless = NO fear · fearful = FULL of fear — both are members!</i></span></span></div>
+<div class="item flip spell" onclick="this.classList.toggle('shown')"><span class="no">5</span><span>COLOUR — the whole family: the noun, the adjective, its opposite. <span class="cue">▸ the spelling</span><span class="back"><b>colour</b> — c-o-l-o-u-r<br><b>colourful</b> — c-o-l-o-u-r-f-u-l<br><b>colourless</b> — c-o-l-o-u-r-l-e-s-s<br><i>all three keep the U in Britain</i></span></span></div>
+<div class="item flip spell" onclick="this.classList.toggle('shown')"><span class="no">6</span><span>DANGER — the whole family: the noun, the adjective, and the word for animals at risk. <span class="cue">▸ the spelling</span><span class="back"><b>danger</b> — d-a-n-g-e-r<br><b>dangerous</b> — d-a-n-g-e-r-o-u-s<br><b>endangered</b> — e-n-d-a-n-g-e-r-e-d <i>(«in danger»: the pandas are endangered)</i></span></span></div>
+<div class="item flip spell" onclick="this.classList.toggle('shown')"><span class="no">7</span><span>FAME — the whole family, BOTH directions, in this order: the noun first. <span class="cue">▸ the spelling</span><span class="back"><b>fame</b> — f-a-m-e <i>(the noun first!)</i><br><b>famous</b> — f-a-m-o-u-s<br><b>famously</b> — f-a-m-o-u-s-l-y <i>(noun, adjective, adverb)</i></span></span></div>
+<div class="item flip spell" onclick="this.classList.toggle('shown')"><span class="no">8</span><span>LIMIT — the whole family: the verb, the adjective, its opposite. <span class="cue">▸ the spelling</span><span class="back"><b>limit</b> — l-i-m-i-t<br><b>limited</b> — l-i-m-i-t-e-d <i>(a limited edition)</i><br><b>limitless</b> — l-i-m-i-t-l-e-s-s <i>(the opposite pair)</i></span></span></div>
+<div class="item flip spell" onclick="this.classList.toggle('shown')"><span class="no">9</span><span>POSSIBLE — the flip, from memory — and the noun. <span class="cue">▸ the spelling</span><span class="back"><b>impossible</b> — i-m-p-o-s-s-i-b-l-e <i>(the flip)</i><br><b>possibility</b> — p-o-s-s-i-b-i-l-i-t-y <i>(the noun)</i></span></span></div>
+<div class="item flip spell" onclick="this.classList.toggle('shown')"><span class="no">10</span><span>PERFORM — the whole family: the verb, the noun, the person. <span class="cue">▸ the spelling</span><span class="back"><b>perform</b> — p-e-r-f-o-r-m<br><b>performance</b> — p-e-r-f-o-r-m-a-n-c-e <i>(the R and the A)</i><br><b>performer</b> — p-e-r-f-o-r-m-e-r <i>(the person)</i></span></span></div>
+<div class="item flip spell" onclick="this.classList.toggle('shown')"><span class="no">11</span><span>INVITE — the whole family: the verb, the noun, the -ing word. <span class="cue">▸ the spelling</span><span class="back"><b>invite</b> — i-n-v-i-t-e<br><b>invitation</b> — i-n-v-i-t-a-t-i-o-n <i>(the noun frame!)</i><br><b>inviting</b> — i-n-v-i-t-i-n-g <i>(a real word too — but only for frames like «an inviting smile»)</i></span></span></div>
+  </div>
+</section>
+
+<!-- 20 · 20 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">The verdict · your seven predictions</div>
+  <h1 class="reveal">Who was <em>closer?</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal">Your numbers vs mine vs the episode. <strong>Click each key.</strong></p>
+  <div class="card reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span>Nelson joined the navy at the age of… <span class="back">→ twelve — at 12, with his uncle</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span>He became a captain at the age of… <span class="back">→ twenty — a lieutenant at 18, a captain at 20</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span>The eye or the arm first? <span class="back">→ the EYE — 1794, Calvi; the arm — 1797, Tenerife</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span>At his last battle: ___ against ___? <span class="back">→ 27 British ships against 33</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">5</span><span>How many enemy ships captured or destroyed? <span class="back">→ eighteen of thirty-three — Britain lost NONE</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">6</span><span>How did he die? <span class="back">→ in the battle — a marksman’s bullet, and he clung to life for three hours</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">7</span><span>Where in London today? <span class="back">→ Trafalgar Square — a column more than fifty metres tall</span></span></div>
+  </div>
+</section>
+
+<!-- 21 · 21 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">The treasure task · one deduction</div>
+  <h1 class="reveal">The month of <em>Tenerife</em></h1>
+  <div class="rule reveal"></div>
+  <div class="card gold reveal">
+    <p class="task" style="font-size:clamp(1.05rem,1.85vw,1.45rem)">The battle of Cape St Vincent was in <strong>February 1797</strong>. Five months later, Nelson attacked Tenerife.<br><strong>In which month was Tenerife?</strong></p>
+  </div>
+  <p class="hint reveal">Count on your fingers if you need to — no calculator. The episode says it, your arithmetic proves it.</p>
+  <div class="card reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">🔑</span><span>The key <span class="back">→ February + five months = JULY 1797 — the summer attack, at night, that cost him his arm</span></span></div>
+  </div>
+</section>
+
+<!-- 22 · 22 -->
+<section class="slide scroll quiz">
+  <div class="eyebrow reveal">Say it better · four lines from the episode</div>
+  <h1 class="reveal">Say it <em>better</em></h1>
+  <div class="rule reveal"></div>
+  <div class="card reveal">
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">1</span><span>Don’t judge a book by its cover <span class="back">→ appearance can be deceptive — the proverb that opened the story (1:14)</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">2</span><span>to make one’s name <span class="back">→ to become famous — «the battle that MADE HIS NAME» (St Vincent)</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">3</span><span>to pay off <span class="back">→ to bring success; to work out well — «the gambles kept PAYING OFF»</span></span></div>
+    <div class="item flip" onclick="this.classList.toggle('shown')"><span class="no">4</span><span>to turn a blind eye (to something) <span class="back">→ to ignore something on purpose — BORN from this story: Nelson lifted his telescope to his blind eye. The idiom itself is not said in the episode — English grew it from Nelson’s trick</span></span></div>
+  </div>
+  <div class="card gold reveal"><p class="task" style="font-size:clamp(1.05rem,1.85vw,1.45rem)"><strong>Which one goes to YOUR dictionary?</strong> Choose one — and make a sentence with it now.</p></div>
+</section>
+
+<!-- 23 · 23 -->
+<section class="slide scroll">
+  <div class="eyebrow reveal">The finale · you are the news reporter</div>
+  <h1 class="reveal">Breaking news — <em>Trafalgar!</em></h1>
+  <div class="rule reveal"></div>
+  <div class="grid2 reveal" style="align-items:start">
+    <div class="picframe"><img class="pic" src="media/l015/pic/trafalgar_stanfield.jpg" alt="The Battle of Trafalgar — a sea painting with ships and smoke"></div>
+    <div>
+      <p class="task reveal"><strong>Report the news: the Battle of Trafalgar, 21 October 1805.</strong> A reporter’s story has an order:</p>
+      <div class="card tint">
+        <p class="lead" style="font-size:clamp(1rem,1.8vw,1.3rem)"><b>First,</b> … · <b>Then,</b> … · <b>After that,</b> … · <b>Next,</b> … · <b>Later,</b> … · <b>In the end,</b> …</p>
+      </div>
+      <p class="lead" style="margin-top:.8vh"><strong>The word bank for your report:</strong></p>
+      <div class="bank">
+        <span>battle</span><span>fleet</span><span>flagship HMS Victory</span><span>signal</span><span>duty</span><span>sailed straight at</span><span>marksman</span><span>wounded</span><span>three hours</span><span>captured or destroyed</span><span>funeral</span><span>hero</span>
+      </div>
+      <p class="hint" style="margin-top:.6vh">Six to eight sentences. Use at least six words from the bank. I’m the studio — you’re live from the coast of Spain!</p>
+    </div>
+  </div>
+</section>
+
+<!-- 24 · 24 -->
+<section class="slide scroll">
+  <div class="eyebrow reveal">The big talk · if time</div>
+  <h1 class="reveal">Hero, gambler — <em>or both?</em></h1>
+  <div class="rule reveal"></div>
+  <div class="card gold reveal">
+    <p class="task" style="font-size:clamp(1.05rem,1.85vw,1.45rem)">1 · Nelson disobeyed orders <strong>twice</strong> — and Britain made him a hero, not a prisoner. <strong>Agree or disagree: sometimes it is right to disobey an order.</strong></p>
+  </div>
+  <div class="card reveal">
+    <div class="item"><span class="no">2</span><span>He wore every medal into battle, although his officers advised him not to. <strong>Brave or foolish?</strong></span></div>
+    <div class="item"><span class="no">3</span><span>A baron — the lowest rank of the aristocracy — was not enough for him. He was annoyed. <strong>Is it wrong for a hero to want praise and medals?</strong></span></div>
+    <div class="item"><span class="no">4</span><span><strong>Which “cover” fooled people in this story</strong> — the small sickly boy, or the one-eyed, one-armed admiral?</span></div>
+  </div>
+</section>
+
+<!-- 25 · 25 -->
+<section class="slide scroll">
+  <div class="eyebrow reveal">Homework · after today</div>
+  <h1 class="reveal">After <em>today</em></h1>
+  <div class="rule reveal"></div>
+  <div class="card reveal">
+    <div class="item"><span class="no">1</span><span>🎧 <b>Your listening card, on this episode:</b> the whole of Part 1 (26 minutes), twice → a one-minute voice retell + two new words.</span></div>
+    <div class="item"><span class="no">2</span><span>📰 <b>The news report</b> — 6–8 sentences in the notebook, with First / Then / Next / In the end. The word bank is on slide 23.</span></div>
+    <div class="item"><span class="no">3</span><span>📓 <b>Three families into your dictionary</b> — write first, check after: use–useful · health–healthy–heal · duty–dutiful.</span></div>
+    <div class="item"><span class="no">4</span><span>🌊 <b>The reserve pieces at home</b> — the Nile, Emma, and the blind eye (slide 14 has the players) — if you want the whole story before Part 2.</span></div>
+  </div>
+  <p class="lead reveal">The story goes on in <strong>Part 2 — Emma, Lady Hamilton.</strong> The story you only heard the beginning of.</p>
+</section>
+
+<div id="nav">
+  <button id="prev" aria-label="previous">‹</button><span id="counter">1 / 25</span>
+  <button id="next" aria-label="next">›</button><button id="fs" aria-label="fullscreen">⛶</button>
+</div>
+
+<div id="fso" onclick="this.classList.remove('open')"><div class="fsoinner" id="fsoinner"></div></div>
+
+<!-- 🙋 Pardon? overlay — the one universal list -->
+<div id="pardon"><div class="p-card">
+  <button class="p-close" onclick="pardon(false)">✕ close</button>
+  <h3>Say it in English 🙋</h3>
+  <div class="ph"><span>🙋</span>Pardon?</div>
+  <div class="ph"><span>❓</span>What does <b>___</b> mean?</div>
+  <div class="ph"><span>🆘</span>Can you help me?</div>
+  <div class="ph"><span>🔁</span>Can you repeat, please?</div>
+  <div class="ph"><span>🇬🇧</span>How do you say <b>___</b> in English?</div>
+  <div class="ph"><span>🤷</span>I don't understand.</div></div></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const bar=document.getElementById('bar'),cnt=document.getElementById('counter'),
+prev=document.getElementById('prev'),next=document.getElementById('next');
+function go(n){
+  if(n<0||n>=slides.length)return;
+  document.querySelectorAll('audio,video').forEach(a=>{try{a.pause()}catch(e){}});
+  slides[i].classList.remove('active');
+  if(n>i)slides[i].classList.add('prev');
+  i=n;const s=slides[i];s.classList.remove('prev');s.classList.add('active');
+  bar.style.width=((i+1)/slides.length*100)+'%';
+  cnt.textContent=(i+1)+' / '+slides.length;
+  history.replaceState(null,'','#'+(i+1));
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+}
+prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+/* fullscreen reading text (inline font-sizes stripped on clone — fills the screen) */
+function openFs(id){
+  const clone=document.getElementById(id).cloneNode(true);
+  clone.removeAttribute('style');
+  clone.querySelectorAll('[style]').forEach(el=>el.removeAttribute('style'));
+  const inner=document.getElementById('fsoinner');
+  inner.innerHTML=clone.innerHTML;
+  document.getElementById('fso').classList.add('open');
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.matches&&e.target.matches('INPUT,TEXTAREA'))return;
+  if(e.metaKey||e.ctrlKey||e.altKey) return; /* ⌘C / Ctrl+C copy must work */
+  if(e.key==='Escape'){document.getElementById('fso').classList.remove('open');
+    document.getElementById('pardon').classList.remove('on');
+    return}
+  if(e.key==='p'||e.key==='P'){pardon(true);return}
+  /* AUDIO key-guard: SPACE pauses a playing track instead of flipping */
+  if(e.key===' '){
+    const playing=[...document.querySelectorAll('audio')].find(a=>!a.paused);
+    if(playing){playing.pause();return;}
+  }
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key))go(i+1);
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))go(i-1);
+  if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);
+  if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+});
+/* photo zoom: click a photo → fullscreen, click/Esc → back */
+document.addEventListener('click',e=>{
+  if(document.body.classList.contains('bigtext')){document.body.classList.remove('bigtext');return;}
+  if(e.target.closest('.pic'))document.body.classList.add('bigtext');
+});
+/* the wheel never flips a scrolled slide — it scrolls it */
+let wt=0;document.addEventListener('wheel',e=>{if(document.body.classList.contains('bigtext')||document.getElementById('fso').classList.contains('open'))return;if(e.target.closest('.slide')&&e.target.closest('.slide').classList.contains('scroll'))return;const t=Date.now();if(t-wt<650||Math.abs(e.deltaY)<25)return;wt=t;go(i+(e.deltaY>0?1:-1));},{passive:true});
+let tx=0,ty=0;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1));},{passive:true});
+
+/* ============ 🙋 Pardon? overlay ============ */
+function pardon(on){document.getElementById('pardon').classList.toggle('on',on)}
+document.getElementById('pardonBtn').onclick=()=>pardon(true);
+document.getElementById('pardon').addEventListener('click',e=>{if(e.target.id==='pardon')pardon(false)});
+
+/* ============ 🔊 say a word (the browser voice — for monster words) ============ */
+function say(word){
+  try{const u=new SpeechSynthesisUtterance(word);
+    u.lang='en-GB';u.rate=.8;u.pitch=1;
+    const v=speechSynthesis.getVoices().find(v=>/^en(-|_)/i.test(v.lang));
+    if(v)u.voice=v;
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){}}
+
+
+const h=parseInt(location.hash.slice(1));
+go(!isNaN(h)&&h>=1&&h<=slides.length?h-1:0);
+</script>
+</body>
+</html>
