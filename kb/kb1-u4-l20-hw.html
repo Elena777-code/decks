@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Adjectives 🙂 — Yes or No? · домашнее задание</title>
+<!-- kb1-u4-l20-hw v1 (2026-12-09) · a homework practice for Unit 4 Lesson 20 «Adjectives»:
+     four games, one question at a time (right locks green → next; two misses show the answer → next;
+     three hearts a game; ✓ banner + play again) · the two homework worksheets played on screen ·
+     the results travel to the homework card through the page's game-score key (kb1-u23-games) ·
+     runs in any browser · ?mute=1 = the silent mode · ?game=N = boot straight into game N -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2D3436;--soft:#636e72;--mint:#95E1D3;--mint-deep:#2ba58c;--gold:#ffd84d;--lav:#9a7fff;
+  --green:#46b05c;--cream:#fffaf2;--radius:22px;
+  --shadow:0 10px 30px rgba(45,52,54,.13);--shadow-lg:0 18px 44px rgba(45,52,54,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,#dff5ef,#fff6e9 72%);min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;padding:2vh 3vw 3vh;gap:1.4vh;
+  /* a small screen scrolls — nothing is ever stuck under the browser's bottom bar */
+  padding-bottom:calc(2vh + env(safe-area-inset-bottom))}
+.eyebrow{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(.85rem,1.6vw,1.1rem);
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mint-deep)}
+h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(1.55rem,4.6vh,2.9rem);line-height:1.1;
+  text-align:center;color:#1d7a66;text-shadow:0 2px 0 #fff}
+.accent-line{width:110px;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--mint),var(--lav))}
+.stage{background:var(--cream);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:clamp(12px,1.8vh,20px) clamp(14px,2vw,26px);text-align:center;width:min(980px,100%)}
+.facestrip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:1.2vh}
+.facestrip img{width:clamp(52px,9vh,82px);height:clamp(52px,9vh,82px);border-radius:16px;background:#fff;
+  border:3px solid #dfe9e2;box-shadow:var(--shadow)}
+.menurow{display:flex;gap:.6em;flex-wrap:wrap;justify-content:center}
+.chip{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1rem,2.2vh,1.3rem);border:2px solid #cfd8dc;
+  background:#fff;color:var(--soft);cursor:pointer;border-radius:99px;padding:.42em 1.05em;transition:all .15s ease}
+.chip:hover{transform:translateY(-2px);border-color:var(--mint-deep);color:var(--ink)}
+.chip.done{border-color:var(--green);color:var(--green)}
+.startbtn{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(1.25rem,3vh,1.8rem);color:#fff;
+  background:var(--mint-deep);border:none;border-radius:99px;padding:.55em 1.6em;cursor:pointer;
+  box-shadow:0 6px 0 #1d7a66;margin-top:1.4vh}
+.startbtn:active{transform:translateY(3px);box-shadow:0 3px 0 #1d7a66}
+.menuline{margin-top:1vh;color:var(--soft);font-weight:700;font-size:clamp(.85rem,1.8vh,1.05rem)}
+.othertasks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.4vh}
+.taskbtn{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(.95rem,2vh,1.15rem);color:#fff;
+  background:#74b9ff;border:none;border-radius:99px;padding:.45em 1.2em;cursor:pointer;
+  box-shadow:0 4px 0 #4a93d6;text-decoration:none;display:inline-block}
+.taskbtn.purple{background:#a29bfe;box-shadow:0 4px 0 #7a72d6}
+.taskbtn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.backline{margin-top:1vh}
+.backline a,.backbtn{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(.9rem,1.9vh,1.1rem);
+  background:#fff;color:var(--soft);border:none;border-radius:99px;padding:.4em 1em;text-decoration:none;
+  box-shadow:var(--shadow);display:inline-block;cursor:pointer}
+/* ---------- game view ---------- */
+#game{display:none;flex-direction:column;align-items:center;gap:1.3vh;width:min(980px,100%)}
+.promptbar{display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:22px;
+  box-shadow:var(--shadow);padding:.5em 1.1em;width:100%}
+.speakbtn{border:none;background:var(--gold);border-radius:50%;width:2.4em;height:2.4em;
+  font-size:clamp(1.1rem,2.2vh,1.5rem);cursor:pointer;flex:none;box-shadow:0 3px 0 #d9ab24;line-height:1}
+.speakbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9ab24}
+.ptext{flex:1;text-align:left;min-width:0}
+#prompt{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.1rem,2.6vh,1.6rem);line-height:1.2}
+.hint{font-weight:700;font-size:clamp(.8rem,1.7vh,1.02rem);color:var(--soft);line-height:1.25}
+#lives{margin-left:auto;font-weight:900;font-size:clamp(1.05rem,2.4vh,1.5rem);letter-spacing:2px;flex:none;white-space:nowrap}
+#lives.hurt{animation:hurt .4s}
+@keyframes hurt{0%{transform:scale(1.3);filter:brightness(1.6)}100%{transform:scale(1)}}
+.board{display:flex;flex-direction:column;align-items:center;gap:1.5vh;width:100%}
+.bigline{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.6rem,5.2vh,2.9rem);line-height:1.15;
+  color:var(--ink);text-align:center;background:#fff;border-radius:22px;padding:.22em .8em;box-shadow:var(--shadow)}
+.face{display:block;width:min(29vh,32vw);height:auto;border-radius:22px;background:#fff;box-shadow:var(--shadow-lg)}
+.emoji-big{font-size:min(20vh,22vw);line-height:1.15}
+.chiprow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.wordbtn{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.45rem,4.2vh,2.4rem);color:var(--ink);
+  background:#fff;border:4px solid #dfe9f2;border-radius:20px;min-width:2.2em;padding:.28em .85em;cursor:pointer;
+  box-shadow:var(--shadow);transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
+.wordbtn:hover{transform:translateY(-3px)}
+.wordbtn.ok{background:#e9f9ec;border-color:var(--green);box-shadow:0 0 0 6px #bfe8c9;cursor:default}
+.wordbtn.glow{background:#fff6d8;border-color:var(--gold);box-shadow:0 0 0 8px #ffeaa0;cursor:default}
+.wordbtn:disabled{cursor:default}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
+.pop{animation:pop .5s cubic-bezier(.2,2.2,.4,1)}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.reveal-line{min-height:1.6em;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.15rem,3vh,1.9rem);
+  color:#1d7a66;opacity:0;transition:opacity .3s;text-align:center}
+.reveal-line.show{opacity:1}
+.hud{display:flex;gap:12px;align-items:center;width:100%;justify-content:center}
+.backbtn{box-shadow:var(--shadow)}
+#counter{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1rem,2.2vh,1.4rem);color:#fff;
+  background:#74b9ff;border-radius:99px;padding:.3em 1em;box-shadow:var(--shadow)}
+.banner{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(29,93,138,.35);z-index:60}
+.banner.on{display:flex}
+.banner .card{background:var(--cream);border-radius:26px;border:5px solid var(--gold);box-shadow:var(--shadow-lg);
+  padding:4vh 5vw;text-align:center;max-width:88vw;animation:pop .45s cubic-bezier(.2,2.2,.4,1)}
+.banner h2{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(1.5rem,4.4vh,2.5rem);color:#1d7a66;margin-bottom:.4em}
+.banner p{font-size:clamp(1.05rem,2.4vh,1.4rem);color:var(--soft);margin-bottom:1em;font-weight:700}
+.banner button{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.05rem,2.4vh,1.4rem);border:none;
+  border-radius:99px;padding:.6em 1.4em;margin:.25em;cursor:pointer;color:#fff;background:var(--mint-deep);
+  box-shadow:0 5px 0 #1d7a66}
+.banner button.alt{background:#74b9ff;box-shadow:0 5px 0 #4a93d6}
+.banner button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+@media (min-width:701px){body{justify-content:center}}
+@media (max-width:700px){
+  /* in a game on a phone: the page header steps aside and the escape row rides the TOP */
+  body.ingame .eyebrow,body.ingame h1,body.ingame .accent-line{display:none}
+  body.ingame #game .hud{order:-1;margin-bottom:.2vh}
+  body.ingame #game{gap:1vh}
+  .face{width:min(25vh,46vw)}
+  .promptbar{border-radius:18px}
+}
+</style>
+</head>
+<body>
+<div class="eyebrow">Домашнее задание 🏠</div>
+<h1>Adjectives 🙂 — Yes or No?</h1>
+<div class="accent-line"></div>
+
+<div class="stage" id="menu">
+  <div class="facestrip" id="facestrip"></div>
+  <div class="menurow" id="menuchips"></div>
+  <button class="startbtn" id="bigstart" type="button">▶ Играть!</button>
+  <div class="menuline">Четыре игры — играй по порядку или выбирай!</div>
+  <div class="othertasks">
+    <a class="taskbtn purple" href="https://wordwall.net/resource/85769125" target="_blank" rel="noopener">🎮 Wordwall — adjectives</a>
+    <a class="taskbtn" href="../typing/home-row-05-sdfjkl.html" target="_blank" rel="noopener">⌨️ Typing — урок 5</a>
+  </div>
+  <div class="menuline">Сделал? Вернись на карточку и поставь галочку ☑️</div>
+  <div class="backline"><a href="../p/kb1/hw.html">← к карточке заданий</a></div>
+</div>
+
+<div id="game">
+  <div class="promptbar">
+    <button class="speakbtn" id="speak" type="button" aria-label="Послушать ещё раз">🔊</button>
+    <div class="ptext">
+      <div id="prompt"></div>
+      <div class="hint" id="hint"></div>
+    </div>
+    <div id="lives" aria-label="сердечки"></div>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="reveal-line" id="reveal"></div>
+  <div class="hud">
+    <button class="backbtn" id="back" type="button">← все игры</button>
+    <div id="counter">1 / 6</div>
+  </div>
+</div>
+
+<div class="banner" id="banner">
+  <div class="card">
+    <h2 id="bh"></h2>
+    <p id="bp"></p>
+    <button id="bagain" type="button">↺ Ещё раз</button>
+    <button class="alt" id="bback" type="button">← все игры</button>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- data ---------- */
+var MEDIA='../../media/kb1-u4-l20-hw-face-';
+var WORDS=['sad','beautiful','happy','ugly','young','old'];
+var WHO={sad:'he',beautiful:'she',happy:'she',ugly:'he',young:'she',old:'he'};
+/* the worksheet «Write yes/no»: the picture, the sentence, is it right */
+var YESNO=[
+  {f:'sad',       s:'He is happy.',      a:false},
+  {f:'ugly',      s:'He is ugly.',       a:true},
+  {f:'happy',     s:'She is happy.',     a:true},
+  {f:'young',     s:'She is old.',       a:false},
+  {f:'beautiful', s:'She is beautiful.', a:true},
+  {f:'sad',       s:'He is sad.',        a:true}
+];
+/* the worksheet «Is your … or …?» — about the child's own family, no wrong answer */
+var OWN=[
+  {e:'👨',q:'Is your dad sad or happy?',        w:'he',a:['sad','happy']},
+  {e:'👩',q:'Is your mum beautiful or ugly?',   w:'she',a:['beautiful','ugly']},
+  {e:'👴',q:'Is your grandpa young or old?',    w:'he',a:['young','old']}
+];
+var BLOCKS=[
+  {name:'🙂 Look and choose',short:'Look and choose',hint:'Посмотри на картинку, нажми 🔊 — послушай и нажми на слово.',done:'🌟 Все шесть слов!'},
+  {name:'✅ Yes or No?',     short:'Yes or No?',    hint:'Верно ли предложение про картинку? Нажми YES или NO.',done:'✅ Yes or No — всё понятно!'},
+  {name:'❤️ Sad or happy?', short:'Sad or happy?',hint:'Про твою семью: нажми свой ответ.',done:'🌟 Вот твоя семья!'},
+  {name:'👦👧 He or She?',   short:'He or She?',    hint:'Кто на картинке — he или she? Нажми.',done:'🌟 He is / She is — супер!'}
+];
+/* the results travel to the homework card: the card reads kb1-u23-games */
+var LKEY='kb1-u23-g',ALLKEY='kb1-u23-games';
+var MAX_LIVES=3;
+
+/* ---------- helpers ---------- */
+var MUTE=/[?&]mute=1/.test(location.search);
+var GSTART=parseInt((location.search.match(/[?&]game=(\d+)/)||[])[1],10);
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function el(id){return document.getElementById(id);}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function anim(node,cls){node.classList.remove(cls);void node.getBoundingClientRect();node.classList.add(cls);}
+function rd(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function wr(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+/* the browser's own voice: Shelley (British — her choice), a little slower.
+   ON A TAP ONLY (her word of 09.12: «The option to listen to upon a click is OK. Let it as it. but don't read
+   automatically. But praise»): nothing is read when a question comes — the 🔊 button reads it; a right
+   answer is praised aloud (a happy word, then the answer). */
+var VOICE=null;
+(function(){ if(MUTE)return; try{
+  if(!window.speechSynthesis)return;
+  /* ?voice=Flo — a named voice instead of the first British one, to hear the others by ear
+     (asked on 09.12: «Can you use other voices?») — the name is matched inside the voice's name */
+  var WANT=(location.search.match(/[?&]voice=([^&]+)/)||[])[1];
+  WANT=WANT?decodeURIComponent(WANT).replace(/\+/g,' ').toLowerCase():null;
+  /* THE VOICE IS SHELLY (her choice of 09.12: «Shelley») — a British voice; on a device that has no Shelley
+     (a phone, a PC) the first British voice of that device speaks, then any English one */
+  function pick(){ var vs=speechSynthesis.getVoices(); if(!vs.length)return;
+    VOICE=(WANT?vs.filter(function(v){return /^en/i.test(v.lang)&&((v.name||'')+' '+(v.voiceURI||'')).toLowerCase().indexOf(WANT)>-1;})[0]:null)
+        ||vs.filter(function(v){return /shelley/i.test((v.name||'')+' '+(v.voiceURI||''))&&/en[-_]GB/i.test((v.lang||'')+' '+(v.voiceURI||''));})[0]
+        ||vs.filter(function(v){return /shelley/i.test((v.name||'')+' '+(v.voiceURI||''))&&/^en/i.test(v.lang||'');})[0]
+        ||vs.filter(function(v){return /en[-_]GB/i.test(v.voiceURI)&&v.localService;})[0]
+        ||vs.filter(function(v){return /en[-_]GB/i.test(v.voiceURI);})[0]
+        ||vs.filter(function(v){return /^en/i.test(v.lang);})[0]||null; }
+  pick(); speechSynthesis.onvoiceschanged=pick;
+}catch(e){} })();
+function speak(text){ if(MUTE||!text)return; try{
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);
+  u.rate=.85; if(VOICE)u.voice=VOICE;
+  speechSynthesis.speak(u);
+}catch(e){} }
+/* the praise bank — never a bare «Yes!»: a happy word, a beat of silence, then the answer */
+var PRAISE=["Good!","Well done!","Good job!","Awesome!","Amazing!","Brilliant!"];
+function praiseWord(){return PRAISE[Math.floor(Math.random()*PRAISE.length)];}
+function speakPraise(content){
+  if(MUTE)return;
+  try{
+    if(!window.speechSynthesis)return;
+    speechSynthesis.cancel();
+    var p=new SpeechSynthesisUtterance(praiseWord());
+    p.rate=1.05;p.pitch=1.25;if(VOICE)p.voice=VOICE;
+    speechSynthesis.speak(p);
+    setTimeout(function(){
+      if(!content)return;
+      var u=new SpeechSynthesisUtterance(content);
+      u.rate=.85;if(VOICE)u.voice=VOICE;
+      speechSynthesis.speak(u);
+    },1000);
+  }catch(e){}
+}
+
+/* ---------- the engine: one question at a time ---------- */
+var curBlock=-1,rounds=[],idx=0,tries=0,busy=false,rights=0,lives=MAX_LIVES,sayLine='';
+var board=el('board'),reveal=el('reveal'),counter=el('counter');
+function setPrompt(t){el('prompt').textContent=t;}
+function setHint(t){el('hint').textContent=t;}
+function setReveal(html){ if(!html){reveal.classList.remove('show');reveal.innerHTML='';}
+  else{reveal.innerHTML=html;reveal.classList.add('show');} }
+function renderLives(hurt){
+  var box=el('lives'),h='';
+  for(var i=0;i<MAX_LIVES;i++)h+=i<lives?'❤️':'🤍';
+  box.textContent=h;
+  if(hurt)anim(box,'hurt');
+}
+function loseLife(){
+  lives--; renderLives(true);
+  if(lives<=0){ gameOver(); return true; }
+  return false;
+}
+function gameOver(){
+  busy=true;
+  el('bh').textContent='💔 Oops!';
+  el('bp').textContent='Слишком много ошибок — попробуй ещё раз!';
+  el('bagain').textContent='↺ Ещё раз';
+  el('banner').classList.add('on');
+}
+function record(b){
+  if(b===2){ wr(LKEY+b,'✓'); }
+  else{
+    var m=(rd(LKEY+b)||'').match(/^(\d+)\/(\d+)$/),prev=m?+m[1]:-1;
+    if(rights>prev)wr(LKEY+b,rights+'/'+rounds.length);
+  }
+  var parts=[];
+  for(var i=0;i<BLOCKS.length;i++){var v=rd(LKEY+i); if(v)parts.push(BLOCKS[i].short+' '+v);}
+  wr(ALLKEY,parts.join(' · '));
+}
+function finish(){
+  record(curBlock);
+  el('bh').textContent=BLOCKS[curBlock].done;
+  el('bp').textContent=(curBlock===2)?'Твоя семья — молодец!':'You did it — well done!';
+  counter.textContent='✓ '+rounds.length+' / '+rounds.length;
+  el('bagain').textContent='↺ Ещё раз';
+  el('banner').classList.add('on');
+}
+function advance(){
+  if(idx>=rounds.length-1){finish();}
+  else{idx++;tries=0;renderRound();}
+}
+function lockAll(btns){btns.forEach(function(b){b.disabled=true;});}
+/* a scored round: the right chip locks green; a wrong one shakes and costs a heart;
+   two misses — the right chip lights up and the answer is shown */
+function bindScored(btns,rightIdx,okLine,lookLine){
+  btns.forEach(function(btn,i){
+    btn.addEventListener('click',function(){
+      if(busy)return;
+      if(i===rightIdx){
+        busy=true;
+        if(tries===0)rights++;
+        btn.classList.add('ok');anim(btn,'pop');lockAll(btns);
+        if(okLine)setReveal(okLine);
+        speakPraise(okLine);
+        setTimeout(advance,1300);
+      }else{
+        tries++;
+        anim(btn,'shake');
+        if(loseLife())return;
+        if(tries>=2){
+          busy=true;lockAll(btns);
+          var rb=btns[rightIdx];rb.classList.add('glow');anim(rb,'pop');
+          if(lookLine){setReveal(lookLine);sayLine=lookLine;}
+          setTimeout(advance,2200);
+        }
+      }
+    });
+  });
+}
+function chipRow(list,cls){
+  var row=document.createElement('div');row.className='chiprow';
+  var btns=list.map(function(t){var b=document.createElement('button');b.type='button';b.className=cls||'wordbtn';b.textContent=t;row.appendChild(b);return b;});
+  board.appendChild(row);
+  return btns;
+}
+function sentence(f){return cap(WHO[f])+' is '+f+'.';}
+
+/* ---------- the four games ---------- */
+function renderG0(){
+  var w=rounds[idx];
+  setPrompt('Tap the word!');setHint(BLOCKS[0].hint);
+  board.innerHTML='<img class="face pop" src="'+MEDIA+w+'.jpg" alt="">';
+  var opts=shuffle(shuffle(WORDS.filter(function(x){return x!==w;})).slice(0,2).concat([w]));
+  var btns=chipRow(opts);
+  sayLine=w;
+  bindScored(btns,opts.indexOf(w),null,w);
+}
+function renderG1(){
+  var r=rounds[idx],truth=sentence(r.f);
+  setPrompt('Yes or No?');setHint(BLOCKS[1].hint);
+  board.innerHTML='<div class="bigline pop">'+r.s+'</div><img class="face pop" src="'+MEDIA+r.f+'.jpg" alt="">';
+  var btns=chipRow(['YES','NO']);
+  sayLine=r.s;
+  bindScored(btns,r.a?0:1,r.a?('Yes! '+r.s):('No. '+truth),truth);
+}
+function renderG2(){
+  var r=OWN[idx];
+  setPrompt('Your family!');setHint(BLOCKS[2].hint);
+  board.innerHTML='<div class="emoji-big pop">'+r.e+'</div><div class="bigline pop">'+r.q+'</div>';
+  var btns=chipRow(r.a);
+  sayLine=r.q;
+  btns.forEach(function(btn,i){
+    btn.addEventListener('click',function(){
+      if(busy)return;
+      busy=true;
+      btn.classList.add('ok');anim(btn,'pop');lockAll(btns);
+      var line=cap(r.w)+' is '+r.a[i]+'.';
+      setReveal(line);speakPraise(line);
+      setTimeout(advance,1300);
+    });
+  });
+}
+function renderG3(){
+  var w=rounds[idx],truth=sentence(w);
+  setPrompt('He or She?');setHint(BLOCKS[3].hint);
+  board.innerHTML='<div class="bigline pop">___ is '+w+'.</div><img class="face pop" src="'+MEDIA+w+'.jpg" alt="">';
+  var btns=chipRow(['He','She']);
+  sayLine=w;
+  bindScored(btns,WHO[w]==='he'?0:1,truth,truth);
+}
+var RENDER=[renderG0,renderG1,renderG2,renderG3];
+function makeRounds(b){
+  if(b===0)return shuffle(WORDS);
+  if(b===1)return shuffle(YESNO);
+  if(b===2)return OWN.slice();
+  return shuffle(WORDS);
+}
+function renderRound(){
+  busy=false;setReveal(null);
+  counter.textContent=(idx+1)+' / '+rounds.length;
+  RENDER[curBlock]();
+}
+
+/* ---------- the shell ---------- */
+function renderMenu(){
+  var row=el('menuchips');row.innerHTML='';
+  BLOCKS.forEach(function(b,i){
+    var c=document.createElement('button');c.type='button';c.className='chip'+(rd(LKEY+i)?' done':'');
+    c.textContent=b.name+(rd(LKEY+i)?' ✓':'');
+    c.addEventListener('click',function(){startBlock(i);});
+    row.appendChild(c);
+  });
+}
+function stopVoice(){ try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){} }
+function showMenu(){
+  curBlock=-1;busy=false;stopVoice();
+  el('menu').style.display='';
+  el('game').style.display='none';
+  el('banner').classList.remove('on');
+  document.body.classList.remove('ingame');
+  renderMenu();
+}
+function startBlock(b){
+  curBlock=b;rounds=makeRounds(b);idx=0;tries=0;busy=false;rights=0;
+  lives=MAX_LIVES;renderLives(false);
+  el('lives').style.display=(b===2)?'none':'';
+  el('speak').style.display='';
+  el('menu').style.display='none';
+  el('game').style.display='flex';
+  el('banner').classList.remove('on');
+  document.body.classList.add('ingame');
+  window.scrollTo(0,0);
+  renderRound();
+}
+el('facestrip').innerHTML=WORDS.map(function(w){return '<img src="'+MEDIA+w+'.jpg" alt="">';}).join('');
+el('bigstart').addEventListener('click',function(){
+  var first=0;
+  for(var i=0;i<BLOCKS.length;i++){ if(!rd(LKEY+i)){first=i;break;} }
+  startBlock(first);
+});
+el('speak').addEventListener('click',function(){speak(sayLine);});
+el('back').addEventListener('click',function(){stopVoice();showMenu();});
+el('bback').addEventListener('click',function(){stopVoice();showMenu();});
+el('bagain').addEventListener('click',function(){startBlock(curBlock);});
+showMenu();
+if(!isNaN(GSTART)&&BLOCKS[GSTART])startBlock(GSTART);
+})();
+</script>
+</body>
+</html>
