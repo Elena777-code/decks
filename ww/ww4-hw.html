@@ -13,7 +13,12 @@
    loss-proof queue. The identity row is the group pages' twin of the WHO gate: the name + the first
    letter of the surname. The cartoon game's score arrives from ITS OWN localStorage keys (the page's
    game-score channel) — nothing is changed in the shared game.
-   Paper & sage, LIGHT ONLY, phone-first, English only. NO ANSWER KEYS here. */
+   Paper & sage, LIGHT ONLY, phone-first, English only. NO ANSWER KEYS here.
+   v2 (09.12.2026, her two points after the publish): the Workbook oval carries p. 11 too — its track
+   1.1 was a broken file in the Library (now repaired), so the class could not do ex. 2–3; and THE
+   FIFTEEN SENTENCES STAND ON THE PAGE («I can't see the sentences to correct» — the deck's cover
+   hid them behind a next-click): each sentence shows the right one + the slip on a tap, as in the
+   deck; the deck stays as a link that opens from sentence 1. */
 :root{
   --paper:#FBFAF7; --ink:#23272E; --ink-soft:#8B8578; --line:#E4E0D6;
   --accent:#14655A; --accent-soft:#EDF3F0; --err:#C0262E;
@@ -72,6 +77,29 @@ h2{font-weight:800;font-size:clamp(1.2rem,4.2vw,1.6rem);letter-spacing:-.01em}
 .panel p{font-size:clamp(.98rem,2.9vw,1.15rem);margin-top:.55em}
 .panel p:first-child{margin-top:0}
 .panel audio{display:block;width:100%;height:44px;margin-top:.4em}
+.panel .ph{margin-top:1.05em;font-weight:800;font-size:clamp(1.05rem,3.1vw,1.22rem);color:var(--accent)}
+.panel audio + .ph{margin-top:.9em}
+/* the fifteen sentences — ON THE PAGE: the sentence as it was said stays; a tap adds the right one + the slip */
+.sents{margin:.75em 0 .2em .35em;display:flex;flex-direction:column;gap:.55em}
+.sent{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.75em .95em .8em;cursor:pointer;
+  transition:border-color .15s ease}
+.sent:hover{border-color:var(--accent)}
+.sent:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sent.shown{border-color:var(--accent)}
+.snum{display:inline-block;min-width:1.75em;text-align:center;font-size:.78em;color:#fff;background:var(--accent);
+  border-radius:99px;padding:.16em .6em;margin-right:.5em;vertical-align:.16em;letter-spacing:.02em}
+.sent .said{font-weight:700;font-size:clamp(1.02rem,3vw,1.2rem);line-height:1.45}
+.sent .front{margin-top:.35em;font-size:clamp(.9rem,2.7vw,1.02rem);font-weight:600;color:var(--accent)}
+.sent.shown .front{display:none}
+.sent .back{display:none;font-weight:600;font-size:clamp(1.02rem,3vw,1.2rem);line-height:1.45;color:var(--ink)}
+.sent.shown .back{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sent .back strong{color:var(--accent)}
+.sent .slip{display:block;margin-top:.35em;font-size:clamp(.86rem,2.5vw,.98rem);color:var(--ink-soft);font-weight:600}
+.decklink{margin:.35em 0 0 .3em;font-size:clamp(.9rem,2.7vw,1.02rem);color:var(--ink-soft);font-weight:600}
+.decklink a{color:var(--accent);font-weight:800;text-decoration:none}
+.lead{margin-top:.3em;color:var(--ink-soft);font-weight:600;font-size:clamp(.95rem,2.8vw,1.08rem)}
+#sentCard{scroll-margin-top:12px}
 .gline{margin:.6em 0 0 .4em;min-height:1.5em;font-size:clamp(.9rem,2.7vw,1.05rem);
   color:var(--ink-soft);font-weight:600}
 .progress{margin-top:.9em;font-weight:700;color:var(--ink-soft);font-size:clamp(.95rem,2.8vw,1.1rem)}
@@ -91,20 +119,26 @@ footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(
 </div>
 
 <div class="card now">
-  <h2>Homework · 1.6 Speaking</h2>
+  <h2>Homework · 1.5 and 1.6</h2>
   <div class="idrow">
     <label class="pair name"><span>✏️ Your name:</span><input id="hwName" maxlength="30" autocomplete="off"></label>
     <label class="pair"><span>Surname — first letter:</span><input id="hwInit" maxlength="1" autocomplete="off" autocapitalize="characters" inputmode="text" aria-label="the first letter of your surname"></label>
     <span class="hint" id="idHint"></span>
   </div>
 
-  <!-- 1 · the Workbook — the oval opens the two tracks the page needs (the books-born simplification) -->
-  <div class="oval lav" id="oval1" role="button" tabindex="0" title="the tracks for this page">
+  <!-- 1 · the Workbook — p. 11 (the page the class could not finish: its track was missing) and p. 12;
+       the oval opens the panel with the three tracks the two pages need (the books-born simplification) -->
+  <div class="oval lav" id="oval1" role="button" tabindex="0" title="the tracks for these two pages">
     <span class="ic">📓</span>
-    <span class="tx"><span class="tt">1 · Workbook — p. 12, ex. 1–4</span><span class="sub">ex. 1 and ex. 4 need the tracks — tap here for the players</span></span>
+    <span class="tx"><span class="tt">1 · Workbook — pp. 11–12</span><span class="sub">p. 11 ex. 2–3 · p. 12 ex. 1–4 — tap for the tracks</span></span>
     <button class="donechip" id="doneWb" type="button">done</button>
   </div>
   <div class="panel" id="panel1">
+    <p class="ph">WB p. 11</p>
+    <p><b>Ex. 2</b> — 🎧 track 1.1. Listen to an interview with Miles Baker, a projection mapping artist. Put topics a–d in the order he talks about them.</p>
+    <p><b>Ex. 3</b> — 🎧 track 1.1 again. Listen again and complete the notes.</p>
+    <audio controls preload="none" src="../media/ww4-2e-wb-track-1-1.mp3">Your browser cannot play audio.</audio>
+    <p class="ph">WB p. 12</p>
     <p><b>Ex. 1</b> — 🎧 track 1.2. Listen and repeat the phrases.</p>
     <audio controls preload="none" src="../media/ww4-2e-wb-track-1-2.mp3">Your browser cannot play audio.</audio>
     <p><b>Ex. 2</b> — order the words to make questions. <b>Ex. 3</b> — match the questions 1–7 with the responses a–g.</p>
@@ -112,10 +146,12 @@ footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(
     <audio controls preload="none" src="../media/ww4-2e-wb-track-1-3.mp3">Your browser cannot play audio.</audio>
   </div>
 
-  <!-- 2 · the sentences of our lesson -->
-  <div class="oval mint" id="oval2">
+  <!-- 2 · the sentences of our lesson — THEY STAND ON THE PAGE, in the card below (09.12, her word: «I can't
+       see the sentences to correct» — the deck's cover hid them behind a next-click); the answer comes on a tap;
+       a tap on the oval scrolls to them -->
+  <div class="oval mint" id="oval2" role="button" tabindex="0" title="to the sentences">
     <span class="ic">✍️</span>
-    <a class="tx" href="ww4-u1-l6-fix.html"><span class="tt">2 · Fix the mistakes — our fifteen sentences</span><span class="sub">find the slip → say it right → click to check</span></a>
+    <span class="tx"><span class="tt">2 · Fix the mistakes — our fifteen sentences</span><span class="sub">right below ↓ find the slip, tap to check</span></span>
     <button class="donechip" id="doneFix" type="button">done</button>
   </div>
 
@@ -128,6 +164,91 @@ footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(
   <p class="gline" id="gameLine"></p>
 
   <p class="progress" id="progressLine"></p>
+</div>
+
+<div class="card" id="sentCard">
+  <h2>✍️ Fix the mistakes — the fifteen sentences</h2>
+  <p class="lead">Our sentences from the lesson, each with a slip in it. Read the sentence → find the slip → say it right → tap the sentence to check.</p>
+  <div class="sents" id="sents">
+    <!-- fifteen sentences: begin — THE SAME FIFTEEN as the deck ww4-u1-l6-fix.html (its slides 2–16) -->
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 1: tap to check">
+      <p class="said"><span class="snum">1</span>He don’t know how to do his homework, and his mom help him with it.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">He <strong>doesn’t</strong> know how to do his homework, and his mum <strong>helps</strong> him with it.<span class="slip">the slip: the third-person -s ×2</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 2: tap to check">
+      <p class="said"><span class="snum">2</span>He don’t know what he have to do, but he tried to help.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">He <strong>doesn’t</strong> know what he <strong>has</strong> to do, but he tried to help.<span class="slip">the slip: the third-person -s ×2</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 3: tap to check">
+      <p class="said"><span class="snum">3</span>When person get shy.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">When <strong>a</strong> person <strong>gets</strong> shy.<span class="slip">the slip: the -s + the article</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 4: tap to check">
+      <p class="said"><span class="snum">4</span>He nobody tell about it because nobody can buy it.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">He <strong>didn’t tell anybody</strong> about it, because nobody <strong>could</strong> buy it.<span class="slip">the slip: the word order + the tense</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 5: tap to check">
+      <p class="said"><span class="snum">5</span>When I cook at home, I don’t use apron.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">When I cook at home, I don’t use <strong>an</strong> apron.<span class="slip">the slip: the article</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 6: tap to check">
+      <p class="said"><span class="snum">6</span>There is colleagues, maybe.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">There <strong>are</strong> colleagues, maybe.<span class="slip">the slip: there is / there are</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 7: tap to check">
+      <p class="said"><span class="snum">7</span>Teacher asked him a question and he with books answered this question.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back"><strong>The</strong> teacher asked him a question, and he <strong>answered it with the book</strong>.<span class="slip">the slip: the article + the word order</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 8: tap to check">
+      <p class="said"><span class="snum">8</span>I forget to pull out chicken from fridge.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">I <strong>forgot</strong> to take <strong>the</strong> chicken out of <strong>the</strong> fridge.<span class="slip">the slip: the tense + the articles</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 9: tap to check">
+      <p class="said"><span class="snum">9</span>I admit it because I don’t have a brother or sister.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">I <strong>admitted</strong> it, because I don’t have a brother or <strong>a</strong> sister.<span class="slip">the slip: the tense + the article</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 10: tap to check">
+      <p class="said"><span class="snum">10</span>I cooked a pie and it was disgusting because I don’t like cooking and I just tried because my friends tell me I need to cook anything.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">I cooked a pie and it was disgusting because I don’t like cooking and I just tried because my friends <strong>told</strong> me I <strong>needed</strong> to cook <strong>something</strong>.<span class="slip">the slip: the reported past + anything / something</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 11: tap to check">
+      <p class="said"><span class="snum">11</span>Yesterday I did a lot of homework and forget to put it in my bag.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">Yesterday I did a lot of homework and <strong>forgot</strong> to put it in my bag.<span class="slip">the slip: the tense</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 12: tap to check">
+      <p class="said"><span class="snum">12</span>I like our dialogue on this lesson.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">I <strong>liked</strong> our dialogue <strong>in</strong> this lesson.<span class="slip">the slip: the tense + the preposition</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 13: tap to check">
+      <p class="said"><span class="snum">13</span>It was today on the English lesson.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">It was today <strong>at</strong> the English lesson.<span class="slip">the slip: the preposition</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 14: tap to check">
+      <p class="said"><span class="snum">14</span>I asked for help to my best friend and he gave me his book on the lesson.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">I <strong>asked my best friend for</strong> help, and he gave me his book <strong>at</strong> the lesson.<span class="slip">the slip: the word order + the preposition</span></p>
+    </div>
+    <div class="sent" role="button" tabindex="0" aria-label="sentence 15: tap to check">
+      <p class="said"><span class="snum">15</span>I’m asking a person for help when I don’t know what we do in the lessons.</p>
+      <p class="front">▸ say it right — then tap to check</p>
+      <p class="back">I <strong>ask</strong> a person for help when I don’t know what we do in the lessons.<span class="slip">the slip: the present simple for a general truth</span></p>
+    </div>
+    <!-- fifteen sentences: end -->
+    <p class="decklink">▸ the same as a deck — one sentence a slide: <a href="ww4-u1-l6-fix.html#2">open it from sentence 1</a></p>
+  </div>
 </div>
 
 <footer>one permanent link — bookmark it ⭐</footer>
@@ -144,7 +265,7 @@ footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(
   var TAG='WW 4 · homework 1.6 · ';
   var QKEY='ww4-hw-queue',NKEY='ww4-hw-name',IKEY='ww4-hw-initial';
   var DKEYS={doneWb:'ww4-hw-done-16-wb',doneFix:'ww4-hw-done-16-fix',doneCartoon:'ww4-hw-done-16-cartoon'};
-  var LABELS={doneWb:'WB p. 12 (ex. 1–4)',doneFix:'Fix the mistakes (the fifteen sentences)',doneCartoon:'the cartoon — six phrases'};
+  var LABELS={doneWb:'WB p. 11 (ex. 2–3) + p. 12 (ex. 1–4)',doneFix:'Fix the mistakes (the fifteen sentences)',doneCartoon:'the cartoon — six phrases'};
   var G_DONE='share-cartoon-phrases-done',G_QX='share-cartoon-phrases-qx',G_TOTAL=6;
   var nameIn=document.getElementById('hwName'),initIn=document.getElementById('hwInit'),
       hint=document.getElementById('idHint'),gline=document.getElementById('gameLine'),
@@ -248,8 +369,26 @@ footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(
   oval1.addEventListener('click',function(e){if(e.target.closest('button,a,audio,input'))return;flipPanel()});
   oval1.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flipPanel()}});
 
-  /* ovals 2 and 3 — the WHOLE oval follows its link (the pointer promised it); only the chip keeps its own tap */
-  ['oval2','oval3'].forEach(function(id){
+  /* the fifteen sentences — a tap (or Enter / Space) on a sentence shows the right one + the slip; a second tap hides it */
+  [].slice.call(document.querySelectorAll('.sent')).forEach(function(el){
+    el.addEventListener('click',function(){el.classList.toggle('shown')});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.classList.toggle('shown')}});
+  });
+
+  /* oval 2 — a tap (or Enter / Space) scrolls to the sentences below; only the chip keeps its own tap */
+  var oval2=document.getElementById('oval2');
+  function toSents(){
+    var c=document.getElementById('sentCard');if(!c||!c.scrollIntoView)return;
+    try{c.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){c.scrollIntoView()}
+    /* SOME VIEWS DROP A SMOOTH SCROLL (the in-app browser does — found 09.12 with a real tap): then jump */
+    setTimeout(function(){if(Math.abs(c.getBoundingClientRect().top)>40)c.scrollIntoView({block:'start'})},700);
+  }
+  oval2.addEventListener('click',function(e){if(e.target.closest('button'))return;toSents()});
+  oval2.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toSents()}});
+
+  /* oval 3 — the WHOLE oval follows its link (the pointer promised it); only the chip keeps its own tap
+  */
+  ['oval3'].forEach(function(id){
     var o=document.getElementById(id);if(!o)return;
     var a=o.querySelector('a');if(!a)return;
     o.addEventListener('click',function(e){if(e.target.closest('button,a'))return;a.click()});
