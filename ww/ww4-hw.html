@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW 4 — Homework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ WW4 homework HUB — ONE permanent link (born 09.12.2026): the group joins the one-link
+   pattern — the address never changes, the newest homework is always the top card.
+   The engine is the GG2.1 hub's (gg/gg2-1-hw.html): the name row + the per-tap reports + the
+   loss-proof queue. The identity row is the group pages' twin of the WHO gate: the name + the first
+   letter of the surname. The cartoon game's score arrives from ITS OWN localStorage keys (the page's
+   game-score channel) — nothing is changed in the shared game.
+   Paper & sage, LIGHT ONLY, phone-first, English only. NO ANSWER KEYS here. */
+:root{
+  --paper:#FBFAF7; --ink:#23272E; --ink-soft:#8B8578; --line:#E4E0D6;
+  --accent:#14655A; --accent-soft:#EDF3F0; --err:#C0262E;
+  --lav:#E7DEFF; --mint:#D5F1E9; --gold:#FBEBB8;
+  --radius:16px; --shadow:0 10px 30px rgba(35,39,46,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#EFECE5;color:var(--ink);
+  min-height:100vh;padding:4vh 4vw 8vh;display:flex;flex-direction:column;gap:2vh;
+  align-items:stretch;max-width:680px;margin:0 auto}
+.eyebrow{font-size:clamp(.8rem,2.6vw,1rem);font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent)}
+h1{font-weight:800;font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.15;letter-spacing:-.01em}
+header{display:flex;flex-direction:column;gap:.9vh}
+.accent-line{width:110px;height:6px;border-radius:99px;background:var(--accent)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:clamp(14px,2.4vh,24px) clamp(16px,3vw,28px)}
+.card.sage{background:var(--accent-soft);border-color:#d5e2dd}
+.card.now{border:3px solid var(--accent)}
+.card p{font-size:clamp(1.05rem,3.1vw,1.3rem);line-height:1.5}
+.b{color:var(--accent)}
+h2{font-weight:800;font-size:clamp(1.2rem,4.2vw,1.6rem);letter-spacing:-.01em}
+/* the identity row — the WHO gate's group twin: the name + the first letter of the surname */
+.idrow{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;margin:.7em 0 .2em;
+  font-weight:700;font-size:clamp(1rem,3vw,1.2rem)}
+.idrow input{border:2px solid var(--line);border-radius:12px;padding:.45em .8em;font:inherit;
+  font-weight:700;background:#fff;color:var(--ink);min-width:0}
+.pair{display:flex;align-items:center;gap:.5em;min-width:0}
+.pair>span{flex:0 0 auto;white-space:nowrap}
+.pair.name{flex:1 1 100%}
+.pair input{flex:1 1 auto}
+.pair #hwInit{flex:0 0 auto;width:2.9em;text-align:center;text-transform:uppercase}
+.idrow input.err{border-color:var(--err)}
+.idrow .hint{flex-basis:100%;font-weight:600;font-size:.86em;color:var(--err);min-height:1.4em}
+/* the ovals — one colour per task; a tick never opens what the oval opens (the chip stops the event) */
+.oval{display:flex;align-items:center;gap:.7em;margin-top:.75em;background:var(--mint);
+  border-radius:999px;padding:.6em .6em .6em 1.05em;box-shadow:var(--shadow);
+  transition:transform .15s ease;cursor:pointer}
+.oval:hover{transform:scale(1.01)}
+.oval .ic{font-size:clamp(1.6rem,5vw,2.1rem);line-height:1}
+.oval .tx{flex:1;min-width:0}
+.oval .tt{display:block;font-weight:800;font-size:clamp(1.02rem,3.1vw,1.25rem);line-height:1.25}
+.oval .sub{display:block;margin-top:.12em;font-size:clamp(.86rem,2.5vw,1rem);color:var(--ink-soft);font-weight:500}
+.oval a{color:inherit;text-decoration:none;display:block}
+.oval.lav{background:var(--lav)}
+.oval.mint{background:var(--mint)}
+.oval.gold{background:var(--gold)}
+.donechip{border:2px solid rgba(35,39,46,.16);background:#fff;border-radius:99px;padding:.26em .9em;
+  font-family:inherit;font-weight:800;font-size:clamp(.95rem,2.8vw,1.12rem);color:var(--ink-soft);
+  cursor:pointer;transition:all .15s ease;white-space:nowrap;flex:0 0 auto}
+.donechip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* the workbook panel: the two tracks the page's exercises need — the books carry the rest */
+.panel{display:none;margin:.7em 0 .1em .35em;padding:.95em 1.05em;background:#fff;
+  border:1px solid var(--line);border-radius:var(--radius)}
+.panel.open{display:block}
+.panel p{font-size:clamp(.98rem,2.9vw,1.15rem);margin-top:.55em}
+.panel p:first-child{margin-top:0}
+.panel audio{display:block;width:100%;height:44px;margin-top:.4em}
+.gline{margin:.6em 0 0 .4em;min-height:1.5em;font-size:clamp(.9rem,2.7vw,1.05rem);
+  color:var(--ink-soft);font-weight:600}
+.progress{margin-top:.9em;font-weight:700;color:var(--ink-soft);font-size:clamp(.95rem,2.8vw,1.1rem)}
+footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(.85rem,2.5vw,1rem);font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">WW 4 · Wider World 4</div>
+  <h1>Homework 🏠</h1>
+  <div class="accent-line"></div>
+</header>
+
+<div class="card sage">
+  <p>🔗 <b class="b">The link never changes!</b> The newest homework is always here, on top. Save this page.</p>
+</div>
+
+<div class="card now">
+  <h2>Homework · 1.6 Speaking</h2>
+  <div class="idrow">
+    <label class="pair name"><span>✏️ Your name:</span><input id="hwName" maxlength="30" autocomplete="off"></label>
+    <label class="pair"><span>Surname — first letter:</span><input id="hwInit" maxlength="1" autocomplete="off" autocapitalize="characters" inputmode="text" aria-label="the first letter of your surname"></label>
+    <span class="hint" id="idHint"></span>
+  </div>
+
+  <!-- 1 · the Workbook — the oval opens the two tracks the page needs (the books-born simplification) -->
+  <div class="oval lav" id="oval1" role="button" tabindex="0" title="the tracks for this page">
+    <span class="ic">📓</span>
+    <span class="tx"><span class="tt">1 · Workbook — p. 12, ex. 1–4</span><span class="sub">ex. 1 and ex. 4 need the tracks — tap here for the players</span></span>
+    <button class="donechip" id="doneWb" type="button">done</button>
+  </div>
+  <div class="panel" id="panel1">
+    <p><b>Ex. 1</b> — 🎧 track 1.2. Listen and repeat the phrases.</p>
+    <audio controls preload="none" src="../media/ww4-2e-wb-track-1-2.mp3">Your browser cannot play audio.</audio>
+    <p><b>Ex. 2</b> — order the words to make questions. <b>Ex. 3</b> — match the questions 1–7 with the responses a–g.</p>
+    <p><b>Ex. 4</b> — complete the dialogue with one word in each gap. Then 🎧 track 1.3 — listen and check.</p>
+    <audio controls preload="none" src="../media/ww4-2e-wb-track-1-3.mp3">Your browser cannot play audio.</audio>
+  </div>
+
+  <!-- 2 · the sentences of our lesson -->
+  <div class="oval mint" id="oval2">
+    <span class="ic">✍️</span>
+    <a class="tx" href="ww4-u1-l6-fix.html"><span class="tt">2 · Fix the mistakes — our fifteen sentences</span><span class="sub">find the slip → say it right → click to check</span></a>
+    <button class="donechip" id="doneFix" type="button">done</button>
+  </div>
+
+  <!-- 3 · the cartoon — the score line under it is the game's own, from its localStorage keys -->
+  <div class="oval gold" id="oval3">
+    <span class="ic">🎬</span>
+    <a class="tx" href="../lib/cartoon-phrases.html"><span class="tt">3 · The cartoon — six phrases to steal</span><span class="sub">watch it, open the six cards, check yourself</span></a>
+    <button class="donechip" id="doneCartoon" type="button">done</button>
+  </div>
+  <p class="gline" id="gameLine"></p>
+
+  <p class="progress" id="progressLine"></p>
+</div>
+
+<footer>one permanent link — bookmark it ⭐</footer>
+
+<script>
+(function(){
+  /* The report rows go to the group's form «WW» (one field «WW HW»), one row per tick:
+     «WW 4 · homework 1.6 · <task> · <Name S.> · done ✓ · <date time>».
+     THE EMPTY-NAME GATE: no tick leaves without the name AND the surname letter.
+     THE LOSS-PROOF SEND: a failed POST queues the row; the queue flushes on the next page open.
+     An untick sends nothing. */
+  var FORM='https://docs.google.com/forms/d/e/1FAIpQLSfdrw8wAuHInZ04meIxRmJKJQytldYj9esdiBUDZ9bc3hwgnw/formResponse';
+  var ENTRY='entry.84121560';
+  var TAG='WW 4 · homework 1.6 · ';
+  var QKEY='ww4-hw-queue',NKEY='ww4-hw-name',IKEY='ww4-hw-initial';
+  var DKEYS={doneWb:'ww4-hw-done-16-wb',doneFix:'ww4-hw-done-16-fix',doneCartoon:'ww4-hw-done-16-cartoon'};
+  var LABELS={doneWb:'WB p. 12 (ex. 1–4)',doneFix:'Fix the mistakes (the fifteen sentences)',doneCartoon:'the cartoon — six phrases'};
+  var G_DONE='share-cartoon-phrases-done',G_QX='share-cartoon-phrases-qx',G_TOTAL=6;
+  var nameIn=document.getElementById('hwName'),initIn=document.getElementById('hwInit'),
+      hint=document.getElementById('idHint'),gline=document.getElementById('gameLine'),
+      prog=document.getElementById('progressLine');
+
+  function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  /* the identity row: remembered on this device, saved on real input only */
+  nameIn.value=ls(NKEY)||'';
+  initIn.value=ls(IKEY)||'';
+  nameIn.addEventListener('input',function(){lsSet(NKEY,nameIn.value.trim());hint.textContent='';nameIn.classList.remove('err')});
+  initIn.addEventListener('input',function(){
+    var v=initIn.value.replace(/[^A-Za-zА-Яа-яЁё]/g,'').toUpperCase().charAt(0);
+    initIn.value=v;lsSet(IKEY,v);hint.textContent='';initIn.classList.remove('err')});
+  function who(){
+    var n=(ls(NKEY)||'').trim(),i=(ls(IKEY)||'').trim().toUpperCase();
+    return {name:n,ok:!!(n&&i.length===1),text:i?n+' '+i+'.':n};
+  }
+  function refuse(chip){
+    var w=who();
+    if(!w.name){nameIn.classList.add('err');nameIn.focus();hint.textContent='Type your name first — the tick travels to your teacher ✈️';chip.textContent='name!'}
+    else{initIn.classList.add('err');initIn.focus();hint.textContent='And the first letter of your surname';chip.textContent='letter!'}
+    setTimeout(function(){paintChips()},1200);
+  }
+
+  /* the cartoon game's score — read from the game's own keys (the game itself sends nothing) */
+  function game(){
+    if(gline){
+      var d={},q={},met=0,n=0,ok=0;
+      try{d=JSON.parse(ls(G_DONE)||'{}')}catch(e){d={}}
+      try{q=JSON.parse(ls(G_QX)||'{}')}catch(e){q={}}
+      Object.keys(d).forEach(function(k){if(d[k])met++});
+      Object.keys(q).forEach(function(k){n++;if(q[k]&&q[k].v==='ok')ok++});
+      if(!Object.keys(d).length&&!n){gline.textContent='🎮 The cartoon’s score shows here after you play — on this device.';return ''}
+      gline.textContent='🎮 On this device: met '+met+' of '+G_TOTAL+' phrase cards · the check — '+
+        (n?(n<G_TOTAL?ok+' right of '+n+' answered':ok+' / '+G_TOTAL):'not started yet');
+      return ' (cards met '+met+' of '+G_TOTAL+(n?' · check '+ok+'/'+n:'')+')';
+    }
+    return '';
+  }
+  window.addEventListener('storage',function(e){if(e.key===G_DONE||e.key===G_QX)game()});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')game()});
+  window.addEventListener('focus',game);
+
+  function progress(){
+    if(!prog)return;
+    var n=Object.keys(DKEYS).filter(function(id){return ls(DKEYS[id])==='1'}).length,t=Object.keys(DKEYS).length;
+    prog.textContent=n===t?'All three ticked — clean sweep! 🎉':'Ticked '+n+' of '+t+(n?' — '+(t-n)+' to go':'');
+  }
+  function paintChips(){
+    Object.keys(DKEYS).forEach(function(id){
+      var c=document.getElementById(id);if(!c)return;
+      var on=ls(DKEYS[id])==='1';
+      c.textContent=on?'✓ done':'done';c.classList.toggle('on',on);
+    });
+    progress();
+  }
+
+  function flushQueue(key){
+    var raw=ls(key);if(!raw)return;
+    var q;try{q=JSON.parse(raw)}catch(e){q=[]}
+    if(!q.length)return;
+    var fd=new FormData();fd.append(ENTRY,q[0]);
+    fetch(FORM,{method:'POST',mode:'no-cors',body:fd}).then(function(){
+      q.shift();lsSet(key,JSON.stringify(q));
+      if(q.length)setTimeout(function(){flushQueue(key)},1500);
+    }).catch(function(){});
+  }
+  function send(row){
+    var fd=new FormData();fd.append(ENTRY,row);
+    fetch(FORM,{method:'POST',mode:'no-cors',body:fd}).catch(function(){
+      try{
+        var q=JSON.parse(ls(QKEY)||'[]');q.push(row);lsSet(QKEY,JSON.stringify(q));
+      }catch(e){}
+    });
+  }
+  Object.keys(DKEYS).forEach(function(id){
+    var chip=document.getElementById(id);if(!chip)return;
+    chip.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(ls(DKEYS[id])!=='1'){
+        var w=who();
+        if(!w.ok){refuse(chip);return}
+        var d=new Date(),p=function(n){return (n<10?'0':'')+n};
+        var stamp=p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());
+        send(TAG+LABELS[id]+(id==='doneCartoon'?game():'')+' · '+w.text+' · done ✓ · '+stamp);
+        lsSet(DKEYS[id],'1');
+        chip.textContent='sent ✓';chip.classList.add('on');progress();
+        setTimeout(paintChips,4000);
+        return;
+      }
+      lsSet(DKEYS[id],'0');            /* an untick sends nothing */
+      paintChips();
+    });
+  });
+
+  /* the workbook oval opens its panel — a tick (or anything inside the panel) never does */
+  var oval1=document.getElementById('oval1'),panel1=document.getElementById('panel1');
+  function flipPanel(){panel1.classList.toggle('open')}
+  oval1.addEventListener('click',function(e){if(e.target.closest('button,a,audio,input'))return;flipPanel()});
+  oval1.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flipPanel()}});
+
+  /* ovals 2 and 3 — the WHOLE oval follows its link (the pointer promised it); only the chip keeps its own tap */
+  ['oval2','oval3'].forEach(function(id){
+    var o=document.getElementById(id);if(!o)return;
+    var a=o.querySelector('a');if(!a)return;
+    o.addEventListener('click',function(e){if(e.target.closest('button,a'))return;a.click()});
+  });
+
+  paintChips();
+  game();
+  flushQueue(QKEY);
+})();
+</script>
+
+</body>
+</html>
