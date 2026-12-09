@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW4 · Unit 1 · 1.6 Speaking · Fix the mistakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#23272E; --ink-soft:#8B8578; --line:#E4E0D6;
+  --accent:#14655A; --accent-soft:#EDF3F0;
+  --gold:#8a6d1d; --gold-soft:#F6EFDC;
+  --radius:14px;
+  --grad:linear-gradient(90deg,#9a7fff,#F03CB0 45%,#FF7A29 75%,#FFC93C);
+  --tblue:#1450C8; --tgreen:#0E7A3D; --tred:#C0262E; --tyellow:#B8860B; --tpurple:#7D3C98;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);
+  overflow:hidden;background:#EFECE5}
+
+#bar{position:fixed;top:0;left:0;height:7px;width:0;z-index:100;
+  background:var(--grad);transition:width .45s cubic-bezier(.22,1,.36,1)}
+#nav{position:fixed;right:max(10px,1.6vw);bottom:calc(10px + .8vh);z-index:100;
+  display:flex;gap:8px;align-items:center;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+  border:1px solid rgba(0,0,0,.08);border-radius:99px;padding:8px 14px;
+  font-size:clamp(.9rem,1.4vw,1.1rem);color:var(--ink)}
+#nav button{border:1px solid var(--line);background:#fff;color:var(--ink);
+  width:2.1em;height:2.1em;border-radius:50%;font-size:1em;cursor:pointer;
+  transition:transform .15s ease, opacity .15s ease}
+#nav button:hover:not(:disabled){transform:scale(1.08);border-color:var(--accent)}
+#nav button:disabled{opacity:.3;cursor:default}
+
+/* flex-shrink guard: nothing on a slide may collapse — the slide scrolls */
+.slide>*{flex-shrink:0}
+.slide{position:absolute;inset:0;padding:8vh 5vw 12vh;
+  display:flex;flex-direction:column;justify-content:flex-start;gap:1.6vh;
+  opacity:0;visibility:hidden;transform:translateX(60px) scale(.985);
+  transition:all .5s cubic-bezier(.22,1,.36,1);overflow:auto;background:var(--paper)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-60px) scale(.985)}
+.slide.active .reveal{animation:rise .6s both}
+.slide.active .reveal:nth-child(2){animation-delay:.08s}
+.slide.active .reveal:nth-child(3){animation-delay:.16s}
+.slide.active .reveal:nth-child(4){animation-delay:.24s}
+.slide.active .reveal:nth-child(5){animation-delay:.32s}
+.slide.active .reveal:nth-child(6){animation-delay:.4s}
+.slide.active .reveal:nth-child(7){animation-delay:.48s}
+.slide.active .reveal:nth-child(8){animation-delay:.56s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:clamp(.8rem,1.25vw,1rem);font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-weight:800;font-size:clamp(1.3rem,2.5vw,2.05rem);line-height:1.18;
+  letter-spacing:-.01em;color:var(--ink)}
+h1 em{color:var(--accent);font-style:normal}
+.rule{width:70px;height:4px;border-radius:99px;background:var(--accent)}
+.stamp{display:inline-block;font-size:clamp(.72rem,1.05vw,.85rem);font-weight:700;
+  color:var(--ink-soft);border:1.5px solid var(--line);border-radius:99px;
+  padding:.14em .7em;background:#fff;letter-spacing:.04em}
+.task{font-size:clamp(1.02rem,1.65vw,1.3rem);line-height:1.5;font-weight:500}
+.task strong{color:var(--accent)}
+.tag{display:inline-block;font-size:clamp(.78rem,1.2vw,.95rem);font-weight:800;
+  letter-spacing:.05em;color:var(--ink-soft);
+  border:1.5px solid var(--line);border-radius:99px;padding:.16em .7em;
+  background:#fff;margin-bottom:.1em;white-space:nowrap}
+.note{font-size:clamp(.88rem,1.3vw,1.02rem);color:var(--ink-soft);font-style:italic;line-height:1.48}
+audio{width:min(460px,92%);height:42px;vertical-align:middle}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(.8rem,1.5vw,1.2rem)}
+.card.tint{background:var(--accent-soft);border-color:#d5e2dd}
+.card.gold{background:var(--gold-soft);border-color:#e8dcb8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.7rem,1.5vw,1.1rem)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.7rem,1.5vw,1.1rem)}
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chip{border:1.5px solid var(--line);border-radius:99px;padding:.26em .8em;
+  font-size:clamp(.92rem,1.5vw,1.2rem);font-weight:600;background:#fff;user-select:none}
+.item{display:flex;gap:.7em;align-items:baseline;padding:.42em 0;
+  border-bottom:1px dashed var(--line);
+  font-size:clamp(1rem,1.7vw,1.32rem);line-height:1.5}
+.item:last-child{border-bottom:none}
+.item .no{font-weight:800;color:var(--accent);min-width:1.4em}
+/* click-to-reveal answers — ANSWERS HIDE, ALWAYS */
+.flip{cursor:pointer;border-radius:8px;transition:background .2s}
+.flip:hover{background:var(--accent-soft)}
+.flip .back{color:var(--accent);opacity:0;transition:opacity .2s;font-weight:700;font-size:.94em;
+  display:inline-block;max-width:0;max-height:1.1em;overflow:hidden;white-space:nowrap;vertical-align:baseline}
+.flip.shown .back{opacity:1;max-width:none;max-height:none;white-space:normal}
+/* a key chip never breaks across a line wrap — it moves whole */
+.back .tq{white-space:nowrap}
+/* the tense colour chips (the standing code; this lesson = past red · cont green · PP purple) */
+.tq{border-radius:8px;padding:.1em .45em;font-weight:700}
+.tq.pres{background:#E1EAF7;border:1.5px solid var(--tblue);color:var(--tblue)}
+.tq.cont{background:#E3F2E5;border:1.5px solid var(--tgreen);color:var(--tgreen)}
+.tq.past{background:#F9E4E1;border:1.5px solid var(--tred);color:var(--tred)}
+.tq.fut{background:#FCF3D5;border:1.5px solid var(--tyellow);color:var(--tyellow)}
+.tq.pp{background:#F1E3F5;border:1.5px solid var(--tpurple);color:var(--tpurple)}
+/* the book's own grammar-focus highlight */
+.hl{background:#E1EAF7;border-radius:4px;padding:0 .18em;font-weight:700;color:#123a7a}
+.hlp{background:#F1E3F5;border-radius:4px;padding:0 .18em;font-weight:700;color:#5b2470}
+.lead-sm{font-size:clamp(.95rem,1.5vw,1.18rem);line-height:1.5;color:#4a463d}
+.lead-sm strong{color:var(--accent)}
+.bigbtn{align-self:flex-start;border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.28em .9em;font-family:'Inter',sans-serif;font-weight:700;
+  font-size:clamp(.85rem,1.3vw,1rem);color:var(--ink-soft);cursor:pointer}
+.bigbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- the chalkboard (the конспект's board moments) ---------- */
+.board-card{background:#1E3A66;border:10px solid #fff;outline:4px solid #A9CCEF;
+  border-radius:18px;padding:clamp(1.2em,4vh,2em) clamp(1.4em,4vw,2.4em);
+  box-shadow:0 20px 50px rgba(30,58,102,.35)}
+.board-line{font-family:'Fredoka',sans-serif;font-weight:500;
+  font-size:clamp(1.25rem,3vw,2.2rem);color:#FDFDF8;line-height:1.5;margin-bottom:.55em}
+.board-line u{text-decoration:none;border-bottom:5px solid #FDFDF8;padding-bottom:.06em}
+.board-line u.tblue{border-bottom-color:#7EB3FF}
+.board-line .tblue{color:#7EB3FF}
+.board-line u.tpurple{border-bottom-color:#D8A8E8}
+.board-line .tpurple{color:#D8A8E8}
+.board-line u.tgreen{border-bottom-color:#8FD8A8}
+.board-line .tgreen{color:#8FD8A8}
+.board-line u.tred{border-bottom-color:#F09A98}
+.board-line .tred{color:#F09A98}
+.board-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 2em;
+  font-family:'Fredoka',sans-serif;font-weight:500;color:#FDFDF8}
+.board-cols .bcol{border-top:4px solid rgba(253,253,248,.55);padding-top:.35em}
+.board-cols .bcol h4{font-size:clamp(1.05rem,2.2vw,1.6rem);letter-spacing:.03em;margin-bottom:.3em}
+
+/* ---------- THE CORNERS V2 — pinned emoji pills ---------- */
+.pill{position:fixed;z-index:150;border:2px solid var(--line);background:rgba(255,255,255,.95);
+  backdrop-filter:blur(8px);color:var(--ink);font-family:'Inter',sans-serif;
+  font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1;
+  padding:.42em .6em;border-radius:99px;cursor:pointer;
+  box-shadow:0 3px 10px rgba(35,39,46,.10);transition:transform .12s,border-color .12s}
+.pill:hover{transform:scale(1.08);border-color:var(--accent)}
+#pardonBtn{top:max(10px,1.6vh);left:max(10px,1.6vw)}
+#annoBtn{top:max(10px,1.6vh);right:max(10px,1.6vw)}
+
+/* ---------- 🙋 Pardon? — the one universal list (top-left popup) ---------- */
+#pq{position:fixed;left:max(10px,1.6vw);top:calc(58px + 1.2vh);z-index:150;width:min(420px,92vw);
+  background:#fff;border:2px solid var(--line);border-radius:16px;padding:.75em .9em .9em;
+  display:none;flex-direction:column;gap:.35em;box-shadow:0 16px 40px rgba(35,39,46,.22)}
+#pq.on{display:flex}
+#pq .pq-head{display:flex;align-items:center;gap:.45em;font-size:.92rem;color:var(--ink-soft);padding:0 .2em .2em}
+#pq .a-sp{flex:1}
+#pq .pq-head button{border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.12em .6em;cursor:pointer;font-family:inherit;font-size:.85rem}
+#pq .pq-head button:hover{border-color:var(--ink-soft)}
+#pq .pqRow{display:flex;align-items:center;gap:.6em;font-size:clamp(1rem,1.9vw,1.2rem);
+  font-weight:600;color:var(--ink);padding:.3em .5em;border-radius:10px;line-height:1.35}
+#pq .pqRow:hover{background:var(--accent-soft)}
+#pq .pqRow .pqE{flex:0 0 1.6em;text-align:center;font-weight:400}
+
+/*ANNO*//*STRIPANNO*//*/ANNO*/
+
+/*TNOTES*//*STRIPTNOTES*//*/TNOTES*/
+
+/* ⛶ read big — fullscreen reading text */
+#fso{position:fixed;inset:0;z-index:190;background:var(--paper);display:none;
+  overflow:auto;padding:6vh 7vw 10vh}
+#fso.open{display:block}
+#fso .fsoinner{max-width:78ch;margin:0 auto;font-size:clamp(1.25rem,2.4vw,1.95rem);
+  line-height:1.65;color:var(--ink)}
+
+@media (max-width:900px){
+  .slide{padding:8vh 5vw 12vh}
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+</style>
+<style>/* THE FILM CUE (standing): Elena films the group for the parents at this slide */
+.filmchip{position:absolute;left:max(12px,1.4vw);bottom:10px;z-index:60;display:inline-flex;align-items:center;gap:.4em;font-weight:700;font-size:clamp(.62rem,.95vw,.8rem);color:#fff;background:#E4572E;padding:.32em .85em;border-radius:99px;box-shadow:0 2px 8px rgba(30,58,102,.25);white-space:nowrap}</style>
+</style>
+
+<style>/* DECK-FIX EXTRAS — the sentence slides */
+.kfl{display:inline-block;color:var(--accent);font-weight:800;font-size:.85em;border:1.5px solid var(--accent);border-radius:99px;padding:.04em .7em;white-space:nowrap}
+.flip:hover .kfl{background:var(--accent);color:#fff}
+.flip.shown .kfl{display:none}
+.snum{display:inline-block;font-size:.58em;color:#fff;background:var(--accent);border-radius:99px;padding:.12em .66em;margin-right:.4em;vertical-align:.18em;letter-spacing:.02em}
+.said{font-size:clamp(1.7rem,3.3vw,2.9rem);line-height:1.2;margin-top:.6vh}
+/* safe centring: short slides sit in the middle, a tall one still starts at its true top */
+.fix>:first-child{margin-top:auto}
+.fix>:last-child{margin-bottom:auto}
+.fix .card{max-width:1180px}
+.ans{margin-top:.6vh;cursor:pointer}
+.ans .front{font-size:clamp(1.02rem,1.65vw,1.3rem);font-weight:600;color:var(--accent)}
+.ans.shown .front{display:none}
+.ans .back{display:block;max-height:0;font-weight:600;font-size:clamp(1.08rem,1.9vw,1.5rem);line-height:1.45;color:var(--ink)}
+.ans.shown .back{max-height:none}
+.ans .back strong{color:var(--accent)}
+.ans .slip{display:block;margin-top:.5em;font-size:clamp(.86rem,1.3vw,1rem);color:var(--ink-soft);font-weight:600}
+.take .card p{margin-top:.25em}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<!-- 1 · COVER -->
+<section class="slide">
+  <div class="eyebrow reveal">Wider World 4 · Second Edition · Unit 1 “You can do it!” · 1.6 Speaking — our sentences</div>
+  <h1 class="reveal">Fix the mistakes — <em>fifteen of our sentences</em></h1>
+  <div class="rule reveal"></div>
+  <p class="task reveal"><strong>How:</strong> read the sentence → find the slip → say it right → click to check. <!-- ww4-u1-l6-fix · build 09.12 · v1 · master: groups/ww4/lessons/012/ww4-fix-012.html --></p>
+  <p class="tag reveal">IN EVERY SENTENCE</p>
+  <div class="chips reveal">
+    <span class="chip">at least one slip — ours, from the lesson</span>
+    <span class="chip">the answer comes on a click</span>
+    <span class="chip">four kinds of slips</span>
+  </div>
+</section>
+
+<!-- 2 · SENTENCE 1 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 1 of 15</div>
+  <h1 class="reveal said"><span class="snum">1</span>He don’t know how to do his homework, and his mom help him with it.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">He <strong>doesn’t</strong> know how to do his homework, and his mum <strong>helps</strong> him with it.<span class="slip">the slip: the third-person -s ×2</span></p>
+  </div>
+</section>
+
+<!-- 3 · SENTENCE 2 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 2 of 15</div>
+  <h1 class="reveal said"><span class="snum">2</span>He don’t know what he have to do, but he tried to help.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">He <strong>doesn’t</strong> know what he <strong>has</strong> to do, but he tried to help.<span class="slip">the slip: the third-person -s ×2</span></p>
+  </div>
+</section>
+
+<!-- 4 · SENTENCE 3 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 3 of 15</div>
+  <h1 class="reveal said"><span class="snum">3</span>When person get shy.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">When <strong>a</strong> person <strong>gets</strong> shy.<span class="slip">the slip: the -s + the article</span></p>
+  </div>
+</section>
+
+<!-- 5 · SENTENCE 4 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 4 of 15</div>
+  <h1 class="reveal said"><span class="snum">4</span>He nobody tell about it because nobody can buy it.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">He <strong>didn’t tell anybody</strong> about it, because nobody <strong>could</strong> buy it.<span class="slip">the slip: the word order + the tense</span></p>
+  </div>
+</section>
+
+<!-- 6 · SENTENCE 5 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 5 of 15</div>
+  <h1 class="reveal said"><span class="snum">5</span>When I cook at home, I don’t use apron.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">When I cook at home, I don’t use <strong>an</strong> apron.<span class="slip">the slip: the article</span></p>
+  </div>
+</section>
+
+<!-- 7 · SENTENCE 6 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 6 of 15</div>
+  <h1 class="reveal said"><span class="snum">6</span>There is colleagues, maybe.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">There <strong>are</strong> colleagues, maybe.<span class="slip">the slip: there is / there are</span></p>
+  </div>
+</section>
+
+<!-- 8 · SENTENCE 7 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 7 of 15</div>
+  <h1 class="reveal said"><span class="snum">7</span>Teacher asked him a question and he with books answered this question.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back"><strong>The</strong> teacher asked him a question, and he <strong>answered it with the book</strong>.<span class="slip">the slip: the article + the word order</span></p>
+  </div>
+</section>
+
+<!-- 9 · SENTENCE 8 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 8 of 15</div>
+  <h1 class="reveal said"><span class="snum">8</span>I forget to pull out chicken from fridge.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">I <strong>forgot</strong> to take <strong>the</strong> chicken out of <strong>the</strong> fridge.<span class="slip">the slip: the tense + the articles</span></p>
+  </div>
+</section>
+
+<!-- 10 · SENTENCE 9 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 9 of 15</div>
+  <h1 class="reveal said"><span class="snum">9</span>I admit it because I don’t have a brother or sister.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">I <strong>admitted</strong> it, because I don’t have a brother or <strong>a</strong> sister.<span class="slip">the slip: the tense + the article</span></p>
+  </div>
+</section>
+
+<!-- 11 · SENTENCE 10 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 10 of 15</div>
+  <h1 class="reveal said"><span class="snum">10</span>I cooked a pie and it was disgusting because I don’t like cooking and I just tried because my friends tell me I need to cook anything.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">I cooked a pie and it was disgusting because I don’t like cooking and I just tried because my friends <strong>told</strong> me I <strong>needed</strong> to cook <strong>something</strong>.<span class="slip">the slip: the reported past + anything / something</span></p>
+  </div>
+</section>
+
+<!-- 12 · SENTENCE 11 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 11 of 15</div>
+  <h1 class="reveal said"><span class="snum">11</span>Yesterday I did a lot of homework and forget to put it in my bag.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">Yesterday I did a lot of homework and <strong>forgot</strong> to put it in my bag.<span class="slip">the slip: the tense</span></p>
+  </div>
+</section>
+
+<!-- 13 · SENTENCE 12 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 12 of 15</div>
+  <h1 class="reveal said"><span class="snum">12</span>I like our dialogue on this lesson.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">I <strong>liked</strong> our dialogue <strong>in</strong> this lesson.<span class="slip">the slip: the tense + the preposition</span></p>
+  </div>
+</section>
+
+<!-- 14 · SENTENCE 13 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 13 of 15</div>
+  <h1 class="reveal said"><span class="snum">13</span>It was today on the English lesson.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">It was today <strong>at</strong> the English lesson.<span class="slip">the slip: the preposition</span></p>
+  </div>
+</section>
+
+<!-- 15 · SENTENCE 14 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 14 of 15</div>
+  <h1 class="reveal said"><span class="snum">14</span>I asked for help to my best friend and he gave me his book on the lesson.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">I <strong>asked my best friend for</strong> help, and he gave me his book <strong>at</strong> the lesson.<span class="slip">the slip: the word order + the preposition</span></p>
+  </div>
+</section>
+
+<!-- 16 · SENTENCE 15 -->
+<section class="slide fix">
+  <div class="eyebrow reveal">Fix the mistake · 15 of 15</div>
+  <h1 class="reveal said"><span class="snum">15</span>I’m asking a person for help when I don’t know what we do in the lessons.</h1>
+  <div class="rule reveal"></div>
+  <div class="card flip ans reveal" onclick="this.classList.toggle('shown')">
+    <p class="front">▸ say it right — then click to check</p>
+    <p class="back">I <strong>ask</strong> a person for help when I don’t know what we do in the lessons.<span class="slip">the slip: the present simple for a general truth</span></p>
+  </div>
+</section>
+
+<!-- 17 · THE TAKE-AWAY -->
+<section class="slide take fix">
+  <div class="eyebrow reveal">To take away</div>
+  <h1 class="reveal">What to watch — <em>four little things</em></h1>
+  <div class="rule reveal"></div>
+  <div class="grid2 reveal">
+    <div class="card"><p class="lead-sm"><strong>he / she / it + -s</strong></p><p class="task">He <strong>doesn’t</strong> know. His mum <strong>helps</strong> him. A person <strong>gets</strong> shy.</p></div>
+    <div class="card"><p class="lead-sm"><strong>a / an / the</strong></p><p class="task"><strong>an</strong> apron · <strong>The</strong> teacher asked · out of <strong>the</strong> fridge</p></div>
+    <div class="card"><p class="lead-sm"><strong>the past form</strong></p><p class="task">forget → <strong>forgot</strong> · admit → <strong>admitted</strong> · tell → <strong>told</strong></p></div>
+    <div class="card"><p class="lead-sm"><strong>little words</strong></p><p class="task"><strong>at</strong> the English lesson · asked <strong>me for</strong> help · cook <strong>something</strong></p></div>
+  </div>
+  <p class="task reveal">Your turn — one line each. 🎬</p>
+  <div class="filmchip" title="the filming moment — 30–60 s of the group for the parents">🎬 Lights, camera, action!</div>
+</section>
+
+<div id="nav">
+  <button id="prev" aria-label="previous">‹</button><span id="counter">1 / 17</span>
+  <button id="next" aria-label="next">›</button><button id="fs" aria-label="fullscreen">⛶</button>
+</div>
+
+<!-- pinned pills — THE CORNERS V2: 🙋 top-left · ✍️ top-right · 🗒 bottom-centre -->
+<button id="pardonBtn" class="pill" title="Pardon? — class phrases (P)">🙋</button>
+<!--TNOTES--><!--/TNOTES-->
+
+<!--TNOTES--><!--/TNOTES-->
+
+<!-- 🙋 Pardon? — the one universal list -->
+<div id="pq">
+  <div class="pq-head"><span>say it in class</span><span class="a-sp"></span>
+    <button id="pqX" title="close (Esc / P)">✕</button></div>
+  <div class="pqRow"><span class="pqE">🙋</span>Pardon?</div>
+  <div class="pqRow"><span class="pqE">❓</span>What does <b>___</b> mean?</div>
+  <div class="pqRow"><span class="pqE">🆘</span>Can you help me?</div>
+  <div class="pqRow"><span class="pqE">🔁</span>Can you repeat, please?</div>
+  <div class="pqRow"><span class="pqE">🇬🇧</span>How do you say <b>___</b> in English?</div>
+  <div class="pqRow"><span class="pqE">🤷</span>I don't understand.</div>
+</div>
+
+<!--ANNO--><!--/ANNO-->
+
+<!-- ⛶ read big -->
+<div id="fso" onclick="this.classList.remove('open')"><div class="fsoinner" id="fsoinner"></div></div>
+
+<script>
+const CH='ww4-u1-l6-fix';
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const bar=document.getElementById('bar'),cnt=document.getElementById('counter'),
+prev=document.getElementById('prev'),next=document.getElementById('next');
+function go(n){
+  if(n<0||n>=slides.length)return;
+  document.querySelectorAll('audio,video').forEach(a=>{try{a.pause()}catch(e){}});
+  slides[i].classList.remove('active');
+  if(n>i)slides[i].classList.add('prev');
+  i=n;const s=slides[i];s.classList.remove('prev');s.classList.add('active');
+  bar.style.width=((i+1)/slides.length*100)+'%';
+  cnt.textContent=(i+1)+' / '+slides.length;
+  history.replaceState(null,'','#'+(i+1));
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+  if(typeof annoFill==='function'&&document.getElementById('anno').classList.contains('on')){annoIdx=n;annoFill()}
+}
+prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+
+/* ---------- ⛶ read big ---------- */
+function openFs(id){document.getElementById('fsoinner').innerHTML=document.getElementById(id).innerHTML;
+  document.getElementById('fso').classList.add('open');}
+
+/* ---------- 🙋 Pardon? (top-left pill, key P) — the one universal list ---------- */
+const pqPanel=document.getElementById('pq');
+function pqToggle(open){pqPanel.classList.toggle('on',open);
+  if(open){const a=document.getElementById('anno');if(a)a.classList.remove('on')}}
+function pqEsc(){if(pqPanel.classList.contains('on')){pqPanel.classList.remove('on');return true}return false}
+document.getElementById('pardonBtn').onclick=()=>pqToggle(!pqPanel.classList.contains('on'));
+document.getElementById('pqX').onclick=()=>pqToggle(false);
+
+/* ---------- keys (the guard first: ⌘/Ctrl/Alt never triggers deck keys) ---------- */
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.metaKey||e.ctrlKey||e.altKey) return; /* ⌘C / Ctrl+C copy must work */
+  if(e.key==='Escape'){
+    if(typeof annoEsc==='function'&&annoEsc())return;
+    if(pqEsc())return;
+    if(typeof notesEsc==='function'&&notesEsc())return;
+    document.getElementById('fso').classList.remove('open');return}
+  if(document.getElementById('fso').classList.contains('open')){
+    if(e.key==='Escape')document.getElementById('fso').classList.remove('open');
+    return}
+  if((e.key==='t'||e.key==='T'||e.key==='е'||e.key==='Е')&&typeof toggleNotes==='function'){e.preventDefault();toggleNotes();return}
+  if((e.key==='p'||e.key==='P'||e.key==='з'||e.key==='З')){e.preventDefault();pqToggle(!pqPanel.classList.contains('on'));return}
+  if(pqPanel.classList.contains('on'))return; /* the list is open — other keys sleep */
+  /* MEDIA key-guard: SPACE pauses a playing track or video instead of flipping */
+  if(e.key===' '){
+    const playing=[...document.querySelectorAll('audio,video')].find(a=>!a.paused);
+    if(playing){playing.pause();return;}
+  }
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key))go(i+1);
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))go(i-1);
+  if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);
+  if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+});
+
+/*TNOTES*//*STRIPTNOTES*//*/TNOTES*/
+
+/*ANNO*//*STRIPANNO*//*/ANNO*/
+
+/* ---------- wheel/touch: a .scroll slide scrolls, never flips ---------- */
+let wt=0;document.addEventListener('wheel',e=>{
+  if(document.getElementById('fso').classList.contains('open'))return;
+  if(e.target.closest('.slide')&&e.target.closest('.slide').classList.contains('scroll'))return;
+  const t=Date.now();if(t-wt<650||Math.abs(e.deltaY)<25)return;wt=t;go(i+(e.deltaY>0?1:-1));
+},{passive:true});
+let tx=0,ty=0;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1));},{passive:true});
+
+/* ---------- boot: deep link #n ---------- */
+const h=parseInt(location.hash.slice(1));
+go(!isNaN(h)&&h>=1&&h<=slides.length?h-1:0);
+
+/* ---------- ready-chime (http/https: chime + reload on save) ---------- */
+(function(){
+  if(!/^https?:$/.test(location.protocol))return;
+  /* LOCAL ONLY (09.12, KB deck-020 s6 — Elena: «It produces a sound, the page reloads»): on a public
+     site the date of a page is not stable — GitHub Pages stamps it with the deploy time of the WHOLE
+     site and its servers disagree by a second, so the watcher read every switch as a new version and
+     chimed + reloaded the open deck again and again mid-lesson. Local addresses only; a public host never polls. */
+  if(!/^(localhost|127\.0\.0\.1|\[::1\]|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})$/.test(location.hostname))return;
+  let last=null,ctx=null;
+  const unlock=()=>{try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==='suspended')ctx.resume();
+  }catch(e){}};
+  addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
+  function chime(){try{unlock();if(!ctx)return;const t=ctx.currentTime;
+    [880,1174.7].forEach((f,n)=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0,t+n*.18);
+      g.gain.linearRampToValueAtTime(.4,t+n*.18+.02);
+      g.gain.exponentialRampToValueAtTime(.001,t+n*.18+.9);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(t+n*.18);o.stop(t+n*.18+1);
+    });
+  }catch(e){}}
+  function poll(){
+    fetch(location.href,{method:'HEAD',cache:'no-store'}).then(r=>{
+      const m=r.headers.get('last-modified');
+      if(!m)return;
+      if(last===null){last=m;return}
+      if(m!==last){last=m;chime();setTimeout(()=>location.reload(),700)}
+    }).catch(()=>{});
+  }
+  poll();setInterval(poll,1500);
+})();
+</script>
+</body>
+</html>
