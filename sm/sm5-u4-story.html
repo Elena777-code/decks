@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SM 5.1 · U4 — The Birthday Meal (Super Minds 5, SB pp. 50–51 + the zero conditional wrap)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* SM 5.1 — Unit 4 "Space restaurant", the story spread (SB pp. 50-51 + the zero conditional wrap) · Tue 15.12 ·
+   the screen copy: the teacher's notes, the ✍️ pill, the presenter shell live on the full copy only */
+:root{
+  --paper:#F6F8FB; --navy:#2C4E80; --navy-deep:#1E3A66; --sky:#A9CCEF;
+  --cheese:#FFC53D; --cheese-soft:#FFF3D6; --stamp:#E4572E;
+  --stamp-soft:#FDEAE3; --mint:#5FBFA0; --ink:#22303F; --ink-soft:#5D6B7A;
+  --white:#ffffff;
+  --shadow:0 10px 30px rgba(34,48,63,.12); --shadow-lg:0 20px 50px rgba(34,48,63,.18);
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--paper);
+  overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* ---------- fixed chrome ---------- */
+#bar{position:fixed;top:0;left:0;right:0;height:7px;z-index:100;background:rgba(169,204,239,.35)}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--cheese),var(--stamp));
+  transition:width .45s cubic-bezier(.22,1,.36,1)}
+#nav{position:fixed;right:max(10px,1.6vw);bottom:calc(10px + .8vh);z-index:100;
+  display:flex;gap:8px;align-items:center;
+  background:rgba(30,58,102,.85);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 14px;
+  font-family:'Fredoka',sans-serif;font-size:clamp(.9rem,1.4vw,1.1rem);color:#fff}
+#nav button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;
+  width:2.1em;height:2.1em;border-radius:50%;font-size:1em;cursor:pointer;
+  transition:transform .15s ease,opacity .15s ease}
+#nav button:hover:not(:disabled){transform:scale(1.08);border-color:var(--cheese)}
+#nav button:disabled{opacity:.3;cursor:default}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;padding:5vh 6vw calc(74px + 2.4vh);
+  display:flex;flex-direction:column;justify-content:flex-start;gap:1.4vh;
+  opacity:0;visibility:hidden;transform:translateX(60px) scale(.985);
+  transition:all .5s cubic-bezier(.22,1,.36,1);overflow:auto}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-60px) scale(.985)}
+/* flex-shrink guard: nothing on a slide may collapse — the slide scrolls */
+.slide>*{flex-shrink:0}
+.slide.active .reveal{animation:rise .6s both}
+.slide.active .reveal:nth-child(2){animation-delay:.08s}
+.slide.active .reveal:nth-child(3){animation-delay:.16s}
+.slide.active .reveal:nth-child(4){animation-delay:.24s}
+.slide.active .reveal:nth-child(5){animation-delay:.32s}
+.slide.active .reveal:nth-child(6){animation-delay:.4s}
+.slide.active .reveal:nth-child(7){animation-delay:.48s}
+.slide.active .reveal:nth-child(8){animation-delay:.56s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---------- text & blocks ---------- */
+.eyebrow{font-family:'Fredoka',sans-serif;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;font-size:clamp(.72rem,1.15vw,.98rem);color:var(--navy);margin-bottom:.2em}
+h1.title{font-family:'Fredoka',sans-serif;font-weight:700;line-height:1.06;margin-bottom:.3em;
+  font-size:clamp(1.9rem,4.2vw,3.6rem)}
+.accent-line{height:8px;width:120px;border-radius:99px;background:linear-gradient(90deg,var(--navy),var(--stamp))}
+h2{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.2rem,2.2vw,1.8rem)}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:clamp(.9rem,1.6vw,1.35rem)}
+.card.sky{background:#E8F1FA}
+.card.cheese{background:var(--cheese-soft)}
+.card.stampc{background:var(--stamp-soft)}
+.row{display:flex;gap:1.2em;align-items:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:.4em}
+.center{text-align:center}
+.mt{margin-top:.65em}
+.muted{color:var(--ink-soft)}
+.task{font-family:'Fredoka',sans-serif;font-weight:500;color:var(--ink);background:var(--cheese-soft);
+  border-radius:14px;padding:.5em 1em;display:inline-block;font-size:clamp(1rem,1.55vw,1.3rem);align-self:flex-start}
+.task::before{content:"🎯 "}
+.hintline{font-size:clamp(.92rem,1.35vw,1.12rem);color:var(--ink-soft);font-style:italic}
+.stamp-box{font-family:'Fredoka',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+  border:3px dashed var(--stamp);border-radius:16px;padding:.5em 1em;color:var(--stamp);
+  background:var(--white);box-shadow:var(--shadow);display:inline-block;font-size:clamp(1rem,1.7vw,1.4rem)}
+.bigq{font-family:'Fredoka',sans-serif;font-weight:600;color:#fff;background:var(--navy);
+  border-radius:99px;padding:.3em 1.1em;display:inline-block;font-size:clamp(1rem,1.6vw,1.3rem);align-self:flex-start}
+.bigq::before{content:"❓ "}
+.bookchip{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy-deep);
+  background:#E8F1FA;border:2px solid var(--sky);border-radius:99px;
+  padding:.35em 1em;display:inline-block;font-size:clamp(.95rem,1.5vw,1.22rem);align-self:flex-start}
+.bookchip::before{content:"🖥 "}
+.stamp-box.big{font-size:clamp(1.3rem,2.6vw,2.2rem);padding:.6em 1.4em}
+
+/* the Wi-Fi attention signal (the class switch, taught 22.09) */
+.wifi-slide{justify-content:center;align-items:center;text-align:center}
+.wifi-ico{font-size:clamp(6rem,16vw,13rem);line-height:1;filter:drop-shadow(0 12px 24px rgba(34,48,63,.18))}
+.wifi-word{font-family:'Fredoka',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  font-size:clamp(2rem,5vw,3.6rem);color:var(--navy);margin-top:.2em}
+
+/* teacher-facing prepare-ahead list (slide 1, EN — standing rules) */
+.prep{display:flex;gap:.7em;align-items:flex-start;padding:.6em .9em;border-radius:14px;
+  background:var(--white);box-shadow:0 4px 12px rgba(34,48,63,.07);margin-bottom:.55em}
+.prep .ico{flex-shrink:0;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.3}
+.prep p{font-size:clamp(.98rem,1.55vw,1.25rem);line-height:1.45}
+.prep b{color:var(--navy)}
+
+/* teacher's notes — muted, small, click to unfold */
+button.tn{align-self:flex-start;border:1.5px solid #C9D8EA;background:var(--white);
+  color:var(--ink-soft);font-family:'Fredoka',sans-serif;font-weight:500;
+  font-size:clamp(.78rem,1.2vw,.95rem);padding:.3em 1em;border-radius:99px;
+  cursor:pointer;transition:all .18s}
+button.tn:hover{border-color:var(--ink-soft);color:var(--ink)}
+button.tn.on{background:var(--ink-soft);color:#fff;border-color:var(--ink-soft)}
+.tnotes{display:none;font-size:clamp(.86rem,1.35vw,1.06rem);color:var(--ink-soft);
+  line-height:1.5;border-left:3px solid var(--sky);padding:.15em 0 .15em 1em}
+.tnotes.open{display:block}
+.tnotes b{color:var(--navy)}
+
+/* numbered reveal items */
+.item{display:flex;gap:.7em;align-items:baseline;padding:.38em .2em;
+  border-bottom:2px dashed rgba(169,204,239,.7);cursor:pointer;border-radius:10px;
+  font-size:clamp(1.18rem,1.95vw,1.55rem);line-height:1.42;transition:background .2s ease;user-select:none}
+.item:last-child{border-bottom:none}
+.item:hover{background:#E8F1FA}
+.item .no{font-family:'Fredoka',sans-serif;font-weight:700;flex:none;color:var(--stamp);font-size:.85em}
+.item .agree{color:#fff;background:var(--navy);border-radius:99px;padding:.05em .55em;
+  font-weight:700;font-style:normal;opacity:0;transition:opacity .2s;white-space:nowrap}
+.item .agree.wrap{white-space:normal}
+.item.shown .agree{opacity:1}
+.item.shown{cursor:default}
+.item.shown:hover{background:transparent}
+.item s{color:var(--ink-soft)}
+
+/* word chips (the presentation slide — new material shows) */
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.45em}
+.wordgrid .wc{display:flex;gap:.5em;align-items:center;background:var(--white);
+  border:2px solid var(--sky);border-radius:12px;padding:.35em .6em;
+  font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.25;
+  font-size:clamp(1rem,1.7vw,1.35rem)}
+.wordgrid .wc .no{color:var(--stamp);font-weight:700;font-size:.8em;flex:none}
+
+/* speaking frames */
+.frame{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--ink);
+  font-size:clamp(1.3rem,2.4vw,1.95rem);line-height:1.5;padding:.5em .9em;border-radius:16px;
+  background:var(--white);box-shadow:0 6px 16px rgba(34,48,63,.08)}
+.frame .slot{color:var(--stamp)}
+.frame.small{font-size:clamp(1.1rem,1.9vw,1.55rem)}
+
+/* word bank strip */
+.bank{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center}
+.bank span{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1rem,1.7vw,1.35rem);
+  padding:.15em .7em;border-radius:99px;background:var(--cheese-soft);color:var(--navy)}
+
+/* project-style steps */
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:.6em}
+.steps .step{display:flex;gap:.8em;align-items:center;padding:.7em 1em;border-radius:16px;
+  background:var(--white);box-shadow:0 6px 16px rgba(34,48,63,.08);
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.15rem,2vw,1.6rem)}
+.steps .step .n{flex-shrink:0;width:1.9em;height:1.9em;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--cheese));display:grid;place-items:center;color:#fff}
+
+/* homework */
+.hw-step{display:flex;gap:.8em;align-items:flex-start;padding:.7em 1em;border-radius:14px;
+  background:var(--white);box-shadow:0 6px 16px rgba(34,48,63,.08);margin-bottom:.7em}
+.hw-step .n{flex-shrink:0;width:1.8em;height:1.8em;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--cheese));display:grid;place-items:center;
+  font-family:'Fredoka',sans-serif;font-weight:700;color:#fff}
+.hw-step p{font-size:clamp(1.02rem,1.62vw,1.32rem);line-height:1.5}
+.hw-step .en{font-family:'Fredoka',sans-serif;color:var(--navy);font-weight:600}
+
+/* the jump chip — skip forward to the goodbye */
+button.jump{align-self:center;border:2px dashed var(--navy);background:var(--white);color:var(--navy);
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(.95rem,1.5vw,1.2rem);
+  padding:.35em 1.2em;border-radius:99px;cursor:pointer;transition:all .18s}
+button.jump:hover{background:var(--navy);color:#fff}
+
+/* the board card — the TB's "write X on the board" becomes a slide (Elena's standing rule, 13.10) */
+.board-card{background:var(--navy-deep);border:10px solid var(--white);outline:4px solid var(--sky);
+  border-radius:18px;padding:clamp(1em,4vh,2em) clamp(1.4em,4vw,2.4em);box-shadow:var(--shadow-lg)}
+.board-word{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(2.6rem,8vw,6.2rem);
+  color:#FDFDF8;letter-spacing:.02em}
+
+/* presenter view (T / 🖥) */
+#pv{position:fixed;inset:0;z-index:300;background:#1E3A66;display:none;
+  grid-template-rows:auto 1fr auto;gap:1vh;padding:2vh 2vw}
+body.presenter #pv{display:grid}
+body.presenter .slide,body.presenter #bar,body.presenter #nav,body.presenter #annoBtn,body.presenter #pardonBtn{display:none!important}
+#pv .head{display:flex;align-items:center;gap:1em;color:#fff;
+  font-family:'Fredoka',sans-serif;font-size:clamp(1rem,1.6vw,1.3rem)}
+#pv .head button{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;
+  border-radius:99px;padding:.3em 1em;font-family:'Fredoka',sans-serif;font-size:.9em;cursor:pointer}
+#pv .head button:hover{background:rgba(255,255,255,.15)}
+#pv .head .cnt{margin-left:auto;background:rgba(255,255,255,.12);border-radius:99px;padding:.2em .9em}
+#pv .panes{display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;min-height:0}
+#pv .pane{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow-lg)}
+#pv .pane iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+#pv .pane .lbl{position:absolute;top:8px;left:10px;z-index:2;background:rgba(30,58,102,.85);color:#fff;
+  font-family:'Fredoka',sans-serif;font-size:.8rem;border-radius:99px;padding:.15em .8em;letter-spacing:.08em}
+#pv .notes{background:rgba(255,255,255,.08);border-radius:14px;padding:1em 1.2em;color:#F5F3EE;
+  font-size:clamp(.95rem,1.5vw,1.2rem);line-height:1.5;overflow:auto}
+#pv .notes b{color:var(--cheese)}
+body.embed #nav,body.embed #bar,body.embed #annoBtn,body.embed #pardonBtn{display:none!important}
+
+/* ---------- 🙋 Pardon? — fullscreen overlay, pill top-LEFT (corners V2) ---------- */
+#pardonBtn{position:fixed;top:calc(10px + .8vh);left:max(10px,1.6vw);z-index:100;
+  width:2.5em;height:2.5em;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:rgba(30,58,102,.85);backdrop-filter:blur(10px);color:#fff;font-size:1.1rem;
+  cursor:pointer;transition:transform .15s ease}
+#pardonBtn:hover{transform:scale(1.08);border-color:var(--cheese)}
+#pardon{position:fixed;inset:0;z-index:220;background:rgba(246,248,251,.985);display:none;
+  flex-direction:column;align-items:center;justify-content:center;padding:4vh 6vw;overflow:auto}
+#pardon.open{display:flex}
+#pardon .closer{position:absolute;top:2.2vh;right:max(10px,1.6vw);font-family:'Fredoka',sans-serif;
+  font-weight:700;font-size:clamp(.9rem,1.4vw,1.15rem);color:var(--ink-soft);cursor:pointer}
+#pardon .closer:hover{color:var(--ink)}
+#pardon .phead{font-family:'Fredoka',sans-serif;font-weight:700;color:var(--navy);
+  font-size:clamp(1.4rem,2.6vw,2.1rem);margin-bottom:2vh}
+#pardon .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:.8em;max-width:920px}
+#pardon .pcard{background:var(--white);border:2px solid var(--sky);border-radius:16px;
+  padding:.9em 1.1em;font-family:'Fredoka',sans-serif;font-weight:600;
+  font-size:clamp(1.1rem,2vw,1.55rem);line-height:1.4;box-shadow:0 6px 16px rgba(34,48,63,.08)}
+#pardon .pcard .ico{font-size:1.15em;margin-right:.35em}
+
+/* ---------- ✍️ V2 lesson-log — the window top-RIGHT (corners V2):
+   the d: · //: rows + the 3-line free space + fix:, ⌘S = save + close.
+   Auto-sends over http (POST /report); on the iPad 📋 copy is the way. ---------- */
+#annoBtn{position:fixed;top:calc(10px + .8vh);right:max(10px,1.6vw);z-index:100;
+  width:2.5em;height:2.5em;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:rgba(30,58,102,.85);backdrop-filter:blur(10px);color:#fff;font-size:1.1rem;
+  cursor:pointer;transition:transform .15s ease}
+#annoBtn:hover{transform:scale(1.08);border-color:var(--cheese)}
+#anno{position:fixed;right:max(10px,1.6vw);top:calc(58px + 1.2vh);z-index:150;width:min(430px,92vw);
+  background:var(--white);border-radius:16px;box-shadow:var(--shadow-lg);padding:.8em .9em;
+  display:none;flex-direction:column;gap:.5em}
+#anno.on{display:flex;animation:rise .25s both}
+#anno .a-head{display:flex;align-items:center;gap:.45em;font-family:'Fredoka',sans-serif;
+  font-size:.92rem;color:var(--navy-deep)}
+#anno .a-sp{flex:1}
+#anno .a-head button{border:1.5px solid #C9D8EA;background:var(--white);border-radius:99px;
+  padding:.12em .6em;cursor:pointer;font-family:'Fredoka',sans-serif;font-size:.85rem;color:var(--ink-soft)}
+#anno .a-head button:hover{border-color:var(--ink-soft);color:var(--ink)}
+#anno #annoTick{border:none;border-radius:99px;padding:.3em 1em;cursor:pointer;
+  font-family:'Fredoka',sans-serif;font-size:.9rem;font-weight:700;background:#eef1f5;color:var(--ink)}
+#anno #annoTick.on{background:var(--mint);color:#fff}
+#annoRows{display:flex;flex-direction:column;gap:.45em}
+.arow{display:flex;gap:.5em;align-items:center}
+.arow label{flex:0 0 3.1em;text-align:right;font-weight:800;font-size:.9rem;
+  color:var(--ink-soft);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.arow input{flex:1;min-width:0;border:2px solid #E1E9F4;border-radius:10px;
+  padding:.34em .55em;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--ink);background:var(--white)}
+.arow input:focus{outline:none;border-color:var(--sky)}
+.arow.free{margin-top:.2em}
+.arow.free textarea,.arow.fix textarea{flex:1;min-width:0;border:2px dashed #D8DEE6;border-radius:10px;
+  padding:.34em .55em;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--ink);
+  background:var(--white);resize:vertical;min-height:3.4em}
+.arow.free textarea:focus,.arow.fix textarea:focus{outline:none;border-color:var(--sky)}
+.arow.free textarea::placeholder,.arow.fix textarea::placeholder{color:#9AA7B3;font-style:italic}
+#anno .a-foot{display:flex;align-items:center;gap:.6em}
+#anno .a-foot button{border:none;border-radius:99px;padding:.28em 1em;cursor:pointer;
+  font-family:'Fredoka',sans-serif;font-size:.85rem;font-weight:600;background:#eef1f5;color:var(--ink)}
+#anno .a-foot button:hover{background:var(--navy);color:#fff}
+#anno .a-foot .a-hint{font-size:.74rem;color:var(--ink-soft);font-style:italic}
+#annoDone{font-weight:700}
+#annoRep{position:fixed;inset:0;z-index:260;background:rgba(34,48,63,.45);display:none;
+  align-items:center;justify-content:center;padding:4vh 4vw}
+#annoRep.on{display:flex;animation:rise .25s both}
+#annoRep .a-rep-card{background:var(--white);border-radius:18px;box-shadow:var(--shadow-lg);
+  padding:1em 1.1em;width:min(560px,92vw);display:flex;flex-direction:column;gap:.6em}
+#annoRepText{width:100%;min-height:220px;resize:vertical;border:2px solid #E1E9F4;border-radius:12px;
+  padding:.6em .7em;font-family:ui-monospace,Menlo,monospace;font-size:.88rem;color:var(--ink)}
+#annoRep .a-head b{font-family:'Fredoka',sans-serif;color:var(--navy-deep)}
+#annoRep .a-foot{display:flex;gap:.6em;align-items:center}
+#annoRep .a-foot button{border:none;border-radius:99px;padding:.28em 1em;cursor:pointer;
+  font-family:'Fredoka',sans-serif;font-size:.85rem;font-weight:600;background:#eef1f5;color:var(--ink)}
+#annoRep .a-foot button:hover{background:var(--navy);color:#fff}
+#annoRepCopy{background:var(--navy)!important;color:#fff!important}
+
+@media (max-width:900px){
+  .slide{padding:4.5vh 5vw calc(74px + 2.4vh)}
+  #pv .panes{grid-template-columns:1fr}
+}
+/* THE CORNERS V2 (Elena, 04.10): Pardon top-left · ✍️ top-right ·
+   emoji-only pills (names in tooltips). The SM5 inline notes buttons
+   stay — the rule governs the fixed corner pills. */
+.slide{padding-top:8.5vh}
+/* slide 1 fits the board at 1440×900 without scrolling (seven prep rows) */
+.slide:first-of-type .prep{margin-bottom:.4em;padding:.5em .85em}
+.slide:first-of-type .prep p{font-size:clamp(.9rem,1.38vw,1.1rem)}
+.slide:first-of-type{gap:.9vh}
+</style>
+<!-- sm5-u4-story · build 15.12 · v1 · full → screen copy (stamp-less; notes, the ✍️ pill, the presenter shell and the teacher-only prep rows stripped) -->
+</head>
+<body>
+
+<div id="bar"><i></i></div>
+
+<main id="deck">
+
+  <!-- SLIDE 1 · PREPARE-AHEAD (teacher-facing, EN — start the class from slide 2) -->
+  <section class="slide">
+    <div class="eyebrow reveal">SM 5.1 · tuesday 15 december · Super Minds 5 · unit 4 story · SB pp. 50–51 + the zero conditional wrap</div>
+    <h1 class="title reveal">Prepare ahead 🧰</h1>
+    <div class="accent-line reveal"></div>
+    <div class="col reveal" style="max-width:920px">
+      <div class="prep"><span class="ico">📚</span><p><b>Today:</b> the check block = ALL of Farida's ДЗ from 10.12 (the zero-conditional rule + own examples · the second worksheet · WB pp. 48–49), then the story finale: <b>SB pp. 50–51</b> + the Practice Book pp. 38–39 zero-conditional practice («РВ на тему zero cond» — flagged in the reply).</p></div>
+      <div class="prep"><span class="ico">🖥</span><p><b>ActiveTeach at SB pp. 50–51</b> — the Birthday Meal story lives there too (the deck is the task layer on top).</p></div>
+      <div class="prep"><span class="ico">🎧</span><p><b>Test the sound:</b> <b>051</b> — the Birthday Meal story (slide 9). Whisper-verified: it announces «Pages 50 and 51. The Time Travellers. The Birthday Meal».</p></div>
+      <div class="prep"><span class="ico">👥</span><p><b>Thursday 10.12:</b> Артемий was absent; София was ONLINE. The rule recitation (slide 3) — pace per pupil; Sophia joins from home.</p></div>
+      <div class="prep"><span class="ico">✍️</span><p><b>Teach from THIS full copy</b> — the ✍️ notes auto-send only from here (the server running). The site copy carries no notes.</p></div>
+      <div class="prep"><span class="ico">⏱</span><p><b>Cut order:</b> <b>the Practice questions</b> (14 — home) → <b>the negatives</b> (13 — quick) → <b>the retell</b> (7 — 60 seconds). <b>Never cut:</b> the check block (3–6) · the story (8–9) · the zero-conditional practice (12) · the homework (17).</p></div>
+    </div>
+    <p class="hintline reveal mt">This slide is yours only — start the class from slide 2. &nbsp;·&nbsp; <b style="color:var(--navy)">build 15.12 · v1</b></p>
+  </section>
+
+  <!-- SLIDE 2 · WI-FI SWITCH -->
+  <section class="slide wifi-slide">
+    <div class="wifi-ico reveal">📶</div>
+    <div class="wifi-word reveal">Wi-Fi!</div>
+  </section>
+
+  <!-- SLIDE 3 · CHECK 1 — THE RULE + OWN EXAMPLES -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">Homework check · the zero-conditional rule · your own examples</div>
+    <h1 class="title reveal" style="font-size:clamp(1.7rem,3.6vw,3rem)">The rule — recite it! 📐</h1>
+    <div class="accent-line reveal"></div>
+    <p class="task reveal" style="font-size:clamp(.95rem,1.45vw,1.2rem)">Tell me the zero-conditional rule — then YOUR own examples!</p>
+    <div class="row reveal" style="align-items:stretch">
+      <div class="card" style="flex:1;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">The rule (the worksheet's box):</p>
+        <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.15em .2em"><span class="no">1</span><span><b>going to</b> + infinitive — plans and predictions — WAIT: today's rule is <b class="slot">IF + PRESENT SIMPLE, PRESENT SIMPLE</b>!</span></div>
+        <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.15em .2em"><span class="no">2</span><span>The facts that are <span class="agree wrap">always true</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.15em .2em"><span class="no">3</span><span>Present Simple in <span class="agree wrap">BOTH parts of the sentence</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.15em .2em"><span class="no">4</span><span>A <span class="agree wrap">comma</span> after the if-clause at the beginning</span></div>
+        <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.15em .2em"><span class="no">5</span><span>he/she/it → <span class="agree wrap">-s or -es</span> · negatives: don't/doesn't</span></div>
+      </div>
+      <div class="card stampc" style="flex:1;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--stamp);margin-bottom:.15em">Your own examples — the class hears them!</p>
+        <div class="frame small">💬 If you heat ice, it <b class="slot">melts</b>.</div>
+        <div class="frame small mt">💬 If you mix red and blue, you <b class="slot">get</b> purple.</div>
+        <div class="frame small mt">💬 If a plant doesn't get water, it <b class="slot">dies</b>.</div>
+        <p class="muted mt" style="font-size:clamp(.88rem,1.35vw,1.1rem)"><i>The worksheet's three — now YOUR three!</i></p>
+      </div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 4 · CHECK 2 — ZERO CONDITIONAL 2 (THE SECOND WORKSHEET) -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">Homework check · the second worksheet · the keys</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">Zero Conditional 2 — the keys 🔑</h1>
+    <div class="accent-line reveal"></div>
+    <div class="row reveal" style="align-items:stretch">
+      <div class="card" style="flex:1;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">Ex. 1 · the rule</p>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.13em .2em"><span class="no">1</span><span><span class="agree wrap">If + Present Simple, Present Simple</span></span></div>
+        <p class="mt" style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">Ex. 2 · the correct forms</p>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.13em .2em"><span class="no">a</span><span>heat · melts</span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.13em .2em"><span class="no">b</span><span>rains · gets</span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.13em .2em"><span class="no">c</span><span>mix · get</span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.13em .2em"><span class="no">d</span><span>drinks · feels</span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.13em .2em"><span class="no">e</span><span>don't water · doesn't grow</span></div>
+      </div>
+      <div class="card stampc" style="flex:1;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--stamp);margin-bottom:.15em">Ex. 3 · the matches</p>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">1</span><span>freeze water → <span class="agree">c — turns into ice</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">2</span><span>study → <span class="agree">d — learn more</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">3</span><span>don't sleep → <span class="agree">a — get tired</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">4</span><span>it's sunny → <span class="agree">e — gets hot</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">5</span><span>exercise → <span class="agree">b — become stronger</span></span></div>
+        <p class="mt" style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">Ex. 4 · the corrections</p>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">a–d</span><span><span class="agree wrap">melts · doesn't eat · mix · don't water</span></span></div>
+      </div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 5 · CHECK 3 — WB p. 48 KEYS -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">Homework check · WB p. 48 · the keys</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">WB 48 — the keys 🔑</h1>
+    <div class="accent-line reveal"></div>
+    <div class="row reveal" style="align-items:stretch">
+      <div class="card" style="flex:1;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">Ex. 1 · Match the parts of the dialogue</p>
+        <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.14em .2em"><span class="no">1</span><span>Today's the 6th of May! <span class="agree">d — Yes, it is. It's my birthday!</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.14em .2em"><span class="no">2</span><span>Guess what I'm going to make tonight? <span class="agree">c — What?</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.14em .2em"><span class="no">3</span><span>I'm going to make your favourite meal. <span class="agree">e — Chicken and chips? Cool!</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.14em .2em"><span class="no">4</span><span>Yes. And ice cream — just how you like it. <span class="agree">b — Awesome!</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.14em .2em"><span class="no">5</span><span>How about strawberry juice? <span class="agree wrap">a — I can't wait!</span></span></div>
+      </div>
+      <div class="card stampc" style="flex:1;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--stamp);margin-bottom:.15em">Ex. 2 · Lucy's birthday dialogue (the 10th of August)</p>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">1</span><span>It's my… <span class="agree">birthday</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">2</span><span>Your favourite… <span class="agree">meal</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">3</span><span>And there's… <span class="agree">more</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">4</span><span>…how you like it. <span class="agree">just</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">5</span><span><span class="agree">Awesome!</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">6</span><span>how… <span class="agree">about</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">7</span><span>I can't… <span class="agree">wait</span></span></div>
+      </div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 6 · CHECK 4 — WB p. 49 KEYS -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">Homework check · WB p. 49 · the zero conditional</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">WB 49 — the keys 🔑</h1>
+    <div class="accent-line reveal"></div>
+    <div class="row reveal" style="align-items:stretch">
+      <div class="card" style="flex:1;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">Complete the sentences</p>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.13em .2em"><span class="no">1</span><span>If you <b>leave</b> chocolate in the sun, it quickly <b>melts</b>.</span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.13em .2em"><span class="no">2</span><span>If you <b>put</b> honey in tea, it <b>makes</b> it sweet.</span></div>
+        <p class="mt" style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">Read and match</p>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">1</span><span>If you want an apple… <span class="agree">d</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">2</span><span>If you don't like the ice cream… <span class="agree">c</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">3</span><span>If you don't have a first course… <span class="agree">a</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">4</span><span>If I eat too much… <span class="agree">b</span></span></div>
+      </div>
+      <div class="card stampc" style="flex:1;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--stamp);margin-bottom:.15em">Write the words in the correct form</p>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">1</span><span>If you <b>need</b> help, please <b>phone</b> me.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">2</span><span>If you <b>are</b> happy, I <b>am</b> happy.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">3</span><span>If the weather <b>is</b> fine, I <b>go</b> for long walks with the dog.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">4</span><span>If it <b>rains</b>, I <b>take</b> my umbrella.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">5</span><span>If you <b>want</b> to talk to someone, <b>talk</b> to me now.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">6</span><span>If I <b>do</b> some exercise, I <b>go</b> running in the forest.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">7</span><span>If you <b>want</b> to learn the guitar, you <b>need</b> to practise every day.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">8</span><span>If you <b>are</b> angry with Jack, <b>talk</b> to him.</span></div>
+      </div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 7 · THE TB WARM-UP — THE STORY SO FAR -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">The TB warm-up · the story so far · the class fills the words</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">The story so far… 🚀🍽</h1>
+    <div class="accent-line reveal"></div>
+    <p class="task reveal" style="font-size:clamp(.95rem,1.45vw,1.2rem)">Where are the children now? What happened? Fill the gaps from memory!</p>
+    <div class="card reveal" style="max-width:940px;margin:0 auto;width:100%;padding:clamp(.5rem,1vw,.9rem)">
+      <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">1</span><span>The three friends are at a SPACE RESTAURANT — in the <span class="agree">future</span>!</span></div>
+      <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">2</span><span>The waiter is a <span class="agree">robot</span>. The restaurant is at the <span class="agree">edge of the universe</span>.</span></div>
+      <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">3</span><span>Meals are served from <span class="agree">midnight to six o'clock</span> — time goes <span class="agree">backwards</span>!</span></div>
+      <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">4</span><span>The date: <span class="agree">22 March 3002</span>. Phoebe is <span class="agree">a thousand years old</span>.</span></div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 8 · SB p. 50 — THE PICTURES + THE SKIM -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">Reading · SB p. 50 · the pictures + the skim question</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">The Birthday Meal 🎂</h1>
+    <div class="accent-line reveal"></div>
+    <p class="task reveal" style="font-size:clamp(.95rem,1.45vw,1.2rem)">Look at the pictures — where can you see these things? Then: ONE minute through the text — why does the robot want the children to do the washing up?</p>
+    <div class="row reveal" style="align-items:stretch">
+      <div class="card" style="flex:1;min-width:300px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">Find in the pictures:</p>
+        <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">1</span><span>knives and forks</span></div>
+        <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">2</span><span>lots of washing up</span></div>
+        <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">3</span><span>a birthday cake</span></div>
+        <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">4</span><span>pots with steam</span></div>
+      </div>
+      <div class="card stampc" style="flex:1.2;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--stamp);margin-bottom:.15em">The ONE-minute question:</p>
+        <div class="frame small">⏱ Why does the robot want the children to do the washing up?</div>
+        <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.12em .2em"><span class="no">?</span><span class="agree wrap">Because they don't have any goldstars to pay for their meal!</span></div>
+      </div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 9 · SB pp. 50-51 ex. 2 — TRACK 051, READ AND LISTEN -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">Reading · SB pp. 50–51 · ex. 2 · read and listen</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">Read and listen 🎧</h1>
+    <div class="accent-line reveal"></div>
+    <div class="center reveal" style="display:flex;justify-content:center">
+      <audio controls preload="none" src="../media/sm5-u4-story-t051-story.mp3" style="width:min(480px,90%)"></audio>
+    </div>
+    <p class="task reveal" style="font-size:clamp(.95rem,1.45vw,1.2rem)">Read and listen to the story — check your answer! Then we talk: What did it taste like? What was the spaceship made of?</p>
+    <div class="card reveal" style="max-width:980px;margin:0 auto;width:100%;padding:clamp(.5rem,1vw,.9rem)">
+      <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">🍲</span><span>Why throw the soup in the air? <span class="agree wrap">it was too hard to eat with a spoon</span></span></div>
+      <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">🥢</span><span>What did it taste like? <span class="agree wrap">fishy, peppery sweets!</span></span></div>
+      <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">🚀</span><span>What was the spaceship made of? <span class="agree wrap">chocolate + ice cream — Phoebe's birthday!</span></span></div>
+      <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">💰</span><span>How much was the bill? <span class="agree wrap">60,000 goldstars</span></span></div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 10 · SB p. 51 — THE STORY QUESTIONS -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">Reading · SB p. 51 · read and answer</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">Story check 🕵️</h1>
+    <div class="accent-line reveal"></div>
+    <div class="card reveal" style="max-width:980px;margin:0 auto;width:100%;padding:clamp(.5rem,1vw,.9rem)">
+      <div class="row" style="gap:.2em 1.4em;align-items:stretch">
+        <div class="col" style="flex:1;min-width:300px">
+          <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">1</span><span>What was the first course? <span class="agree wrap">orange soup with fish and pepper</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">2</span><span>How could they catch the orange balls? <span class="agree wrap">with their chopsticks</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">3</span><span>What was the second course? <span class="agree wrap">coloured steam — beef, carrots, broccoli and crocodile</span></span></div>
+        </div>
+        <div class="col" style="flex:1;min-width:300px">
+          <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">4</span><span>What did they have for dessert? <span class="agree wrap">a chocolate spaceship with ice cream + candles</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">5</span><span>What money does the restaurant take? <span class="agree">goldstars</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">6</span><span>What did the waiter tell them to do? <span class="agree wrap">work in the kitchen for a week!</span></span></div>
+        </div>
+      </div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 11 · THE GOLDSTARS GAME -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">SB p. 51 · the prices game · maths + English</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">The goldstars prices ⭐</h1>
+    <div class="accent-line reveal"></div>
+    <p class="task reveal" style="font-size:clamp(.95rem,1.45vw,1.2rem)">If a three-course meal for three costs 60,000 goldstars — how much do these things cost at the edge of the universe? Discuss in pairs — agree and explain!</p>
+    <div class="row reveal" style="align-items:stretch">
+      <div class="card sky" style="flex:1;min-width:220px;padding:clamp(.6rem,1.1vw,.95rem);text-align:center">
+        <p style="font-size:clamp(1.6rem,3vw,2.4rem);font-family:'Fredoka',sans-serif;font-weight:700">⭐ 1,000</p>
+      </div>
+      <div class="card sky" style="flex:1;min-width:220px;padding:clamp(.6rem,1.1vw,.95rem);text-align:center">
+        <p style="font-size:clamp(1.6rem,3vw,2.4rem);font-family:'Fredoka',sans-serif;font-weight:700">⭐ 10,000</p>
+      </div>
+      <div class="card sky" style="flex:1;min-width:220px;padding:clamp(.6rem,1.1vw,.95rem);text-align:center">
+        <p style="font-size:clamp(1.6rem,3vw,2.4rem);font-family:'Fredoka',sans-serif;font-weight:700">⭐ 50,000</p>
+      </div>
+      <div class="card sky" style="flex:1;min-width:220px;padding:clamp(.6rem,1.1vw,.95rem);text-align:center">
+        <p style="font-size:clamp(1.6rem,3vw,2.4rem);font-family:'Fredoka',sans-serif;font-weight:700">⭐ 100,000</p>
+      </div>
+    </div>
+    <p class="task reveal" style="font-size:clamp(.95rem,1.45vw,1.2rem)">Say the big numbers as you decide: a thousand · ten thousand · fifty thousand · a hundred thousand!</p>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 12 · THE PRACTICE p. 38 — THE RULE + THE BLOG -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">РВ на тему zero cond · the Practice Book p. 38 · the rule + the blog</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">Zero conditional — the blog 📝</h1>
+    <div class="accent-line reveal"></div>
+    <p class="task reveal" style="font-size:clamp(.95rem,1.45vw,1.2rem)">The rule you learned — now the blog! Complete it with the verbs from the box (1 be = the example)!</p>
+    <div class="bank reveal"><span>see</span><span>be</span><span>have</span><span>play</span><span>come</span><span>visit</span></div>
+    <div class="card reveal" style="max-width:960px;margin:0 auto;width:100%;padding:clamp(.5rem,1vw,.9rem)">
+      <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.13em .2em"><span class="no">1</span><span>This weekend is going to ___ amazing. <span class="agree">be — the example ✓</span></span></div>
+      <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.13em .2em"><span class="no">2</span><span>Who are we going to ___? The Marvins! <span class="agree">see</span></span></div>
+      <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.13em .2em"><span class="no">3</span><span>Tom can't come — he's going to ___ his cousins. <span class="agree">visit</span></span></div>
+      <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.13em .2em"><span class="no">4</span><span>…we are going to ___ in a doubles tennis competition. <span class="agree">play</span></span></div>
+      <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.13em .2em"><span class="no">5</span><span>Mum and Dad are going to ___ and watch us play. <span class="agree">come</span></span></div>
+      <div class="item" data-k style="font-size:clamp(.9rem,1.42vw,1.18rem);padding:.13em .2em"><span class="no">6</span><span>…we're going to ___ a meal in a new restaurant. <span class="agree">have</span></span></div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 13 · THE PRACTICE p. 39 ex. 2 — THE NEGATIVES -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">The Practice Book p. 39 · ex. 2 · the negatives</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">The negatives ➖</h1>
+    <div class="accent-line reveal"></div>
+    <p class="task reveal" style="font-size:clamp(.95rem,1.45vw,1.2rem)">Write the sentences in the negative form! (1 = the example)</p>
+    <div class="card reveal" style="max-width:980px;margin:0 auto;width:100%;padding:clamp(.5rem,1vw,.9rem)">
+      <div class="row" style="gap:.2em 1.4em;align-items:stretch">
+        <div class="col" style="flex:1;min-width:300px">
+          <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">1</span><span>We're going to play basketball. <span class="agree wrap">We're not going to play basketball.</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">2</span><span>I'm going to buy a new guitar. <span class="agree wrap">I'm not going to buy a new guitar.</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">3</span><span>My brother's going to study Maths. <span class="agree wrap">My brother isn't going to study Maths.</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">4</span><span>My mum's going to start her new job. <span class="agree wrap">My mum isn't going to start her new job.</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">5</span><span>My friends are going to watch the final. <span class="agree wrap">aren't going to watch</span></span></div>
+        </div>
+        <div class="col" style="flex:1;min-width:300px">
+          <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">6</span><span>My dad's going to make a cake. <span class="agree wrap">My dad isn't going to make a cake.</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">7</span><span>My cousins are going to spend a week… <span class="agree wrap">aren't going to spend</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">8</span><span>We're going to visit my grandparents… <span class="agree wrap">aren't going to visit</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">9</span><span>I'm going to study Arabic… <span class="agree wrap">I'm not going to study Arabic.</span></span></div>
+          <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">10</span><span>My sister's going to start her driving lessons… <span class="agree wrap">isn't going to start</span></span></div>
+        </div>
+      </div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 14 · THE PRACTICE p. 39 ex. 3–4 — THE QUESTIONS + YOUR ANSWERS -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">The Practice Book p. 39 · ex. 3–4 · the questions + your answers</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">Order + answer 🎯</h1>
+    <div class="row reveal" style="align-items:stretch">
+      <div class="card" style="flex:1.2;min-width:360px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">Ex. 3 · Order the questions (1 = the example)</p>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">2</span><span>tonight / you / what / going / do / to / are / ? <span class="agree wrap">What are you going to do tonight?</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">3</span><span>you / holiday / to / where / for / your / go / summer / going / are / ? <span class="agree wrap">Where are you going to go for your summer holiday?</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">4</span><span>next / languages / in / school / you / what / are / study / to / going / year / ? <span class="agree wrap">What are you going to study in school next year?</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">5</span><span>at / weekend / the / you / going / friends / to / which / meet / are / ? <span class="agree wrap">Which friends are you going to meet at the weekend?</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">6</span><span>family / special / when / going / is / meal / your / have / to / a / ? <span class="agree wrap">When is your family going to have a special meal?</span></span></div>
+      </div>
+      <div class="card stampc" style="flex:1;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--stamp);margin-bottom:.15em">Ex. 4 · Answer the questions from Activity 3!</p>
+        <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">1–6</span><span>Your own answers — <span class="agree wrap">say them aloud, then one volunteer per question!</span></span></div>
+        <p class="muted mt" style="font-size:clamp(.85rem,1.35vw,1.1rem)"><i>The same six questions Farida's going-to ДЗ rode — your answers are the practice!</i></p>
+      </div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 15 · РВ p. 50 — THE SUMMARY + THE COURSES + THE WORD SEARCH -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">РВ · WB p. 50 · Remember the story + the courses + the word search</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">Remember the story 📖</h1>
+    <div class="accent-line reveal"></div>
+    <p class="task reveal" style="font-size:clamp(.95rem,1.45vw,1.2rem)">The summary (1 ten = the example) · the courses in order · the word search!</p>
+    <div class="row reveal" style="align-items:stretch">
+      <div class="card" style="flex:1.2;min-width:360px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">The summary — 14 gaps</p>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">2–6</span><span><span class="agree wrap">hard · waiter · balls · steam · quickly</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">7–10</span><span><span class="agree wrap">birthday · spaceship · chocolate · ice cream</span></span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">11–14</span><span><span class="agree wrap">money · kitchen · wash · gate</span></span></div>
+      </div>
+      <div class="col" style="flex:1;min-width:330px;gap:.8em">
+        <div class="card stampc" style="width:100%;padding:clamp(.5rem,1vw,.85rem)">
+          <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--stamp);margin-bottom:.15em">The courses — order 1, 2, 3</p>
+          <div class="item" data-k style="font-size:clamp(.88rem,1.4vw,1.15rem);padding:.12em .2em"><span class="no">?</span><span class="agree wrap">a 3 · b 1 · c 2</span></div>
+        </div>
+        <div class="card sky" style="width:100%;padding:clamp(.5rem,1vw,.85rem)">
+          <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">The word search — the clues:</p>
+          <p class="muted" style="font-size:clamp(.85rem,1.35vw,1.1rem)">bowls · fish · chopsticks · pots · candles · goldstars · bill · chocolate + ice cream</p>
+        </div>
+      </div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 16 · THE VALUE + РВ p. 51 -->
+  <section class="slide" style="gap:1vh">
+    <div class="eyebrow reveal">The value · planning ahead · WB p. 51</div>
+    <h1 class="title reveal" style="font-size:clamp(1.6rem,3.3vw,2.7rem)">Planning ahead 📅</h1>
+    <div class="accent-line reveal"></div>
+    <p class="task reveal" style="font-size:clamp(.95rem,1.45vw,1.2rem)">What message can we learn from the story? Underline the best summary! (WB p. 50)</p>
+    <div class="card reveal" style="max-width:940px;margin:0 auto;width:100%;padding:clamp(.5rem,1vw,.9rem)">
+      <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">a</span><span>If you want to buy something, make sure you have money. <span class="agree">✓ — the value: planning ahead!</span></span></div>
+      <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">b</span><span>If you want to eat steam, it's easier to eat with chopsticks. <span class="agree">✗</span></span></div>
+      <div class="item" data-k style="font-size:clamp(.92rem,1.45vw,1.2rem);padding:.14em .2em"><span class="no">c</span><span>If you put candles on a cake with ice cream, it melts. <span class="agree">✗</span></span></div>
+    </div>
+    <div class="row reveal" style="align-items:stretch">
+      <div class="card" style="flex:1;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">WB p. 51 · Put the sentences in order</p>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">1</span><span>The waiter served the tomato soup.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">2</span><span>The guest started to eat.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">3</span><span>The guest shouted.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">4</span><span>«What's the problem?» the waiter asked.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">5</span><span>The guest showed the waiter an insect.</span></div>
+        <div class="item" data-k style="font-size:clamp(.85rem,1.38vw,1.13rem);padding:.1em .2em"><span class="no">✓</span><span class="agree wrap">Key: 3, 4, 5, 2, (1)</span></div>
+      </div>
+      <div class="card cheese" style="flex:1;min-width:330px;padding:clamp(.6rem,1.1vw,.95rem)">
+        <p style="font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);margin-bottom:.15em">Think of three ways to PAY for the meal!</p>
+        <div class="item"><span class="no">💡</span><span>wash the dishes?</span></div>
+        <div class="item"><span class="no">💡</span><span>sing for the guests?</span></div>
+        <div class="item"><span class="no">💡</span><span>your ideas!</span></div>
+      </div>
+    </div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 17 · HOMEWORK (the default line — Elena's real ДЗ replaces it after the lesson) -->
+  <section class="slide">
+    <div class="eyebrow reveal">Homework · for Thursday</div>
+    <h1 class="title reveal">Homework 📌</h1>
+    <div class="accent-line reveal"></div>
+    <div class="col reveal" style="max-width:940px;width:100%">
+      <div class="hw-step"><span class="n">1</span><p>📓 <b>WB pp. 50–51</b> — finish at home (Farida's line)!</p></div>
+      <div class="hw-step"><span class="n">2</span><p>📐 <b>The zero-conditional rule + YOUR five own examples</b> — learn them by heart!</p></div>
+    </div>
+    <div class="center reveal"><div class="stamp-box big">zero-conditional heroes — see you Thursday! ⭐</div></div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+  <!-- SLIDE 18 · THE GOODBYE -->
+  <section class="slide">
+    <div class="eyebrow reveal">The lesson is done · see you Thursday!</div>
+    <h1 class="title reveal">Well done! 💪</h1>
+    <div class="accent-line reveal"></div>
+    <div class="center reveal" style="margin-top:2vh"><div class="stamp-box big">zero-conditional heroes — the story is yours! ⭐📖</div></div>
+    <button class="tn reveal" onclick="tn(this)">notes</button>
+  </section>
+
+</main>
+
+<div id="nav">
+  <button id="prev" aria-label="previous">‹</button>
+  <span id="counter">1 / 18</span>
+  <button id="next" aria-label="next">›</button>
+  <button id="fs" aria-label="fullscreen">⛶</button>
+  <button id="pvt" aria-label="presenter view" title="presenter view (T)">🖥</button>
+</div>
+
+<!-- 🙋 Pardon? pill — top LEFT (corners V2), emoji-only -->
+<button id="pardonBtn" title="Pardon? — class phrases (P)">🙋</button>
+<div id="pardon">
+  <span class="closer" onclick="togglePardon(false)">✕ close</span>
+  <p class="phead">🙋 Say it in English!</p>
+  <div class="pgrid">
+<div class="pcard"><span class="ico">🙋</span>Pardon?</div>
+<div class="pcard"><span class="ico">❓</span>What does <b>___</b> mean?</div>
+<div class="pcard"><span class="ico">🆘</span>Can you help me?</div>
+<div class="pcard"><span class="ico">🔁</span>Can you repeat, please?</div>
+<div class="pcard"><span class="ico">🇬🇧</span>How do you say <b>___</b> in English?</div>
+<div class="pcard"><span class="ico">🤷</span>I don't understand.</div>
+    </div>
+</div>
+
+<!-- the ✍️ pill + window live on the teacher's full copy only -->
+
+<!-- the presenter shell lives on the teacher's full copy only -->
+
+<script>
+/* ============ core deck engine (deck-012's engine, 5.12 → cloned) ============ */
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const bar=document.querySelector('#bar i'),cnt=document.getElementById('counter'),
+prev=document.getElementById('prev'),next=document.getElementById('next');
+
+/* every sync element gets a stable key; class to switch = data-on */
+const syncs=[...document.querySelectorAll('[data-k]')];
+syncs.forEach((el,k)=>{el.dataset.k=k;if(!el.dataset.on)el.dataset.on='shown'});
+function setSync(k,on){const el=syncs[k];if(!el)return;
+  if(el.classList.contains('yn')){el.classList.toggle('shown-yes',on&&el.dataset.on==='shown-yes');
+    el.classList.toggle('shown-no',on&&el.dataset.on==='shown-no');}
+  else el.classList.toggle(el.dataset.on,on);}
+
+const CH='sm5-u4-story';
+const bc=('BroadcastChannel'in window)?new BroadcastChannel(CH):null;
+const qs=new URLSearchParams(location.search);
+const MODE=qs.get('embed')?'embed':(qs.get('presenter')?'presenter':'main');
+const open=new Set();
+
+function post(m){if(bc)try{bc.postMessage(m)}catch(e){}}
+if(bc)bc.onmessage=e=>{
+  const m=e.data;
+  if(m.t==='hello'&&MODE==='main'){post({t:'state',i,open:[...open]});return}
+  if(m.t==='state'){if(MODE==='embed'){showEmbed(m.i)}applyOpen(m.open);if(MODE==='presenter')pvShow(m.i);return}
+  if(m.t==='go'){if(MODE==='embed')showEmbed(m.i);else{go(m.i,true)}applyOpen(m.open||[]);return}
+  if(m.t==='tap'){setSync(m.k,m.on);if(m.on)open.add(m.k);else open.delete(m.k);
+    if(MODE==='embed')post({t:'tap',k:m.k,on:m.on});}
+};
+function applyOpen(list){open.clear();(list||[]).forEach(k=>{open.add(k);setSync(k,true)})}
+function broadcastState(){post({t:'state',i,open:[...open]})}
+
+/* clicks on reveal elements — child answers first, click confirms */
+document.getElementById('deck').addEventListener('click',e=>{
+  const el=e.target.closest('[data-k]');if(!el)return;
+  const k=+el.dataset.k;
+  const nowOn=!el.classList.contains(el.dataset.on);
+  setSync(k,nowOn);if(nowOn)open.add(k);else open.delete(k);
+  post({t:'tap',k,on:nowOn});
+});
+
+function go(n,silent){
+  if(n<0||n>=slides.length)return;
+  slides[i].classList.remove('active');
+  if(n>i)slides[i].classList.add('prev');
+  i=n;const s=slides[i];s.classList.remove('prev');s.classList.add('active');
+  bar.style.width=((i+1)/slides.length*100)+'%';
+  cnt.textContent=(i+1)+' / '+slides.length;
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+  history.replaceState(null,'','#'+(i+1));
+  document.querySelectorAll('audio,video').forEach(a=>{try{a.pause()}catch(e){}});
+  if(annoPanel&&annoPanel.classList.contains('on')){annoIdx=n;annoFill()}
+  if(!silent)post({t:'go',i,open:[...open]});
+  if(MODE==='presenter')pvShow(i);
+}
+prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);
+const fsBtn=document.getElementById('fs');
+if(fsBtn)fsBtn.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+
+/* teacher's notes toggle (muted, small — click to unfold) */
+function tn(b){const n=b.nextElementSibling;n.classList.toggle('open');b.classList.toggle('on');b.blur();}
+
+/* 🙋 Pardon? overlay */
+function togglePardon(on){const p=document.getElementById('pardon');if(p)p.classList.toggle('open',on)}
+const pardonBtnEl=document.getElementById('pardonBtn');
+if(pardonBtnEl)pardonBtnEl.onclick=()=>togglePardon(!document.getElementById('pardon').classList.contains('open'));
+const pardonEl=document.getElementById('pardon');
+if(pardonEl)pardonEl.addEventListener('click',e=>{if(e.target.id==='pardon')togglePardon(false)});
+
+document.addEventListener('keydown',e=>{
+  /* ⌘S / Ctrl+S = save + close the ✍️ window — the ONE modifier combo the deck
+     owns, and only while the window is open; the browser save dialog never appears */
+  if((e.metaKey||e.ctrlKey)&&(e.key==='s'||e.key==='S')&&annoPanel&&annoPanel.classList.contains('on')){
+    e.preventDefault();annoDoneClose();return}
+  if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.metaKey||e.ctrlKey||e.altKey) return; /* ⌘C / Ctrl+C copy must work */
+  if(e.key==='Escape'){
+    const rep=document.getElementById('annoRep');
+    if(rep&&rep.classList.contains('on')){rep.classList.remove('on');return}
+    if(annoPanel&&annoPanel.classList.contains('on')){annoPanel.classList.remove('on');return}
+    togglePardon(false);return}
+  if(MODE==='embed')return;
+  /* AUDIO key-guard: SPACE pauses a playing track instead of flipping */
+  if(e.key===' '){
+    const playing=[...document.querySelectorAll('audio')].find(a=>!a.paused);
+    if(playing){playing.pause();return;}
+  }
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key))go(i+1);
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))go(i-1);
+  if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);
+  if(e.key==='f'||e.key==='F'){if(fsBtn)fsBtn.click();}
+  if(e.key==='t'||e.key==='T')togglePresenter();
+  if(e.key==='p'||e.key==='P'){togglePardon(!document.getElementById('pardon').classList.contains('open'));return}
+  if((e.key==='n'||e.key==='N'||e.key==='т'||e.key==='Т'||e.key==='c'||e.key==='C'||e.key==='с'||e.key==='С')&&MODE==='main'&&annoPanel){
+    if(annoPanel.classList.contains('on'))annoDoneClose();
+    else annoToggle(true);
+    return}
+});
+/* the wheel never flips a scrolled slide — it scrolls it */
+let wt=0;document.addEventListener('wheel',e=>{if(MODE!=='main')return;
+  const sl=e.target.closest('.slide');if(sl&&sl.classList.contains('scroll'))return;
+  const t=Date.now();if(t-wt<650||Math.abs(e.deltaY)<25)return;wt=t;go(i+(e.deltaY>0?1:-1));},{passive:true});
+let tx=0,ty=0;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{if(MODE!=='main')return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1));},{passive:true});
+
+/* ============ presenter view (T / 🖥) ============ */
+const pv=document.getElementById('pv');
+function togglePresenter(){
+  if(MODE==='embed')return;
+  if(!pv)return; /* the screen-only copy carries no presenter view */
+  if(MODE==='presenter'){window.close();return}
+  window.open(location.pathname+'?presenter=1','sm5-pv-u4story','width=1180,height=820');
+}
+const pvtBtn=document.getElementById('pvt');
+if(pvtBtn)pvtBtn.onclick=togglePresenter;
+const pvCloseBtn=document.getElementById('pv-close');
+if(pvCloseBtn)pvCloseBtn.onclick=()=>window.close();
+const pvCur=document.getElementById('pv-cur'),pvNext=document.getElementById('pv-next'),
+pvNotes=document.getElementById('pv-notes'),pvCnt=document.getElementById('pv-cnt');
+if(MODE==='presenter'&&pv){
+  document.body.classList.add('presenter');
+  pvCur.src=location.pathname+'?embed=cur';pvNext.src=location.pathname+'?embed=next';
+}
+function pvShow(n){
+  if(MODE!=='presenter'||!pv)return;
+  pvCnt.textContent=(n+1)+' / '+slides.length;
+  pvNotes.innerHTML='';
+  const tnEl=slides[n].querySelector('.tnotes');
+  const note=tnEl?tnEl.textContent:slides[n].dataset.notes;
+  if(note){const p=document.createElement('p');p.textContent=note;pvNotes.appendChild(p)}
+  const nx=slides[n+1];
+  const nxTn=nx&&nx.querySelector('.tnotes');
+  const nxt=nx?(nxTn?nxTn.textContent:nx.dataset.notes):null;
+  if(nxt){const h=document.createElement('p');h.innerHTML='<b>next →</b> ';h.appendChild(document.createTextNode(nxt));pvNotes.appendChild(h)}
+}
+/* embed panes: mirror the authoritative index, no chrome, no wheel-nav */
+let embedSlot=qs.get('embed');
+function showEmbed(n){
+  const target=embedSlot==='next'?(n+1<slides.length?n+1:null):n;
+  if(target===null){if(embedSlot==='next')document.body.style.opacity=.25;return}
+  document.body.style.opacity=1;
+  slides.forEach((s,k)=>{s.classList.toggle('active',k===target);s.classList.remove('prev')});
+}
+
+/* ============ ✍️ V2 lesson log — the d: · //: column + the 3-line free
+   space + fix:, ⌘S = save + close; the live report AUTO-SENDS to the Mac
+   inbox over http (POST /report); on the iPad 📋 copy is the way ============ */
+const annoPanel=document.getElementById('anno'),annoSlideEl=document.getElementById('annoSlide'),
+annoFields=annoPanel?{
+  d:document.getElementById('annoD'),sl:document.getElementById('annoSL'),
+  free:document.getElementById('annoF'),fx:document.getElementById('annoFX')}:null,
+annoTick=document.getElementById('annoTick'),
+annoHint=document.getElementById('annoHint'),annoSent=document.getElementById('annoSent');
+const CAN_SEND=(location.protocol==='http:'&&MODE==='main');
+let annoIdx=i,annoData={};
+try{annoData=JSON.parse(localStorage.getItem(CH+'-anno-v2')||'{}')}catch(e){annoData={}}
+function annoSave(){try{localStorage.setItem(CH+'-anno-v2',JSON.stringify(annoData))}catch(e){}
+  annoSend()}
+function annoFill(){if(!annoPanel)return;const a=annoData[annoIdx+1]||{};
+  annoSlideEl.textContent='slide '+(annoIdx+1)+' / '+slides.length;
+  annoFields.d.value=a.d||'';annoFields.sl.value=a.sl||'';annoFields.free.value=a.free||'';annoFields.fx.value=a.fx||'';
+  annoTick.classList.toggle('on',!!a.t)}
+function annoToggle(open){if(!annoPanel)return;annoPanel.classList.toggle('on',open);
+  if(open){annoIdx=i;annoFill();
+    const firstEmpty=Object.values(annoFields).find(f=>!f.value)||annoFields.d;
+    firstEmpty.focus()}
+  else document.activeElement&&document.activeElement.blur()}
+function annoSet(k,f){const a=annoData[k]||{};f(a);
+  if(!a.t&&!a.d&&!a.sl&&!a.free&&!a.fx)delete annoData[k];else annoData[k]=a;annoSave()}
+function annoDoneClose(){annoSave();
+  if(annoHint){annoHint.textContent='saved ✓';
+    setTimeout(()=>annoHint.textContent=CAN_SEND
+      ?'auto-sends to the Mac · they see the screen while you type'
+      :'saves on this device · they see the screen while you type',1400)}
+  annoToggle(false)}
+function annoReportText(){let out=CH+' · lesson notes · '+new Date().toLocaleString('en-GB')+'\n';
+  let any=false;
+  slides.forEach((s,k)=>{const a=annoData[k+1];if(!a)return;
+    const rows=[];
+    if(a.d)rows.push('d: '+a.d);
+    if(a.sl)rows.push('//: '+a.sl);
+    if(a.free)rows.push(a.free);
+    if(a.fx)rows.push(('fix: '+a.fx).replace(/\n/g,'\n   '));
+    if(!a.t&&!rows.length)return;any=true;
+    out+=(k+1)+(a.t?' ✓':'')+'\n'+rows.map(r=>'   '+r).join('\n')+'\n'});
+  if(!any)out+='(nothing ticked or noted yet)';
+  return out}
+let annoTimer=null;
+function annoSend(){if(!CAN_SEND)return;
+  clearTimeout(annoTimer);
+  annoTimer=setTimeout(()=>{
+    fetch('/report?deck='+encodeURIComponent(CH),{method:'POST',body:annoReportText()})
+      .then(()=>{if(annoSent)annoSent.textContent='auto-sent to the Mac ✓'})
+      .catch(()=>{if(annoSent)annoSent.textContent='not sent — use 📋 copy'})
+  },1200)}
+if(annoHint)annoHint.textContent=CAN_SEND
+  ?'auto-sends to the Mac · they see the screen while you type'
+  :'saves on this device · they see the screen while you type';
+if(MODE==='main'&&annoPanel){
+  document.getElementById('annoBtn').onclick=()=>annoToggle(!annoPanel.classList.contains('on'));
+  document.getElementById('annoPrev').onclick=()=>{annoIdx=Math.max(0,annoIdx-1);annoFill()};
+  document.getElementById('annoNext').onclick=()=>{annoIdx=Math.min(slides.length-1,annoIdx+1);annoFill()};
+  document.getElementById('annoX').onclick=()=>annoToggle(false);
+  annoTick.onclick=()=>{annoSet(annoIdx+1,a=>a.t=a.t?0:1);annoFill()};
+  Object.entries(annoFields).forEach(([key,f])=>
+    f.addEventListener('input',()=>annoSet(annoIdx+1,a=>a[key]=f.value)));
+  document.getElementById('annoDone').onclick=annoDoneClose;
+  const rep=document.getElementById('annoRep'),repText=document.getElementById('annoRepText');
+  document.getElementById('annoCopy').onclick=()=>{
+    repText.value=annoReportText();rep.classList.add('on')};
+  document.getElementById('annoRepClose').onclick=()=>rep.classList.remove('on');
+  rep.addEventListener('click',e=>{if(e.target===rep)rep.classList.remove('on')});
+  document.getElementById('annoRepCopy').onclick=()=>{
+    repText.select();
+    try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(repText.value);
+    else document.execCommand('copy')}catch(e){}
+    const b=document.getElementById('annoRepCopy');b.textContent='copied ✓';
+    setTimeout(()=>b.textContent='copy',1200)};
+  document.getElementById('annoRepClear').onclick=()=>{
+    if(confirm('Delete all ticks and comments?')){annoData={};
+      try{localStorage.removeItem(CH+'-anno-v2')}catch(e){}
+      annoSave();annoFill();rep.classList.remove('on')}};
+}
+
+/* boot: hash → slide; main announces state, others say hello and catch up.
+   Only main may broadcast state — an embed/presenter never overrides it. */
+const h=parseInt(location.hash.slice(1));
+if(MODE==='main'){go(!isNaN(h)&&h>=1&&h<=slides.length?h-1:0,true);broadcastState()}
+else post({t:'hello'});
+
+/* ============ ready-chime (standing rule 2026-09-04 — http only) ============ */
+(function(){
+  if(!/^https?:$/.test(location.protocol)||MODE!=='main')return;
+  let last=null,ctx=null;
+  const unlock=()=>{try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==='suspended')ctx.resume();}catch(e){}};
+  addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
+  function chime(){try{unlock();if(!ctx)return;const t=ctx.currentTime;
+    [880,1174.7].forEach((f,n)=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0,t+n*.18);
+      g.gain.linearRampToValueAtTime(.4,t+n*.18+.02);
+      g.gain.exponentialRampToValueAtTime(.001,t+n*.18+.9);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(t+n*.18);o.stop(t+n*.18+1);
+    });
+  }catch(e){}}
+  function poll(){
+    fetch(location.href,{method:'HEAD',cache:'no-store'}).then(r=>{
+      const m=r.headers.get('last-modified');
+      if(!m)return;
+      if(last===null){last=m;return}
+      if(m!==last){last=m;chime();setTimeout(()=>location.reload(),700)}
+    }).catch(()=>{});
+  }
+  poll();setInterval(poll,1500);
+})();
+</script>
+</body>
+</html>
