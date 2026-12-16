@@ -14,7 +14,13 @@
    letter of the surname. The cartoon game's score arrives from ITS OWN localStorage keys (the page's
    game-score channel) — nothing is changed in the shared game.
    Paper & sage, LIGHT ONLY, phone-first, English only. NO ANSWER KEYS here.
-   v2 (09.12.2026, her two points after the publish): the Workbook oval carries p. 11 too — its track
+   v3 (15.12.2026, her word at the QR card — «HW: preparation for the test (PB (p 20-21 and WB), and the
+   link to the film about Nelson»): the NEW TOP CARD «Test prep» — 1 · PB pp. 20–21 again (→ the Revision
+   page ww4-u1-rev.html: the answers on a tap, the tracks), 2 · WB pp. 14–15 (the wordlist + Self-check;
+   the oval opens the wordlist's own track, WB 1.4), 3 · the film — Nelson and Lady Hamilton · Part 1
+   (→ ../films/nelson-part-1/nelson-part-1.html). The identity row moved ABOVE the cards (one name for the
+   whole page); every card keeps its own ticks and its own progress line; the 1.5/1.6 card stays below as
+   the previous homework. v2 (09.12): the Workbook oval carries p. 11 too — its track
    1.1 was a broken file in the Library (now repaired), so the class could not do ex. 2–3; and THE
    FIFTEEN SENTENCES STAND ON THE PAGE («I can't see the sentences to correct» — the deck's cover
    hid them behind a next-click): each sentence shows the right one + the slip on a tap, as in the
@@ -103,6 +109,12 @@ h2{font-weight:800;font-size:clamp(1.2rem,4.2vw,1.6rem);letter-spacing:-.01em}
 .gline{margin:.6em 0 0 .4em;min-height:1.5em;font-size:clamp(.9rem,2.7vw,1.05rem);
   color:var(--ink-soft);font-weight:600}
 .progress{margin-top:.9em;font-weight:700;color:var(--ink-soft);font-size:clamp(.95rem,2.8vw,1.1rem)}
+.till{display:inline-block;margin-left:.5em;font-size:.62em;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border-radius:99px;padding:.25em .9em;vertical-align:.25em;white-space:nowrap}
+#oldCard{margin-top:1.4vh}
+#oldCard h2{color:var(--ink-soft)}
+/* the shared identity row now sits between the link card and the first card */
+.idrow{margin:.7em 0 .2em .4em}
 footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(.85rem,2.5vw,1rem);font-weight:600}
 </style>
 </head>
@@ -118,13 +130,45 @@ footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(
   <p>🔗 <b class="b">The link never changes!</b> The newest homework is always here, on top. Save this page.</p>
 </div>
 
+<div class="idrow" id="idrow">
+  <label class="pair name"><span>✏️ Your name:</span><input id="hwName" maxlength="30" autocomplete="off"></label>
+  <label class="pair"><span>Surname — first letter:</span><input id="hwInit" maxlength="1" autocomplete="off" autocapitalize="characters" inputmode="text" aria-label="the first letter of your surname"></label>
+  <span class="hint" id="idHint"></span>
+</div>
+
 <div class="card now">
-  <h2>Homework · 1.5 and 1.6</h2>
-  <div class="idrow">
-    <label class="pair name"><span>✏️ Your name:</span><input id="hwName" maxlength="30" autocomplete="off"></label>
-    <label class="pair"><span>Surname — first letter:</span><input id="hwInit" maxlength="1" autocomplete="off" autocapitalize="characters" inputmode="text" aria-label="the first letter of your surname"></label>
-    <span class="hint" id="idHint"></span>
+  <h2>Homework · Test prep <span class="till">the Unit 1 test — be ready</span></h2>
+
+  <!-- 1 · PB pp. 20–21 again — the whole oval follows its link (the revision page: the answers on a tap) -->
+  <div class="oval lav" id="ovalPb">
+    <span class="ic">📘</span>
+    <a class="tx" href="ww4-u1-rev.html"><span class="tt">1 · PB pp. 20–21 — do them again</span><span class="sub">open the page → say it first, tap to check · the tracks play there</span></a>
+    <button class="donechip" id="donePb" type="button">done</button>
   </div>
+
+  <!-- 2 · WB pp. 14–15 — the wordlist + Self-check; the oval opens the wordlist's own track -->
+  <div class="oval lav" id="ovalWbTp" role="button" tabindex="0" title="the wordlist track">
+    <span class="ic">✏️</span>
+    <span class="tx"><span class="tt">2 · WB pp. 14–15</span><span class="sub">p. 14 — the wordlist (🎧 WB 1.4) · p. 15 — Self-check: count your score</span></span>
+    <button class="donechip" id="doneWbTp" type="button">done</button>
+  </div>
+  <div class="panel" id="panelTp">
+    <p><b>The wordlist — WB p. 14</b> — 🎧 WB 1.4. Listen and check yourself: can you say every word?</p>
+    <audio controls preload="none" src="../media/ww4-2e-wb-track-1-4.mp3">Your browser cannot play audio.</audio>
+    <p><b>Self-check — WB p. 15</b> — do it like a test, then count: Vocabulary /20 · Grammar /15 · Speaking /5.</p>
+  </div>
+
+  <!-- 3 · the film — the whole oval follows its link -->
+  <div class="oval gold" id="ovalFilm">
+    <span class="ic">🎬</span>
+    <a class="tx" href="../films/nelson-part-1/nelson-part-1.html"><span class="tt">3 · The film — Nelson and Lady Hamilton · Part 1</span><span class="sub">watch it once more before Part 2</span></a>
+    <button class="donechip" id="doneFilm" type="button">done</button>
+  </div>
+  <p class="progress" id="progressTp"></p>
+</div>
+
+<div class="card" id="oldCard">
+  <h2>Homework · 1.5 and 1.6 <span class="till">the previous one</span></h2>
 
   <!-- 1 · the Workbook — p. 11 (the page the class could not finish: its track was missing) and p. 12;
        the oval opens the panel with the three tracks the two pages need (the books-born simplification) -->
@@ -262,10 +306,13 @@ footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(
      An untick sends nothing. */
   var FORM='https://docs.google.com/forms/d/e/1FAIpQLSfdrw8wAuHInZ04meIxRmJKJQytldYj9esdiBUDZ9bc3hwgnw/formResponse';
   var ENTRY='entry.84121560';
-  var TAG='WW 4 · homework 1.6 · ';
+  var TAG='WW 4 · test prep · ',TAGOLD='WW 4 · homework 1.6 · ';
   var QKEY='ww4-hw-queue',NKEY='ww4-hw-name',IKEY='ww4-hw-initial';
-  var DKEYS={doneWb:'ww4-hw-done-16-wb',doneFix:'ww4-hw-done-16-fix',doneCartoon:'ww4-hw-done-16-cartoon'};
-  var LABELS={doneWb:'WB p. 11 (ex. 2–3) + p. 12 (ex. 1–4)',doneFix:'Fix the mistakes (the fifteen sentences)',doneCartoon:'the cartoon — six phrases'};
+  var DKEYS={donePb:'ww4-hw-done-tp-pb',doneWbTp:'ww4-hw-done-tp-wb',doneFilm:'ww4-hw-done-tp-film',
+             doneWb:'ww4-hw-done-16-wb',doneFix:'ww4-hw-done-16-fix',doneCartoon:'ww4-hw-done-16-cartoon'};
+  var LABELS={donePb:'PB pp. 20–21 (again)',doneWbTp:'WB pp. 14–15 (the wordlist + Self-check)',doneFilm:'the Nelson film — Part 1',
+              doneWb:'WB p. 11 (ex. 2–3) + p. 12 (ex. 1–4)',doneFix:'Fix the mistakes (the fifteen sentences)',doneCartoon:'the cartoon — six phrases'};
+  var TTAGS={donePb:TAG,doneWbTp:TAG,doneFilm:TAG,doneWb:TAGOLD,doneFix:TAGOLD,doneCartoon:TAGOLD};
   var G_DONE='share-cartoon-phrases-done',G_QX='share-cartoon-phrases-qx',G_TOTAL=6;
   var nameIn=document.getElementById('hwName'),initIn=document.getElementById('hwInit'),
       hint=document.getElementById('idHint'),gline=document.getElementById('gameLine'),
@@ -312,9 +359,18 @@ footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(
   window.addEventListener('focus',game);
 
   function progress(){
-    if(!prog)return;
-    var n=Object.keys(DKEYS).filter(function(id){return ls(DKEYS[id])==='1'}).length,t=Object.keys(DKEYS).length;
-    prog.textContent=n===t?'All three ticked — clean sweep! 🎉':'Ticked '+n+' of '+t+(n?' — '+(t-n)+' to go':'');
+    /* each card keeps its own line: the test-prep card and the previous one */
+    var tp=document.getElementById('progressTp');
+    if(tp){
+      var ids=['donePb','doneWbTp','doneFilm'];
+      var n=ids.filter(function(id){return ls(DKEYS[id])==='1'}).length;
+      tp.textContent=n===ids.length?'All three ticked — ready for the test! 🎉':'Ticked '+n+' of '+ids.length+(n?' — '+(ids.length-n)+' to go':'');
+    }
+    if(prog){
+      var ids=['doneWb','doneFix','doneCartoon'];
+      var n=ids.filter(function(id){return ls(DKEYS[id])==='1'}).length;
+      prog.textContent=n===ids.length?'All three ticked — clean sweep! 🎉':'Ticked '+n+' of '+ids.length+(n?' — '+(ids.length-n)+' to go':'');
+    }
   }
   function paintChips(){
     Object.keys(DKEYS).forEach(function(id){
@@ -352,7 +408,7 @@ footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(
         if(!w.ok){refuse(chip);return}
         var d=new Date(),p=function(n){return (n<10?'0':'')+n};
         var stamp=p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());
-        send(TAG+LABELS[id]+(id==='doneCartoon'?game():'')+' · '+w.text+' · done ✓ · '+stamp);
+        send(TTAGS[id]+LABELS[id]+(id==='doneCartoon'?game():'')+' · '+w.text+' · done ✓ · '+stamp);
         lsSet(DKEYS[id],'1');
         chip.textContent='sent ✓';chip.classList.add('on');progress();
         setTimeout(paintChips,4000);
@@ -363,11 +419,13 @@ footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(
     });
   });
 
-  /* the workbook oval opens its panel — a tick (or anything inside the panel) never does */
-  var oval1=document.getElementById('oval1'),panel1=document.getElementById('panel1');
-  function flipPanel(){panel1.classList.toggle('open')}
-  oval1.addEventListener('click',function(e){if(e.target.closest('button,a,audio,input'))return;flipPanel()});
-  oval1.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flipPanel()}});
+  /* the workbook ovals open their panels — a tick (or anything inside a panel) never does */
+  [['oval1','panel1'],['ovalWbTp','panelTp']].forEach(function(pair){
+    var o=document.getElementById(pair[0]),p=document.getElementById(pair[1]);if(!o||!p)return;
+    function flip(){p.classList.toggle('open')}
+    o.addEventListener('click',function(e){if(e.target.closest('button,a,audio,input'))return;flip()});
+    o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+  });
 
   /* the fifteen sentences — a tap (or Enter / Space) on a sentence shows the right one + the slip; a second tap hides it */
   [].slice.call(document.querySelectorAll('.sent')).forEach(function(el){
@@ -386,9 +444,8 @@ footer{margin-top:1.2vh;text-align:center;color:var(--ink-soft);font-size:clamp(
   oval2.addEventListener('click',function(e){if(e.target.closest('button'))return;toSents()});
   oval2.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toSents()}});
 
-  /* oval 3 — the WHOLE oval follows its link (the pointer promised it); only the chip keeps its own tap
-  */
-  ['oval3'].forEach(function(id){
+  /* the WHOLE oval follows its link (the pointer promised it); only the chip keeps its own tap */
+  ['oval3','ovalPb','ovalFilm'].forEach(function(id){
     var o=document.getElementById(id);if(!o)return;
     var a=o.querySelector('a');if(!a)return;
     o.addEventListener('click',function(e){if(e.target.closest('button,a'))return;a.click()});
