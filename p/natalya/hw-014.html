@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Natalya's homework · Speak like her — the seven, practised</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBFAF7;--ink:#23272E;--ink-soft:#8B8578;--line:#E4E0D6;
+  --accent:#14655A;--accent-soft:#EDF3F0;
+  --gold:#8a6d1d;--gold-soft:#F6EFDC;
+  --blue:#1F5FA8;--blue-soft:#E8F0FA;
+  --rust:#A2402F;--rust-soft:#F7EAE6;
+  --radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#EFECE5;
+  padding:4vh 4vw;display:flex;justify-content:center}
+.page{background:var(--paper);border-radius:18px;max-width:820px;width:100%;
+  padding:clamp(1.4rem,4vw,3rem);display:flex;flex-direction:column;gap:1.6rem}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.01em}
+h1 em{color:var(--accent);font-style:normal}
+.rule{width:70px;height:4px;border-radius:99px;background:var(--accent);margin:.5em 0 .2em}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1rem,2.2vw,1.6rem)}
+.step .no{display:inline-flex;width:2em;height:2em;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:800;align-items:center;
+  justify-content:center;margin-bottom:.5em}
+.step.blue .no{background:var(--blue)}
+.step.rust .no{background:var(--rust)}
+.step.gold .no{background:var(--gold)}
+.step p{font-size:clamp(1.12rem,2.3vw,1.42rem);line-height:1.55;margin:.25em 0}
+.step p.how{color:var(--ink-soft);font-style:italic;font-size:clamp(1rem,1.9vw,1.24rem)}
+.dchip{float:right;border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.3em .85em;font-family:'Inter',sans-serif;font-weight:700;
+  font-size:clamp(.8rem,1.6vw,1rem);color:var(--ink-soft);cursor:pointer;
+  transition:all .15s;margin:0 0 .4em .6em}
+.dchip:hover{border-color:var(--accent);color:var(--accent)}
+.dchip.done{background:var(--accent);border-color:var(--accent);color:#fff}
+#send-btn{border:none;border-radius:14px;padding:.7em 1.6em;background:var(--accent);color:#fff;
+  font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1.05rem,2.2vw,1.35rem);
+  cursor:pointer;margin-top:.5em}
+#send-btn:hover{transform:scale(1.03)}
+#send-btn[disabled]{opacity:.75;cursor:default;transform:none}
+.closing{background:var(--gold-soft);border:1px solid #e8dcb8;border-radius:var(--radius);
+  padding:1em 1.4em;font-size:clamp(1.1rem,2.3vw,1.42rem);line-height:1.55}
+/* the tap-match boards */
+.mgame{display:grid;grid-template-columns:1fr 1fr;gap:1vh 1.2vw;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:.4em}
+.mbtn{cursor:pointer;text-align:left;font-family:'Inter',sans-serif;font-size:clamp(1.05rem,1.9vw,1.32rem);
+  line-height:1.4;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;
+  padding:.45em .8em;transition:all .15s}
+.mbtn:hover{border-color:var(--accent)}
+.mbtn.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.mbtn.ok{background:var(--accent);border-color:var(--accent);color:#fff;cursor:default}
+.mbtn.picm{padding:.3em .3em .1em}
+.picm .pword{display:none;font-family:'Inter',sans-serif;font-weight:800;text-align:center;
+  font-size:clamp(.85rem,1.5vw,1.05rem);line-height:1.25;padding:.25em 0 .15em}
+.mbtn.ok .pword{display:block}
+.mbtn.picm img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+#mg2{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+#mg2 .mbtn{padding:.26em .55em;font-size:clamp(.98rem,1.7vw,1.24rem);line-height:1.35}
+#mg2 .mbtn.picm{padding:.2em}
+#mg2 .piccol{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;align-content:start}
+.mbtn .mlab{font-weight:800;color:var(--rust);margin-right:.45em}
+.mbtn.ok .mlab{color:#fff}
+@keyframes mshk{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.mbtn.shake{animation:mshk .33s ease}
+.mstat{font-weight:800;color:var(--ink-soft);min-height:1.3em;font-size:clamp(1rem,1.7vw,1.25rem);margin-top:.5em}
+.mdone{font-weight:800;color:var(--accent);min-height:1.3em;font-size:clamp(1.1rem,1.9vw,1.4rem)}
+/* the gap-fill */
+.gline{padding:.26em 0;border-bottom:1px dashed var(--line);font-size:clamp(1.08rem,2vw,1.38rem);line-height:1.6}
+.gline:last-of-type{border-bottom:none}
+.gslot{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--line);background:var(--gold-soft);
+  border-radius:.4em .4em 0 0;padding:0 .5em;text-align:center;font-weight:700;color:var(--ink);
+  cursor:pointer;transition:all .15s;user-select:none;-webkit-user-select:none}
+.gslot:empty::before{content:'\00a0'}
+.gslot.filled{border-bottom-color:var(--gold);cursor:pointer}
+.gslot.active{border-bottom-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.gslot.right{background:var(--accent-soft);border-bottom-color:var(--accent);color:var(--accent);cursor:default}
+.gslot.wrong{background:var(--rust-soft);border-bottom-color:var(--rust);color:var(--rust)}
+.gbank{border:1.5px dashed var(--line);border-radius:12px;padding:.4em .7em .5em;background:#fff;margin-bottom:.4em}
+.gchip{cursor:pointer;font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(1rem,1.8vw,1.3rem);
+  color:var(--ink);background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:99px;
+  padding:.2em .8em;margin:.15em .3em .15em 0;transition:all .15s}
+.gchip:hover{transform:scale(1.04)}
+.gchip.used{opacity:.25;pointer-events:none}
+.gcheck{border:none;border-radius:99px;padding:.4em 1.2em;background:var(--accent);color:#fff;
+  font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1.02rem,1.8vw,1.3rem);cursor:pointer;margin-top:.4em}
+.gcheck:hover{transform:scale(1.03)}
+.gcheck[disabled]{opacity:.6;cursor:default;transform:none}
+/* the ≈ and ≠ rows */
+.srow{padding:.4em 0;border-bottom:1px dashed var(--line);font-size:clamp(1.08rem,2vw,1.36rem);line-height:1.5}
+.srow:last-child{border-bottom:none}
+.srow .w{font-weight:800;color:var(--accent)}
+.srow .eq{color:#3a3f47}
+/* the typed sends */
+.tblock{margin-top:.4em}
+.namebox{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.5em 0 .2em}
+.namebox label{font-weight:700;color:var(--ink-soft);font-size:clamp(1rem,1.9vw,1.24rem)}
+.tname{border:2px solid var(--line);border-radius:10px;padding:.4em .7em;
+  font-family:'Inter',sans-serif;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--ink);background:#fff}
+.tname:focus{outline:none;border-color:var(--accent)}
+.tname.missing{border-color:var(--rust)}
+.sline{display:block;width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+  font-family:'Inter',sans-serif;font-size:clamp(1.08rem,2vw,1.32rem);line-height:1.45;color:var(--ink);
+  padding:.6em .8em;margin:.25em 0 .55em;resize:none;-webkit-appearance:none;appearance:none}
+.sline:focus{outline:none;border-color:var(--accent);background:var(--accent-soft)}
+.sline::placeholder{color:#b3ada1}
+.tsend{border:none;border-radius:14px;padding:.6em 1.4em;background:var(--accent);color:#fff;
+  font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1.02rem,2vw,1.3rem);cursor:pointer;margin-top:.2em}
+.tsend:hover{transform:scale(1.02)}
+.tsend[disabled]{opacity:.6;cursor:default;transform:none}
+.tnote{font-size:clamp(.95rem,1.8vw,1.18rem);color:var(--ink-soft);font-style:italic;margin-top:.4em}
+/* the grammar door */
+.door{display:flex;align-items:center;gap:1em;background:var(--blue-soft);border:1.5px solid var(--blue);
+  border-radius:12px;padding:.7em 1em;margin-top:.5em;text-decoration:none;color:var(--ink)}
+.door:hover{transform:translateY(-2px)}
+.door .dic{font-size:clamp(1.5rem,3vw,2rem)}
+.door .dt{font-weight:800;font-size:clamp(1.05rem,2vw,1.32rem);color:var(--blue)}
+.door .ds{font-size:clamp(.95rem,1.8vw,1.18rem);color:var(--ink-soft)}
+/* the progress */
+#rep-line{font-weight:700;color:var(--accent);font-size:clamp(1rem,2vw,1.28rem)}
+@media (max-width:700px){.mgame{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div>
+  <h1>Speak like her — <em>the seven, practised</em></h1>
+  <div class="rule"></div>
+  <p style="margin-top:.6em;color:var(--ink-soft);font-weight:600;font-size:clamp(1.1rem,2.2vw,1.4rem)">Homework · the seven phrases from our lesson — match them, place them, and write your own sentences with them</p>
+</div>
+
+<div class="step">
+  <button class="dchip" data-k="job1" type="button">done</button>
+  <span class="no">1</span>
+  <p><strong>🎯 Match the phrase to its meaning.</strong>
+  Tap a phrase, then tap its meaning. A right pair locks green — a wrong pair shakes.</p>
+  <div class="mgame" id="mg1">
+    <div class="mcol">
+      <button class="mbtn" data-k="temperamental" type="button"><span class="mlab">A</span><strong>temperamental</strong></button>
+      <button class="mbtn" data-k="bleak" type="button"><span class="mlab">B</span><strong>bleak</strong></button>
+      <button class="mbtn" data-k="more often than not" type="button"><span class="mlab">C</span><strong>more often than not</strong></button>
+      <button class="mbtn" data-k="cosy" type="button"><span class="mlab">D</span><strong>cosy</strong></button>
+      <button class="mbtn" data-k="unwind" type="button"><span class="mlab">E</span><strong>unwind</strong></button>
+      <button class="mbtn" data-k="wrap up warm" type="button"><span class="mlab">F</span><strong>wrap up warm</strong></button>
+      <button class="mbtn" data-k="vibrant" type="button"><span class="mlab">G</span><strong>vibrant</strong></button>
+    </div>
+    <div class="mcol">
+      <button class="mbtn" data-k="bleak" type="button"><span class="mlab">1</span>cold, gray and without comfort or hope</button>
+      <button class="mbtn" data-k="unwind" type="button"><span class="mlab">2</span>let the stress go after a hard day</button>
+      <button class="mbtn" data-k="temperamental" type="button"><span class="mlab">3</span>changing suddenly, without warning — weather, people, machines</button>
+      <button class="mbtn" data-k="more often than not" type="button"><span class="mlab">4</span>usually; in most cases</button>
+      <button class="mbtn" data-k="cosy" type="button"><span class="mlab">5</span>warm, soft, comfortable — a room, a jumper, an evening at home</button>
+      <button class="mbtn" data-k="vibrant" type="button"><span class="mlab">6</span>full of strong, bright colour — and of life</button>
+      <button class="mbtn" data-k="wrap up warm" type="button"><span class="mlab">7</span>put warm clothes on before you face the cold</button>
+    </div>
+  </div>
+  <p class="mstat" id="mg1stat">Matched 0 of 7</p>
+  <p class="mdone" id="mg1done" style="display:none">⭐ All seven matched!</p>
+  <button class="gcheck" id="mg1again" type="button" style="display:none">↻ once more</button>
+</div>
+
+<div class="step blue">
+  <button class="dchip" data-k="job2" type="button">done</button>
+  <span class="no">2</span>
+  <p><strong>🖼 Which picture tells this story?</strong>
+  Tap a sentence, then tap its picture.</p>
+  <div class="mgame" id="mg2">
+    <div class="mcol">
+      <button class="mbtn" data-k="cosy" type="button"><span class="mlab">1</span>She is in her warmest corner at home, pouring a slow morning coffee. What kind of morning is this?</button>
+      <button class="mbtn" data-k="wrapup" type="button"><span class="mlab">2</span>The wind is icy on the hill, so every zip is closed and the hood is up. What is he doing?</button>
+      <button class="mbtn" data-k="unwind" type="button"><span class="mlab">3</span>A quiet hour with paper and paints — no phone, no news, just the brush. What is she doing?</button>
+      <button class="mbtn" data-k="vibrant" type="button"><span class="mlab">4</span>Red, orange and gold everywhere under your feet — the wood at its brightest. What does it look like?</button>
+      <button class="mbtn" data-k="temperamental" type="button"><span class="mlab">5</span>Blue sky at breakfast, rain by lunch — you never know what the day will wear.</button>
+      <button class="mbtn" data-k="bleak" type="button"><span class="mlab">6</span>The same walk in November: bare branches, gray light, the colour gone from the wood.</button>
+      <button class="mbtn" data-k="sunrise" type="button"><span class="mlab">7</span>The sun rises later now, so she catches it on her morning walks — most days, anyway.</button>
+    </div>
+    <div class="mcol piccol">
+      <button class="mbtn picm" data-k="temperamental" type="button"><img src="media/temperamental.jpg" alt="a gray sky over the field"><span class="pword">temperamental</span></button>
+      <button class="mbtn picm" data-k="cosy" type="button"><img src="media/cosy.jpg" alt="coffee poured in a jumper sleeve"><span class="pword">cosy</span></button>
+      <button class="mbtn picm" data-k="bleak" type="button"><img src="media/bleak.jpg" alt="bare trees over the leaf carpet"><span class="pword">bleak</span></button>
+      <button class="mbtn picm" data-k="vibrant" type="button"><img src="media/vibrant.jpg" alt="the dog on the carpet of red and gold leaves"><span class="pword">vibrant</span></button>
+      <button class="mbtn picm" data-k="wrapup" type="button"><img src="media/wrapup.jpg" alt="a hood up against the wind"><span class="pword">wrap up warm</span></button>
+      <button class="mbtn picm" data-k="sunrise" type="button"><img src="media/sunrise.jpg" alt="the sun rising over the fields"><span class="pword">more often than not</span></button>
+      <button class="mbtn picm" data-k="unwind" type="button"><img src="media/unwind.jpg" alt="hands drawing with watercolours"><span class="pword">unwind</span></button>
+    </div>
+  </div>
+  <p class="mstat" id="mg2stat">Matched 0 of 7</p>
+  <p class="mdone" id="mg2done" style="display:none">⭐ All seven matched!</p>
+  <button class="gcheck" id="mg2again" type="button" style="display:none">↻ once more</button>
+</div>
+
+<div class="step rust">
+  <button class="dchip" data-k="job3" type="button">done</button>
+  <span class="no">3</span>
+  <p><strong>📝 One autumn week — tap a word, drop it into the gap.</strong>
+  A tap on a filled gap returns the word. When all seven are placed — press <b>✓ Check</b>.</p>
+  <div class="gbank"><b>Use each word once:</b>
+    <div style="margin-top:.2em">
+      <button class="gchip" data-k="unwind" type="button">unwind</button>
+      <button class="gchip" data-k="temperamental" type="button">temperamental</button>
+      <button class="gchip" data-k="more often than not" type="button">more often than not</button>
+      <button class="gchip" data-k="cosiest" type="button">cosiest</button>
+      <button class="gchip" data-k="bleak" type="button">bleak</button>
+      <button class="gchip" data-k="wrap up warm" type="button">wrap up warm</button>
+      <button class="gchip" data-k="vibrant" type="button">vibrant</button>
+    </div>
+  </div>
+  <div class="gline">1 · This week the weather was its usual <span class="gslot" data-k="temperamental"></span> self: fog on Monday, blue sky on Tuesday, rain by dinner.</div>
+  <div class="gline">2 · <span class="gslot" data-k="more often than not"></span>, I take my walk before lunch — the only hour the sky keeps its promises.</div>
+  <div class="gline">3 · The park has never looked better: every tree is <span class="gslot" data-k="vibrant"></span> — red, orange, gold, all shouting at once.</div>
+  <div class="gline">4 · I always <span class="gslot" data-k="wrap up warm"></span> before we go out — hats, scarves, the whole ritual.</div>
+  <div class="gline">5 · After the walk: tea, a blanket, an old film. The <span class="gslot" data-k="cosiest"></span> hour of my week.</div>
+  <div class="gline">6 · The north side of the town is <span class="gslot" data-k="bleak"></span> already — bare trees, closed cafés, gray light at four.</div>
+  <div class="gline">7 · And in the evening I <span class="gslot" data-k="unwind"></span> with a sketchbook — the day lets go of me slowly.</div>
+  <button class="gcheck" id="gcheck" type="button">✓ Check</button>
+  <button class="gcheck" id="gretry" type="button" style="display:none;background:var(--rust)">↻ try the red ones again</button>
+  <p class="mstat" id="gstat" style="margin:.4em 0 0"></p>
+  <p class="mdone" id="gdone" style="display:none">⭐ All seven — the week is told!</p>
+</div>
+
+<div class="step gold">
+  <button class="dchip" data-k="job4" type="button">done</button>
+  <span class="no">4</span>
+  <p><strong>🔀 Say it another way — one easy word each.</strong>
+  Say your own word first, then open.</p>
+  <div class="srow"><span class="w">cosy</span> — <span class="eq">= comfortable · comfy</span></div>
+  <div class="srow"><span class="w">wrap up warm</span> — <span class="eq">= dress warmly</span></div>
+  <div class="srow"><span class="w">unwind</span> — <span class="eq">= relax</span></div>
+  <div class="srow"><span class="w">vibrant</span> — <span class="eq">= bright and full of life</span></div>
+  <div class="srow"><span class="w">temperamental</span> — <span class="eq">= changes suddenly</span></div>
+  <div class="srow"><span class="w">bleak</span> — <span class="eq">= gray and sad</span></div>
+  <div class="srow"><span class="w">more often than not</span> — <span class="eq">= usually</span></div>
+</div>
+
+<div class="step rust">
+  <button class="dchip" data-k="job5" type="button">done</button>
+  <span class="no">5</span>
+  <p><strong>🧸 Moominvalley — your sentences.</strong>
+  Write three sentences about Moominvalley with our phrases — the girl would love them.</p>
+  <p class="how">Examples to start from: «The armchair next to the fireplace is the cosiest spot in Moominvalley.» · «Winter makes Moominvalley bleak — but Moominmamma's kitchen is always cosy.»</p>
+  <div class="tblock">
+    <div class="namebox"><label for="pname5">Your name:</label>
+      <input id="pname5" class="tname" autocomplete="off" spellcheck="false" placeholder="type your name…"></div>
+    <input class="sline" autocomplete="off" spellcheck="false" placeholder="1 · In Moominvalley …">
+    <input class="sline" autocomplete="off" spellcheck="false" placeholder="2 · …">
+    <input class="sline" autocomplete="off" spellcheck="false" placeholder="3 · …">
+    <button class="tsend" id="send5" type="button" disabled>📤 Send to Miss Elena</button>
+    <p class="tnote" id="note5"></p>
+  </div>
+</div>
+
+<div class="step rust">
+  <button class="dchip" data-k="job6" type="button">done</button>
+  <span class="no">6</span>
+  <p><strong>✍️ Your own week — your sentences.</strong>
+  Three sentences about YOUR week with our phrases. Type, then send.</p>
+  <div class="tblock">
+    <input class="sline oline" autocomplete="off" spellcheck="false" placeholder="1 · More often than not, I …">
+    <input class="sline oline" autocomplete="off" spellcheck="false" placeholder="2 · I unwind when …">
+    <input class="sline oline" autocomplete="off" spellcheck="false" placeholder="3 · …">
+    <button class="tsend" id="send6" type="button" disabled>📤 Send to Miss Elena</button>
+    <p class="tnote" id="note6"></p>
+  </div>
+</div>
+
+<div class="step blue">
+  <button class="dchip" data-k="job7" type="button">done</button>
+  <span class="no">7</span>
+  <p><strong>📖 Grammar — she is, or they are?</strong>
+  The verb agrees with the subject: «with her classmates» is not the subject.
+  <b>She with her classmates <span style="color:var(--accent)">is</span> here.</b>
+  <b>She <span style="color:var(--rust)">and</span> her classmates <span style="color:var(--accent)">are</span> here.</b></p>
+</div>
+
+<div class="step" style="border-top:4px solid var(--accent)">
+  <p><strong>📮 Your progress — one button for Miss Elena.</strong></p>
+  <p class="how">Tick <em>done</em> on each job as you finish it. Then press the button —
+  Miss Elena sees what is done and what is still waiting, before the lesson.</p>
+  <p id="rep-line" style="font-weight:700;color:var(--accent)"></p>
+  <button id="send-btn" type="button">📤 Send my progress</button>
+</div>
+
+<div class="closing">🧭 Two small questions before every gap — <i>who is it about,</i> and <i>what comes after?</i>
+<i>Take it easy.</i></div>
+
+</div>
+
+<script>
+/* ── hw-014 · the seven expressions, practised — the tap-match boards, the bank gap-fill,
+   two typed sends, the progress. Keys: natalya-hw-014-*. The font is bigger (Miss Elena's
+   order: «She can't see»). */
+(function(){
+"use strict";
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+/* ── the done chips + the progress send ── */
+var NAMES={job1:'1 · match the phrase to its meaning',
+ job2:'2 · which picture tells the story',
+ job3:'3 · one autumn week — the gap text',
+ job4:'4 · say it another way',
+ job5:'5 · Moominvalley — your sentences (sent)',
+ job6:'6 · your own week — your sentences (sent)',
+ job7:'7 · grammar — she is or they are'};
+var TOTAL=7;
+var DONE={};
+try{DONE=JSON.parse(localStorage.getItem('natalya-hw-014-done')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('natalya-hw-014-done',JSON.stringify(DONE))}catch(e){}report()}
+$$('.dchip').forEach(function(ch){
+  var k=ch.dataset.k;
+  if(DONE[k]){ch.classList.add('done');ch.textContent='✓ done'}
+  ch.addEventListener('click',function(){
+    DONE[k]=!DONE[k];
+    ch.classList.toggle('done',!!DONE[k]);
+    ch.textContent=DONE[k]?'✓ done':'done';
+    save();
+  });
+});
+function state(){
+  return Object.keys(NAMES).reduce(function(acc,k){
+    (DONE[k]?acc.done:acc.yet).push(NAMES[k]);return acc;
+  },{done:[],yet:[]});
+}
+function hw14extra(){
+  var games=0;
+  try{if(localStorage.getItem('natalya-hw-014-mg1'))games++}catch(e){}
+  try{if(localStorage.getItem('natalya-hw-014-mg2'))games++}catch(e){}
+  var out='';
+  if(games)out+='\nthe match games: '+games+' of 2 done';
+  try{var g=JSON.parse(localStorage.getItem('natalya-hw-014-gap')||'null');
+    if(g===7)out+='\nthe gap text: done (7/7)';
+    else if(g)out+='\nthe gap text: '+g+' of 7 right';
+  }catch(e){}
+  return out;
+}
+var FORM_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSd7B6GMpuy9fSRl7clE7BGHL43qyxEE2baPO725kN6QlJatjw/formResponse";
+var FORM_ENTRY="entry.1917651123";
+$('#send-btn').addEventListener('click',function(){
+  var s=state();
+  var txt='Natalya · homework · the seven phrases · '+new Date().toLocaleDateString('en-GB')
+    +' Done ('+s.done.length+'/'+TOTAL+'):';
+  s.done.forEach(function(k){txt+='\n• '+k});
+  if(s.yet.length){txt+='\nNot yet:';s.yet.forEach(function(k){txt+='\n• '+k})}
+  txt+=hw14extra();
+  var body=new FormData();
+  body.append(FORM_ENTRY,txt);
+  var btn=this;
+  btn.disabled=true;btn.textContent='Sending…';
+  fetch(FORM_ACTION,{method:'POST',mode:'no-cors',body:body})
+    .then(function(){btn.textContent='Sent to Elena ✓';report()})
+    .catch(function(){btn.disabled=false;btn.textContent='📤 Send my progress'});
+});
+function report(){
+  var s=state();
+  $('#rep-line').textContent=s.done.length
+    ?'Ticked '+s.done.length+' of '+TOTAL+' — '+s.done.join(' · ')
+    :'Tick «done» on each job as you finish it!';
+}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+report();
+/* ── the tap-match games ── */
+var PRAISE=['good','well done','good job','awesome','amazing','brilliant'];
+$$('.mgame').forEach(function(game){
+  var id=game.id,btns=$$('.mbtn',game),stat=$('#'+id+'stat'),done=$('#'+id+'done'),
+      again=$('#'+id+'again'),sel=null,locked=0,slips=0,total=btns.length/2;
+  function paint(msg){
+    stat.textContent=msg||((slips?slips+(slips===1?' slip · ':' slips · '):'')+'Matched '+locked+' of '+total);
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.classList.contains('ok'))return;
+      if(sel&&sel!==b){
+        var first=sel;
+        if(first.dataset.k===b.dataset.k){
+          [first,b].forEach(function(x){x.classList.remove('sel');x.classList.add('ok')});
+          locked++;sel=null;
+          stat.textContent=PRAISE[(locked+slips)%PRAISE.length]+'! · Matched '+locked+' of '+total;
+          if(locked===total){try{localStorage.setItem(id==='mg1'?'natalya-hw-014-mg1':'natalya-hw-014-mg2','1')}catch(e){}
+            setTimeout(function(){done.style.display='';again.style.display='';
+            stat.textContent=''},500)}
+          return;
+        }
+        slips++;sel=null;first.classList.remove('sel');
+        [first,b].forEach(function(x){x.classList.add('shake');
+          setTimeout(function(){x.classList.remove('shake')},340)});
+        paint();
+        return;
+      }
+      if(sel===b){b.classList.remove('sel');sel=null;paint();return}
+      if(sel)sel.classList.remove('sel');
+      sel=b;b.classList.add('sel');
+    });
+  });
+  again.addEventListener('click',function(){
+    locked=0;slips=0;sel=null;
+    btns.forEach(function(b){b.classList.remove('ok','sel','shake')});
+    done.style.display='none';again.style.display='none';paint('Matched 0 of '+total);
+  });
+  paint('Matched 0 of '+total);
+});
+/* ── the gap-fill: a chip drops into the active gap; a tap returns the word ── */
+(function(){
+  var chips=$$('.gchip'),slots=$$('.gslot'),map=new WeakMap(),right=0,active=null;
+  function norm(s){return (s||'').toLowerCase().replace(/[\u2019']/g,'').replace(/[.,!?;:]/g,'')
+    .replace(/\s+/g,' ').trim()}
+  function setActive(s){if(active)active.classList.remove('active');active=s;
+    if(active)active.classList.add('active')}
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var slot=(active&&!map.get(active)&&!active.classList.contains('right'))?active
+        :slots.filter(function(s){return !map.get(s)&&!s.classList.contains('right')})[0];
+      if(!slot)return;
+      map.set(slot,c);c.classList.add('used');
+      slot.textContent=c.dataset.k;slot.classList.add('filled');slot.classList.remove('wrong','active');
+      if(active===slot)active=null;
+    });
+  });
+  slots.forEach(function(s){
+    s.addEventListener('click',function(){
+      if(s.classList.contains('right'))return;
+      var c=map.get(s);
+      if(!c){setActive(s);return}
+      map.delete(s);c.classList.remove('used');
+      s.textContent='';s.classList.remove('filled','wrong');
+      setActive(s);
+    });
+  });
+  var check=$('#gcheck'),retry=$('#gretry'),stat=$('#gstat'),done=$('#gdone');
+  check.addEventListener('click',function(){
+    right=0;var wrong=0;
+    slots.forEach(function(s){
+      if(s.classList.contains('right')){right++;return}
+      if(map.get(s)&&norm(s.textContent)===norm(s.dataset.k)){
+        s.classList.remove('wrong');s.classList.add('right');right++;
+      }else if(map.get(s)){s.classList.add('wrong');wrong++}
+    });
+    stat.textContent=right+' of '+slots.length+' right';
+    try{localStorage.setItem('natalya-hw-014-gap',JSON.stringify(right))}catch(e){}
+    retry.style.display=wrong?'':'none';
+    if(wrong===0&&right===slots.length){check.disabled=true;done.style.display='';
+      stat.textContent=''}
+  });
+  retry.addEventListener('click',function(){
+    slots.forEach(function(s){
+      if(s.classList.contains('wrong')){var c=map.get(s);if(c){map.delete(s);c.classList.remove('used')}
+        s.textContent='';s.classList.remove('filled','wrong')}
+    });
+    retry.style.display='none';stat.textContent='';
+  });
+})();
+/* ── the typed sends: Moominvalley (name-gated) and her own week ── */
+function bindSend(o){
+  function norm(s){return (s||'').replace(/\s+/g,' ').trim()}
+  function filled(){return o.lines.every(function(i){return norm(i.value).length>0})}
+  function refresh(){
+    o.btn.disabled=!filled()||!o.named();
+    o.note.textContent=(!o.named())?'Write your name first — Miss Elena must know whose words these are.'
+      :(!filled())?'Write all '+o.lines.length+' — the button opens.'
+      :'All '+o.lines.length+' are here. The button sends them to Miss Elena.';
+  }
+  o.lines.forEach(function(i){i.addEventListener('input',function(){o.sent=false;save();refresh()})});
+  if(o.nameInput){o.nameInput.addEventListener('input',function(){
+    try{localStorage.setItem('natalya-name',o.nameInput.value)}catch(e){}
+    o.nameInput.classList.remove('missing');refresh();
+  })}
+  o.btn.addEventListener('click',function(){
+    if(o.btn.disabled)return;
+    var who=o.nameInput?o.nameInput.value.trim():'Natalya';
+    var txt=who+' · homework 14 · '+o.label+' · '+new Date().toLocaleDateString('en-GB')
+      +'\n'+o.lines.map(function(i,k){return (k+1)+': '+norm(i.value)}).join('\n');
+    var body=new FormData();body.append(FORM_ENTRY,txt);
+    o.btn.disabled=true;o.btn.textContent='Sending…';
+    fetch(FORM_ACTION,{method:'POST',mode:'no-cors',body:body})
+      .then(function(){o.btn.textContent='Sent to Elena ✓';o.note.textContent='Sent — thank you! Read your sentences aloud once, with feeling.'})
+      .catch(function(){o.btn.disabled=false;o.btn.textContent='📤 Send to Miss Elena'});
+    o.sent=true;save();
+  });
+  function save(){try{localStorage.setItem(o.key,JSON.stringify({lines:o.lines.map(function(i){return i.value}),sent:o.sent}))}catch(e){}}
+  if(o.nameInput){try{o.nameInput.value=localStorage.getItem('natalya-name')||''}catch(e){}}
+  try{var d=JSON.parse(localStorage.getItem(o.key)||'null');
+    if(d&&d.lines){o.lines.forEach(function(i,k){i.value=d.lines[k]||''});o.sent=!!d.sent;
+      if(o.sent){o.btn.textContent='Sent to Elena ✓';o.btn.disabled=true}}}catch(e){}
+  o.named=function(){return o.nameInput?o.nameInput.value.trim().length>0:true};
+  refresh();
+}
+bindSend({key:'natalya-hw-014-moo',label:'Moominvalley — my sentences',
+  lines:$$('.step.rust .sline').filter(function(i,k){return k<3}),
+  nameInput:$('#pname5'),btn:$('#send5'),note:$('#note5'),sent:false});
+bindSend({key:'natalya-hw-014-own',label:'my own week — my sentences',
+  lines:$$('.oline'),nameInput:null,btn:$('#send6'),note:$('#note6'),sent:false,
+  named:function(){return true}});
+})();
+</script>
+</body>
+</html>
