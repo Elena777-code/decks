@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Moominvalley · Little Spring Mayhem · six phrases to steal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  MOOMINVALLEY HOMEWORK №1 — UNIVERSAL (born 17.12.2026): one episode, six phrases to steal,
+  a bonus four, a six-tap check, the tale with ten gaps, a game with eight pairs. About an hour.
+  The episode: Moominvalley (2019), S1E1 «Little Spring Mayhem», 21:28 (a fan copy on YouTube).
+  PUPIL-NEUTRAL BY BUILD: no pupil name, no teacher name, no form — nothing leaves the browser
+  (the keys start with «mv01-»). The same bytes are the master (Library/Bank-Pool/Moominvalley/)
+  and the site copy (decks/lib/); the video sits in decks/media/. Built by build-moominvalley-01.py.
+-->
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#23272E; --ink-soft:#8B8578; --line:#E4E0D6;
+  --accent:#14655A; --accent-soft:#EDF3F0;
+  --gold:#8a6d1d; --gold-soft:#F6EFDC;
+  --blue:#1F5FA8; --blue-soft:#E8F0FA;
+  --rust:#A2402F; --rust-soft:#F7EAE6;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#EFECE5;
+  padding:4vh 4vw;display:flex;justify-content:center}
+.page{background:var(--paper);border-radius:18px;max-width:780px;width:100%;
+  padding:clamp(1.4rem,4vw,3rem);display:flex;flex-direction:column;gap:1.4rem}
+h1{font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.15;letter-spacing:-.01em}
+h1 em{color:var(--accent);font-style:normal}
+.rule{width:70px;height:4px;border-radius:99px;background:var(--accent);margin:.5em 0 .2em}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(.9rem,2vw,1.4rem)}
+.step .snum{display:inline-flex;width:2em;height:2em;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:800;align-items:center;
+  justify-content:center;margin-bottom:.5em}
+.step.rust .snum{background:var(--rust)} .step.blue .snum{background:var(--blue)}
+.step.gold .snum{background:var(--gold)}
+.step p{font-size:clamp(1.02rem,2.1vw,1.3rem);line-height:1.55;margin:.25em 0}
+.step p.how{color:var(--ink-soft);font-style:italic;font-size:clamp(.9rem,1.8vw,1.05rem)}
+.dchip{float:right;border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.3em .85em;font-family:'Inter',sans-serif;font-weight:700;
+  font-size:clamp(.75rem,1.5vw,.92rem);color:var(--ink-soft);cursor:pointer;
+  transition:all .15s;margin:0 0 .4em .6em}
+.dchip:hover{border-color:var(--accent);color:var(--accent)}
+.dchip.done{background:var(--accent);border-color:var(--accent);color:#fff}
+details{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);
+  margin-top:.7em;overflow:hidden}
+details summary{cursor:pointer;padding:.5em .9em;font-weight:700;color:var(--ink-soft);
+  font-size:clamp(.9rem,1.8vw,1.05rem);list-style:none}
+details summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+details summary:hover{color:var(--ink)}
+details .body{padding:.4em .95em .8em;border-top:1px dashed var(--line);
+  font-size:clamp(1rem,2vw,1.22rem);line-height:1.55}
+details .body b{color:var(--accent)}
+details .body .ru{color:var(--rust);font-weight:700}
+.who{padding:.28em 0;border-bottom:1px dashed var(--line)}
+.who:last-child{border-bottom:none}
+.who b{color:var(--blue)}
+.vlink{font-size:clamp(.9rem,1.8vw,1.05rem)}
+.model{background:var(--blue-soft);border:1px solid #cfdff0;border-radius:12px;
+  padding:.7em .9em;font-size:clamp(1.02rem,2vw,1.25rem);line-height:1.7;margin:.5em 0}
+.model b{color:var(--rust)}
+.bonus{background:var(--gold-soft);border:1px solid #e8dcb8;border-radius:12px;
+  padding:.6em .9em;font-size:clamp(.98rem,1.95vw,1.2rem);line-height:1.55}
+.closing{background:var(--gold-soft);border:1px solid #e8dcb8;border-radius:var(--radius);
+  padding:1em 1.4em;font-size:clamp(1.02rem,2.1vw,1.3rem);line-height:1.55}
+a{color:var(--blue);font-weight:600}
+/* the cartoon, on the page */
+video{width:100%;border-radius:12px;background:#000;display:block;margin-top:.4em}
+/* the six phrase cards — tap a phrase, the meaning opens */
+.pcard{background:#fff}
+.pcard summary{display:flex;align-items:center;gap:.6em;list-style:none;color:var(--ink);
+  font-size:clamp(1.05rem,2.1vw,1.3rem);padding:.55em .9em}
+.pcard summary::before{content:none}
+.pcard summary .pn{display:inline-flex;width:1.7em;height:1.7em;border-radius:50%;
+  background:var(--gold);color:#fff;font-weight:800;align-items:center;
+  justify-content:center;font-size:.8em;flex:0 0 auto}
+.pcard summary .ptap{margin-left:auto;font-size:.72em;font-weight:700;color:var(--ink-soft);
+  border:1.5px solid var(--line);border-radius:99px;padding:.15em .7em;white-space:nowrap}
+.pcard[open] summary{border-bottom:1px dashed var(--line)}
+.pcard[open] summary .ptap{display:none}
+.pcard .body{padding:.6em .95em .8em;font-size:clamp(1rem,2vw,1.22rem);line-height:1.55}
+.pline{font-style:italic;color:#4a463d;margin:.1em 0 .35em}
+.pline b{color:var(--rust);font-style:normal}
+.meaning{font-weight:700;color:var(--accent)}
+.pex{color:#3d382f;margin:.35em 0 .1em}
+.pex b{color:var(--accent)}
+.fun{margin:.35em 0 .1em}
+.fun b{color:var(--gold)}
+details.rud{margin:.35em 0 .1em;border:none;background:none;overflow:visible}
+details.rud summary{padding:.15em 0;font-size:.85em}
+details.rud .body{border-top:none;padding:.1em 0}
+details.rud .body .ru{font-weight:700}
+/* the tiny check — one try each, the answer shows at once */
+.qx{padding:.5em 0;border-bottom:1px dashed var(--line)}
+.qx:last-of-type{border-bottom:none}
+.qno{font-weight:800;color:var(--rust);min-width:1.4em;display:inline-block}
+.qxt{font-size:clamp(1rem,2vw,1.25rem);line-height:1.5}
+.qopts{display:flex;flex-wrap:wrap;gap:.45em;margin:.45em 0 .1em}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.55em .95em;min-height:44px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;
+  font-size:clamp(.95rem,1.9vw,1.15rem);color:var(--ink);transition:all .15s;text-align:left}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.reveal{border-color:var(--accent);color:var(--accent);border-style:dashed}
+.opt.no{background:var(--rust-soft);border-color:var(--rust);color:var(--rust);
+  text-decoration:line-through}
+.opt.fade{opacity:.35}
+.qx.done .opt{cursor:default}
+.qwhy{display:none;margin:.35em 0 .1em;font-size:clamp(.92rem,1.7vw,1.1rem);
+  color:var(--ink-soft);line-height:1.45}
+.qwhy.on{display:block}
+.qwhy b{color:var(--accent)}
+.score{margin-top:.6em;font-weight:800;color:var(--ink-soft);
+  font-size:clamp(1rem,2vw,1.2rem)}
+.score.win{color:var(--accent)}
+.again{display:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;
+  padding:.4em 1em;font-family:'Inter',sans-serif;font-weight:700;
+  font-size:clamp(.9rem,1.8vw,1.05rem);color:var(--ink-soft);cursor:pointer;margin-top:.4em}
+.again.show{display:inline-block}
+.again:hover{border-color:var(--accent);color:var(--accent)}
+#met-line{font-weight:800;color:var(--gold);font-style:normal}
+.tale{margin:.4em 0}
+.tl{padding:.5em 0;border-bottom:1px dashed var(--line);font-size:clamp(1.02rem,2.1vw,1.28rem);line-height:2.2}
+.tl:last-child{border-bottom:none}
+.tl .tn{font-weight:800;color:var(--rust);margin-right:.45em}
+/* the matching game — the previous episode's six phrases */
+.match{margin:.3em 0 1em}
+.mq{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;
+  border-radius:12px;padding:.55em .9em;margin:.45em 0;font-family:'Inter',sans-serif;
+  font-size:clamp(.98rem,1.95vw,1.18rem);line-height:1.45;color:var(--ink);cursor:pointer;
+  transition:border-color .15s,background .15s}
+.mq .mn{font-weight:800;color:var(--rust);margin-right:.45em}
+.mq:hover{border-color:var(--accent)}
+.mq.sel,.ma.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.mq.ok,.ma.ok{background:var(--accent);border-color:var(--accent);color:#fff;cursor:default}
+.mq.ok .mn{color:#fff}
+.mpool{position:sticky;bottom:calc(.5em + env(safe-area-inset-bottom,0px));z-index:3;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.45em;background:var(--paper);
+  border:1.5px solid var(--line);border-radius:14px;padding:.6em .7em .7em;margin:.5em 0;
+  box-shadow:0 -6px 18px rgba(35,39,46,.10)}
+.match.done .mpool{position:static;box-shadow:none}
+.mstatus{grid-column:1/-1;font-size:clamp(.82rem,1.6vw,.95rem);font-weight:700;color:var(--ink-soft);min-height:1.4em}
+.ma{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:.5em .6em;min-height:44px;
+  cursor:pointer;font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(.92rem,1.5vw,1.05rem);
+  color:var(--ink);transition:all .15s;text-align:center}
+.ma:hover{border-color:var(--accent)}
+@keyframes mpop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.pop{animation:mpop .35s ease}
+@keyframes mshake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.shake{animation:mshake .33s ease}
+.mbanner{font-weight:800;color:var(--accent);font-size:clamp(1.05rem,2.1vw,1.3rem);min-height:1.4em;margin:.3em 0 0}
+/* on a phone the phrase pool packs into two columns — it must not eat the screen */
+@media (max-width:560px){
+  .mpool{display:grid;grid-template-columns:1fr 1fr;gap:.4em;padding:.55em .55em .6em}
+  .mpool .mstatus{grid-column:1/-1}
+  .mpool .ma{padding:.4em .5em;min-height:40px;font-size:.95rem;border-radius:1.3em}  /* a rounded card, not an oval */
+}
+/* ── added for the Moominvalley homework (born 17.12.2026, episode 1) ── */
+/* the bonus four — a compact list under the six cards */
+.bonus h3{font-size:clamp(.95rem,1.8vw,1.1rem);margin-bottom:.3em}
+.blist{padding:.35em 0;border-bottom:1px dashed #e8dcb8}
+.blist:last-child{border-bottom:none}
+.blist .bp{font-weight:800;color:var(--gold)}
+.blist span.w{color:var(--ink-soft);font-size:.85em}
+.blist .bm{display:block;color:#3d382f;font-size:clamp(.95rem,1.8vw,1.1rem)}
+.blist .bru{display:block;color:var(--rust);font-weight:700;font-size:clamp(.92rem,1.7vw,1.08rem)}
+/* the tale — tap a chip, it drops into a gap; tap a filled gap, the chip comes back */
+.gline{padding:.5em 0;border-bottom:1px dashed var(--line);font-size:clamp(1.02rem,2.1vw,1.28rem);line-height:2.3}
+.gline:last-of-type{border-bottom:none}
+.gslot{display:inline-block;min-width:7em;border-bottom:2px solid var(--line);background:var(--gold-soft);
+  border-radius:.4em .4em 0 0;padding:0 .55em;text-align:center;font-weight:700;color:var(--ink);
+  cursor:pointer;transition:all .15s;user-select:none;-webkit-user-select:none;line-height:1.5;vertical-align:baseline}
+.gslot:empty::before{content:'\00a0'}
+.gslot.filled{border-bottom-color:var(--gold);min-width:0}  /* a filled gap hugs its phrase */
+.gslot.active{box-shadow:0 0 0 3px var(--gold-soft);border-bottom-color:var(--accent)}
+.gslot.right{background:var(--accent-soft);border-bottom-color:var(--accent);color:var(--accent);cursor:default}
+.gslot.wrong{background:var(--rust-soft);border-bottom-color:var(--rust);color:var(--rust)}
+.pun{margin-left:-.45em}  /* a mark right after a gap tucks against the gap */
+.gbank{border:1.5px dashed var(--line);border-radius:12px;padding:.6em .8em .5em;background:#fff;margin:.5em 0 .2em}
+.gbank .task{font-size:clamp(.95rem,1.8vw,1.1rem);font-weight:700;color:var(--ink-soft);margin-bottom:.25em}
+.gchip{cursor:pointer;font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(.92rem,1.6vw,1.1rem);
+  color:var(--ink);background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:99px;
+  padding:.3em .95em;min-height:44px;margin:.2em .35em .2em 0;transition:all .15s}
+.gchip:hover{transform:scale(1.04)}
+.gchip.used{opacity:.22;pointer-events:none}
+.gbtn{border:none;border-radius:14px;padding:.7em 1.6em;background:var(--accent);color:#fff;
+  font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1rem,2vw,1.2rem);
+  cursor:pointer;margin:.6em .5em 0 0}
+.gbtn:hover{transform:scale(1.03)}
+.gbtn.rust{background:var(--rust)}
+.gbtn[disabled]{opacity:.45;cursor:default;transform:none}
+.gstat{margin-top:.6em;font-weight:800;color:var(--ink-soft);font-size:clamp(1rem,2vw,1.2rem)}
+.gdone{margin-top:.4em;font-weight:800;color:var(--accent);font-size:clamp(1.05rem,2.1vw,1.3rem)}
+/* the progress card — a universal page sends nothing: the ticks live in this browser */
+#rep-line{font-size:clamp(1rem,2vw,1.2rem);line-height:1.5}
+.gline .gn{font-weight:800;color:var(--rust);margin-right:.45em}
+.gslot{max-width:100%}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div>
+  <h1>Little Spring Mayhem — <em>six phrases to steal</em></h1>
+  <div class="rule"></div>
+  <p style="margin-top:.6em;color:var(--ink-soft);font-weight:600">Homework · a Moominvalley cartoon, six new phrases, a tale with ten gaps, a game — about an hour</p>
+</div>
+
+<div class="step blue">
+  <button class="dchip" data-k="job1" type="button">done</button>
+  <span class="snum">1</span>
+  <p><strong>🎬 The very first episode:</strong> Moominvalley · Series 1, Episode 1 · «Little Spring Mayhem».
+  It is a quarter past winter — and somebody is knocking at the Moomins’ door.</p>
+  <p class="how">Twenty-one minutes — right here on the page. Don’t stop to translate: just enjoy it.
+  Some of the humour is for adults, too.</p>
+  <video controls preload="none" playsinline poster="../media/moominvalley-01-poster.jpg">
+    <source src="../media/moominvalley-01.mp4" type="video/mp4">
+  </video>
+  <p class="vlink">▶ Or <a href="../media/moominvalley-01.mp4" target="_blank" rel="noopener">open the video in a new tab</a>
+  · <a href="https://www.youtube.com/watch?v=epcsek7a13A" target="_blank" rel="noopener">or watch it on YouTube</a></p>
+  <p class="how">While you watch: <strong>who comes to stay</strong>, <strong>what trick the family plays</strong> —
+  and <strong>what the new house really is</strong>.</p>
+</div>
+
+<div class="step gold">
+  <button class="dchip" data-k="job2" type="button">done</button>
+  <span class="snum">2</span>
+  <p><strong>🗝 The six phrases — from the cartoon’s own lines.</strong>
+  Tap a card: the line, the meaning. The Russian behind the second tap.</p>
+  <details class="pcard"><summary><span class="pn">1</span> Silly me!
+    <span style="color:var(--ink-soft);font-size:.72em">(1:57)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“Oh, yes. <b>Silly me!</b> I’d better get dressed.”</p>
+    <p class="meaning">You say it about your own small mistake — with a smile.</p>
+    <p class="pex">Somebody knocks — and Moominmamma is still in her pyjamas.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body"><span class="ru">«Вот же я растяпа! · Сама виновата!»</span></div></details></div></details>
+  <details class="pcard"><summary><span class="pn">2</span> stand up for yourself
+    <span style="color:var(--ink-soft);font-size:.72em">(9:50)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“You don’t have to be big to <b>stand up for yourself</b>.”</p>
+    <p class="meaning">To say what you want — and not let others push you around.</p>
+    <p class="pex">Little My says it to Moomintroll. She is many times smaller than he is.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body"><span class="ru">«постоять за себя · уметь сказать „нет“»</span></div></details></div></details>
+  <details class="pcard"><summary><span class="pn">3</span> You mean it wouldn’t be easy
+    <span style="color:var(--ink-soft);font-size:.72em">(9:43)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“Why don’t you just tell her to go?” — “That wouldn’t be kind.” — “<b>You mean</b> it wouldn’t be <b>easy</b>.”</p>
+    <p class="meaning">«You mean…» names what the other person is really saying.</p>
+    <p class="pex">Kind and easy are not the same thing — Moomintroll was only polite.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body"><span class="ru">«Ты хочешь сказать, это было бы непросто»</span></div></details></div></details>
+  <details class="pcard"><summary><span class="pn">4</span> I’ll put the kettle on
+    <span style="color:var(--ink-soft);font-size:.72em">(13:49)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“Come on home. <b>I’ll put the kettle on</b> for you.”</p>
+    <p class="meaning">The warmest invitation in English: come in, we’ll have tea.</p>
+    <p class="pex">Little My teases Moomintroll, who has paint on his chin: her “kettle” is his can of paint.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body"><span class="ru">«Поставлю чайник» (проходи, попьём чаю)</span></div></details></div></details>
+  <details class="pcard"><summary><span class="pn">5</span> on the wonky side
+    <span style="color:var(--ink-soft);font-size:.72em">(18:07)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“It’s a little <b>on the wonky side</b>.” — “It’s not perfect, so it’s not boring.”</p>
+    <p class="meaning">A little crooked, not straight — said kindly.</p>
+    <p class="pex">«On the … side» = slightly: on the small side · on the cold side.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body"><span class="ru">«покосившийся, кривоватый · „on the … side“ — слегка, с ноткой…»</span></div></details></div></details>
+  <details class="pcard"><summary><span class="pn">6</span> A little bird told me
+    <span style="color:var(--ink-soft);font-size:.72em">(20:42)</span><span class="ptap">tap</span></summary>
+    <div class="body"><p class="pline">“<b>A little bird told me</b> there’s someone special who calls in the spring.”</p>
+    <p class="meaning">I know it — but I won’t say who told me.</p>
+    <p class="pex">Little My knows that Snufkin is coming.</p>
+    <details class="rud"><summary>по-русски</summary><div class="body"><span class="ru">«Сорока на хвосте принесла»</span></div></details></div></details>
+  <p class="how"><span id="met-line">Met 0 of 6.</span></p>
+  <div class="bonus"><h3>🎁 The bonus four — they wait for you in the tale (step 5):</h3>
+  <div class="blist"><span class="w">(6:57)</span> <span class="bp">“That’s months away. <b>I’ll never survive!</b>”</span>
+    <span class="bm">A dramatic way to say: I can’t wait that long.</span><span class="bru">«Я этого не переживу!»</span></div>
+  <div class="blist"><span class="w">(10:11)</span> <span class="bp">“I promise I will never tell my mother. <b>Mum’s the word.</b>”</span>
+    <span class="bm">Your secret is safe with me.</span><span class="bru">«Ни за что не проболчусь · нем как рыба»</span></div>
+  <div class="blist"><span class="w">(11:43)</span> <span class="bp">“Children, <b>we have been hoodwinked</b>.”</span>
+    <span class="bm">Somebody has tricked us.</span><span class="bru">«Нас обвели вокруг пальца»</span></div>
+  <div class="blist"><span class="w">(11:46)</span> <span class="bp">“But one should always be ready to <b>forgive and to forget</b>.”</span>
+    <span class="bm">The idiom is forgive and forget — not to stay angry, and not to remember the hurt.</span><span class="bru">«простить и забыть»</span></div>
+  </div>
+</div>
+
+<div class="step rust">
+  <button class="dchip" data-k="job3" type="button">done</button>
+  <span class="snum">3</span>
+  <p><strong>🎯 The tiny check — six taps.</strong> Which phrase fits?
+  <span class="how">Tap the phrase that fits. One try each — the answer shows at once.
+  Scroll up if you want a look at the cards.</span></p>
+
+  <div class="qx" data-qid="q1" data-k="1">
+    <p class="qxt"><span class="qno">1</span> You poured salt into your tea instead of sugar — your own mistake, and you laugh.</p>
+    <div class="qopts"><button class="opt" type="button">How time flies!</button><button class="opt" type="button">Silly me!</button></div>
+    <p class="qwhy">→ <b>Silly me!</b> — you say it about your own small mistake, with a smile.</p>
+  </div>
+  <div class="qx" data-qid="q2" data-k="0">
+    <p class="qxt"><span class="qno">2</span> Your friend always does what everybody wants. Today he finally says no — and you are glad.</p>
+    <div class="qopts"><button class="opt" type="button">You’re standing up for yourself!</button><button class="opt" type="button">You’re putting the kettle on!</button></div>
+    <p class="qwhy">→ <b>You’re standing up for yourself!</b> — stand up for yourself = say what you want.</p>
+  </div>
+  <div class="qx" data-qid="q3" data-k="1">
+    <p class="qxt"><span class="qno">3</span> A cold, tired friend comes to your place. You are going to make tea.</p>
+    <div class="qopts"><button class="opt" type="button">You mean it wouldn’t be easy.</button><button class="opt" type="button">I’ll put the kettle on.</button></div>
+    <p class="qwhy">→ <b>I’ll put the kettle on.</b> — come in, we’ll have tea.</p>
+  </div>
+  <div class="qx" data-qid="q4" data-k="0">
+    <p class="qxt"><span class="qno">4</span> You show your friend the shelf you made. It is a little crooked — and you say it kindly.</p>
+    <div class="qopts"><button class="opt" type="button">It’s a little on the wonky side.</button><button class="opt" type="button">A little bird told me.</button></div>
+    <p class="qwhy">→ <b>It’s a little on the wonky side.</b> — a little crooked. «On the … side» = slightly.</p>
+  </div>
+  <div class="qx" data-qid="q5" data-k="1">
+    <p class="qxt"><span class="qno">5</span> “How do you know about the party?” — You do not want to name your source.</p>
+    <div class="qopts"><button class="opt" type="button">Silly me!</button><button class="opt" type="button">A little bird told me.</button></div>
+    <p class="qwhy">→ <b>A little bird told me.</b> — I know, but I won’t say who told me.</p>
+  </div>
+  <div class="qx" data-qid="q6" data-k="0">
+    <p class="qxt"><span class="qno">6</span> “You didn’t tell her because you were too polite.” — “No… too hard for me.”</p>
+    <div class="qopts"><button class="opt" type="button">You mean it wouldn’t be easy.</button><button class="opt" type="button">You mean it’s on the wonky side.</button></div>
+    <p class="qwhy">→ <b>You mean it wouldn’t be easy.</b> — «You mean…» names what the other person is really saying.</p>
+  </div>
+
+  <p class="score" id="score-line"></p>
+  <button class="again" id="again-btn" type="button">↻ once more</button>
+</div>
+
+<div class="step">
+  <button class="dchip" data-k="job4" type="button">done</button>
+  <span class="snum">4</span>
+  <p><strong>✍️ One sentence of your own</strong> — with any of the phrases on this page.
+  About your family, your home or a trick you played. Written, brought to the lesson.</p>
+</div>
+
+<div class="step" style="border-top:4px solid var(--accent)">
+  <button class="dchip" data-k="job5" type="button">done</button>
+  <span class="snum">5</span>
+  <p><strong>🧩 The tale — the whole episode in ten lines.</strong> Ten phrases are missing.</p>
+  <p class="how">Tap a phrase — it drops into the marked gap. Tap an empty gap to choose it; tap a filled
+  gap to return the phrase. Two phrases in the bank are extra. <strong>«Check»</strong> opens when all ten are filled.</p>
+  <div class="gbank"><div class="task">Tap a phrase — it drops into the gap. Use each once:</div>
+    <button class="gchip" data-k="Silly me" type="button">Silly me</button>    <button class="gchip" data-k="I’ll never survive" type="button">I’ll never survive</button>    <button class="gchip" data-k="You mean it wouldn’t be easy" type="button">You mean it wouldn’t be easy</button>    <button class="gchip" data-k="Mum’s the word" type="button">Mum’s the word</button>    <button class="gchip" data-k="we have been hoodwinked" type="button">we have been hoodwinked</button>    <button class="gchip" data-k="forgive and forget" type="button">forgive and forget</button>    <button class="gchip" data-k="put the kettle on" type="button">put the kettle on</button>    <button class="gchip" data-k="stand up for yourself" type="button">stand up for yourself</button>    <button class="gchip" data-k="on the wonky side" type="button">on the wonky side</button>    <button class="gchip" data-k="A little bird told me" type="button">A little bird told me</button>    <button class="gchip" data-k="How time flies" type="button">How time flies</button>    <button class="gchip" data-k="I won’t bite" type="button">I won’t bite</button>
+  </div>
+  <div class="tale">
+    <div class="gline"><span class="gn">1</span>It is winter, and somebody is knocking at the door. Moominmamma is still in her pyjamas: “Oh, yes. <span class="gslot" data-k="Silly me"></span><span class="pun">!</span> I’d better get dressed.”</div>
+    <div class="gline"><span class="gn">2</span>The visitor is the Mymble with all her children, and she is going to stay until midsummer. Moomintroll is shocked: “That’s months away. <span class="gslot" data-k="I’ll never survive"></span><span class="pun">!</span>”</div>
+    <div class="gline"><span class="gn">3</span>The family builds a “midsummer” bonfire — a trick. “Why don’t you just tell her to go?” says Little My. “That wouldn’t be kind,” says Moomintroll. “<span class="gslot" data-k="You mean it wouldn’t be easy"></span><span class="pun">,</span>” she answers.</div>
+    <div class="gline"><span class="gn">4</span>Little My promises to keep the secret: “I will never tell my mother. <span class="gslot" data-k="Mum’s the word"></span><span class="pun">.</span>”</div>
+    <div class="gline"><span class="gn">5</span>But she tells a Hemulen fireman — and the trick fails. “Children, <span class="gslot" data-k="we have been hoodwinked"></span><span class="pun">!</span>” says the Mymble.</div>
+    <div class="gline"><span class="gn">6</span>She is not angry for long: one should always be ready to <span class="gslot" data-k="forgive and forget"></span><span class="pun">,</span> she says — and she stays for a few more months.</div>
+    <div class="gline"><span class="gn">7</span>Moomintroll leaves home to build a house of his own — on the sand. “Come on home,” says Little My. “I’ll <span class="gslot" data-k="put the kettle on"></span> for you.”</div>
+    <div class="gline"><span class="gn">8</span>Little My teaches him a lesson: “You don’t have to be big to <span class="gslot" data-k="stand up for yourself"></span><span class="pun">.</span>”</div>
+    <div class="gline"><span class="gn">9</span>The new house is a little crooked — “a little <span class="gslot" data-k="on the wonky side"></span>” — but it is not boring.</div>
+    <div class="gline"><span class="gn">10</span>In the end the house walks away: it is a giant turtle. And in spring Little My has news: “<span class="gslot" data-k="A little bird told me"></span> there’s someone special who calls in the spring.”</div>
+  </div>
+  <button class="gbtn" id="gcheck" type="button" disabled>✓ Check</button>
+  <button class="gbtn rust" id="gretry" type="button" style="display:none">↻ try the red ones again</button>
+  <p class="gstat" id="gstat"></p>
+  <p class="gdone" id="gdone" style="display:none">⭐ Ten of ten — the tale is told!</p>
+</div>
+
+<div class="step blue">
+  <button class="dchip" data-k="job6" type="button">done</button>
+  <span class="snum">6</span>
+  <p><strong>🎲 Eight more lines from the episode.</strong></p>
+  <p class="how">Tap a moment, then tap its line. A right pair locks — a wrong one shakes.</p>
+  <div class="match" id="mv-match">
+    <div class="mleft">
+    <button class="mq" type="button" data-p="a"><span class="mn">A</span>The Hemulen came because Little My told him about the fire. He is pleased with her.</button>
+    <button class="mq" type="button" data-p="b"><span class="mn">A</span>The turtle house has sailed away. Moomintroll hears himself talk about Little My — and surprises himself.</button>
+    <button class="mq" type="button" data-p="c"><span class="mn">A</span>Moomintroll calls the small girl “little one” — and gets a hit.</button>
+    <button class="mq" type="button" data-p="d"><span class="mn">A</span>The family pretends that midsummer has come. An ice cream is offered — and the answer asks for something warmer.</button>
+    <button class="mq" type="button" data-p="e"><span class="mn">A</span>The Mymble lets her noisy children play in Moomintroll’s room.</button>
+    <button class="mq" type="button" data-p="f"><span class="mn">A</span>The Mymble sails away on the turtle. She hopes the family will miss her.</button>
+    <button class="mq" type="button" data-p="g"><span class="mn">A</span>A new house is on offer. A condition follows, a deal — and a joke about biting.</button>
+    <button class="mq" type="button" data-p="h"><span class="mn">A</span>The new house stands on the sand of the beach. Little My sees a problem.</button>
+    </div>
+    <div class="mpool" id="mv-pool">
+      <span class="mstatus" id="mv-status"></span>
+      <button class="ma" type="button" data-p="a">So it’s a good job this responsible young lady came and told me.</button>
+      <button class="ma" type="button" data-p="b">I never thought I’d say it, but I might actually miss having Little My around.</button>
+      <button class="ma" type="button" data-p="c">Little My is my name, not my personality.</button>
+      <button class="ma" type="button" data-p="d">Or better still, some warm cocoa to keep the chill off.</button>
+      <button class="ma" type="button" data-p="e">Isn’t this room just the perfect place to let my little ones run riot?</button>
+      <button class="ma" type="button" data-p="f">We’ll manage somehow.</button>
+      <button class="ma" type="button" data-p="g">Don’t worry, I won’t bite. Not this time.</button>
+      <button class="ma" type="button" data-p="h">You should never build a house on sand, you know.</button>
+    </div>
+    <p class="mbanner" id="mv-banner"></p>
+    <button class="again" id="mv-again" type="button">↻ once more</button>
+  </div>
+</div>
+
+<div class="step" style="border-top:4px solid var(--accent)">
+  <p><strong>📮 Your progress.</strong></p>
+  <p class="how">Tick <em>done</em> on each job as you finish it. The ticks and the scores stay in this browser.</p>
+  <p id="rep-line"></p>
+</div>
+
+<div class="closing">🎬 One episode, eighteen lines — yours.
+<i>I’ll put the kettle on.</i></div>
+
+</div>
+
+<script>
+/* ── the done chips + the tiny check + the met counter.
+   A UNIVERSAL page: it sends nothing — the ticks and the scores live in this browser
+   (every key starts with «mv01-»). The caption of the chip is «done» (the standing law). */
+(function(){
+"use strict";
+var NAMES={job1:'1 · the cartoon — watched',
+ job2:'2 · the phrases — met (six cards + the bonus four)',
+ job3:'3 · the tiny check — six taps',
+ job4:'4 · one sentence of my own',
+ job5:'5 · the tale — ten gaps',
+ job6:'6 · the game — eight pairs'};
+var TOTAL=6,QTOTAL=6;
+var DONE={};
+try{DONE=JSON.parse(localStorage.getItem('mv01-done')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('mv01-done',JSON.stringify(DONE))}catch(e){}report()}
+document.querySelectorAll('.dchip').forEach(function(ch){
+  var k=ch.dataset.k;
+  if(DONE[k]){ch.classList.add('done');ch.textContent='✓ done'}
+  ch.addEventListener('click',function(){
+    DONE[k]=!DONE[k];
+    ch.classList.toggle('done',!!DONE[k]);
+    ch.textContent=DONE[k]?'✓ done':'done';
+    save();
+  });
+});
+function state(){
+  return Object.keys(NAMES).reduce(function(acc,k){
+    (DONE[k]?acc.done:acc.yet).push(k);return acc;
+  },{done:[],yet:[]});
+}
+var QXKEY='mv01-qx';
+var qxState={};
+try{qxState=JSON.parse(localStorage.getItem(QXKEY)||'{}')}catch(e){qxState={}}
+function qxScore(){
+  var ids=Object.keys(qxState),ok=0,miss=[];
+  ids.forEach(function(qid){var st=qxState[qid];if(st.v==='ok')ok++;else miss.push(qid)});
+  return {n:ids.length,ok:ok,miss:miss};
+}
+function stored(key){
+  try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}
+}
+function report(){
+  var s=state(),q=qxScore(),txt;
+  txt=s.done.length
+    ?'Ticked '+s.done.length+' of '+TOTAL+' — '+s.done.map(function(k){return NAMES[k]}).join(' · ')
+    :'Tick «done» on each job as you finish it!';
+  if(q.n)txt+=' · the tiny check: '+(q.ok===QTOTAL?'all six right':q.ok+' of '+q.n+' answered right');
+  var t=stored('mv01-tale');
+  if(t)txt+=' · the tale: '+t.right+' of '+t.n;
+  var g=stored('mv01-game');
+  if(g){var n=Object.keys(g.locked||{}).length;
+    txt+=' · the game: '+n+' of 8'+(g.misses?' ('+g.misses+(g.misses===1?' slip':' slips')+')':'')}
+  document.getElementById('rep-line').textContent=txt;
+}
+
+/* ── the phrase cards: the met counter */
+var cards=[].slice.call(document.querySelectorAll('.pcard'));
+function met(){
+  var n=cards.filter(function(c){return c.open}).length;
+  document.getElementById('met-line').textContent=(n===cards.length?'All six met. ':'')+'Met '+n+' of '+cards.length+'.';
+}
+cards.forEach(function(c){c.addEventListener('toggle',met)});
+met();
+
+/* ── the tiny check: one attempt per item, the click checks at once, a miss
+   strikes and reveals the key. Every pick is remembered in this browser. */
+function qxShuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function qxItem(box){
+  var qid=box.dataset.qid,k=(box.dataset.k||'').split(',').map(Number);
+  var holder=box.querySelector('.qopts')||box;
+  var opts=[].slice.call(holder.querySelectorAll('.opt'));
+  opts.forEach(function(o,i){o.dataset.oi=i});
+  qxShuffle(opts).forEach(function(o){holder.appendChild(o)});
+  var why=box.querySelector('.qwhy');
+  function mark(oi,verdict){
+    opts.forEach(function(o){
+      var i=+o.dataset.oi,good=k.indexOf(i)>=0;
+      if(verdict==='ok')o.classList.add(good?'ok':'fade');
+      else if(i===oi)o.classList.add('no');
+      else if(good)o.classList.add('reveal');
+    });
+    box.classList.add('done');
+    if(why)why.classList.add('on');
+  }
+  opts.forEach(function(o){o.addEventListener('click',function(){
+    if(box.classList.contains('done'))return;
+    var oi=+o.dataset.oi,verdict=k.indexOf(oi)>=0?'ok':'no';
+    mark(oi,verdict);
+    qxState[qid]={pick:o.textContent.trim(),v:verdict};
+    try{localStorage.setItem(QXKEY,JSON.stringify(qxState))}catch(e){}
+    score();report();
+  })});
+  var st=qxState[qid];
+  if(st){
+    var hit=opts.filter(function(x){return x.textContent.trim()===st.pick})[0];
+    if(hit)mark(+hit.dataset.oi,st.v);
+  }
+}
+function score(){
+  var s=qxScore(),el=document.getElementById('score-line'),ag=document.getElementById('again-btn');
+  if(!s.n){el.textContent='';el.className='score';ag.className='again';return}
+  if(s.n<QTOTAL){el.textContent=s.ok+' right of '+s.n+' answered';el.className='score'}
+  else if(s.ok===QTOTAL){el.textContent='✅ '+QTOTAL+' / '+QTOTAL+' — perfect! The six phrases are yours.';el.className='score win'}
+  else{el.textContent=s.ok+' / '+QTOTAL+' — tap «once more» and try again.';el.className='score'}
+  ag.className=(s.n>=QTOTAL||s.miss.length)?'again show':'again';
+}
+document.getElementById('again-btn').addEventListener('click',function(){
+  qxState={};try{localStorage.removeItem(QXKEY)}catch(e){}
+  [].slice.call(document.querySelectorAll('.qx')).forEach(function(b){
+    b.classList.remove('done');
+    var holder=b.querySelector('.qopts');
+    [].slice.call(holder.querySelectorAll('.opt')).forEach(function(o){o.classList.remove('ok','no','reveal','fade')});
+    qxShuffle([].slice.call(holder.querySelectorAll('.opt'))).forEach(function(o){holder.appendChild(o)});
+    var w=b.querySelector('.qwhy');if(w)w.classList.remove('on');
+  });
+  score();report();
+});
+[].slice.call(document.querySelectorAll('.qx')).forEach(qxItem);
+score();
+report();
+window.mvReport=report;
+})();
+
+/* ── the tale: a chip drops into the ACTIVE gap (a tap on an empty gap makes it the
+   target; without one, the chip takes the first empty gap); a tap on a filled gap
+   returns the chip to the bank. «Check» opens when every gap is filled: right ones
+   lock green, wrong ones turn red — «try the red ones again» frees them.
+   THE MAP IS A WEAKMAP (the deck-014 lesson: a plain object keys every slot the same). */
+(function(){
+"use strict";
+var chips=[].slice.call(document.querySelectorAll('.gchip')),
+    slots=[].slice.call(document.querySelectorAll('.gslot')),
+    map=new WeakMap(),active=null;
+var check=document.getElementById('gcheck'),retry=document.getElementById('gretry'),
+    stat=document.getElementById('gstat'),done=document.getElementById('gdone');
+function norm(s){return (s||'').toLowerCase().replace(/[\u2019']/g,'').replace(/[.,!?;:]/g,'')
+  .replace(/\s+/g,' ').trim()}
+function setActive(s){if(active)active.classList.remove('active');active=s;
+  if(active)active.classList.add('active')}
+function freeSlots(){return slots.filter(function(s){return !map.get(s)&&!s.classList.contains('right')})}
+function refresh(){
+  var filled=slots.filter(function(s){return map.get(s)||s.classList.contains('right')}).length;
+  check.disabled=!(filled===slots.length&&done.style.display!=='block');
+}
+shuffleBank(chips).forEach(function(c){c.parentNode.appendChild(c)});
+function shuffleBank(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+chips.forEach(function(c){
+  c.addEventListener('click',function(){
+    var slot=(active&&!map.get(active)&&!active.classList.contains('right'))?active:freeSlots()[0];
+    if(!slot)return;
+    map.set(slot,c);c.classList.add('used');
+    slot.textContent=c.dataset.k;slot.classList.add('filled');slot.classList.remove('wrong','active');
+    if(active===slot)active=null;
+    refresh();
+  });
+});
+/* a finished tale comes back finished after a reload (its result is already in the progress line) */
+try{var saved=JSON.parse(localStorage.getItem('mv01-tale')||'null');
+  if(saved&&saved.right===slots.length){
+    slots.forEach(function(s){s.textContent=s.dataset.k;s.classList.add('filled','right')});
+    chips.forEach(function(c){c.classList.add('used')});
+    done.style.display='block';
+  }
+}catch(e){}
+slots.forEach(function(s){
+  s.addEventListener('click',function(){
+    if(s.classList.contains('right'))return;
+    var c=map.get(s);
+    if(!c){setActive(s);return}
+    map.delete(s);c.classList.remove('used');
+    s.textContent='';s.classList.remove('filled','wrong');
+    setActive(s);refresh();
+  });
+});
+check.addEventListener('click',function(){
+  if(check.disabled)return;
+  var right=0,wrong=0;
+  slots.forEach(function(s){
+    if(s.classList.contains('right')){right++;return}
+    if(map.get(s)&&norm(s.textContent)===norm(s.dataset.k)){
+      s.classList.remove('wrong');s.classList.add('right');right++;
+    }else if(map.get(s)){s.classList.add('wrong');wrong++}
+  });
+  if(wrong===0&&right===slots.length){
+    done.style.display='block';stat.textContent='';
+    try{localStorage.setItem('mv01-tale',JSON.stringify({right:right,n:slots.length}))}catch(e){}
+    if(window.mvReport)window.mvReport();
+  }else{
+    stat.textContent=right+' of '+slots.length+' right';
+  }
+  retry.style.display=wrong?'inline-block':'none';
+  refresh();
+});
+retry.addEventListener('click',function(){
+  slots.forEach(function(s){
+    if(s.classList.contains('wrong')){var c=map.get(s);if(c){map.delete(s);c.classList.remove('used')}
+      s.textContent='';s.classList.remove('filled','wrong')}
+  });
+  retry.style.display='none';stat.textContent='';refresh();
+});
+})();
+
+/* ── the matching game: eight moments and eight lines. Tap a moment, tap its line —
+   a right pair locks with a pop, a wrong one shakes. BOTH sides are dealt at random —
+   at every load and on «once more»; the moments are lettered by their place, so no
+   letter ever belongs to one moment. Remembered in this browser. */
+(function(){
+"use strict";
+var MKEY='mv01-game',PRAISE=['good','well done','good job','awesome','amazing','brilliant'];
+var game=document.getElementById('mv-match'),pool=document.getElementById('mv-pool');
+var status=document.getElementById('mv-status'),banner=document.getElementById('mv-banner');
+var again=document.getElementById('mv-again');
+var qs=[].slice.call(game.querySelectorAll('.mq')),as=[].slice.call(pool.querySelectorAll('.ma'));
+var left=game.querySelector('.mleft'),LETTERS='ABCDEFGH';
+var locked={},misses=0,sel=null;
+try{var s=JSON.parse(localStorage.getItem(MKEY)||'null');if(s){locked=s.locked||{};misses=s.misses||0}}catch(e){}
+function save(){try{localStorage.setItem(MKEY,JSON.stringify({locked:locked,misses:misses}))}catch(e){}}
+function count(){return Object.keys(locked).length}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function deal(){
+  shuffle(as).forEach(function(b){pool.appendChild(b)});
+  shuffle(qs).forEach(function(q,k){left.appendChild(q);q.querySelector('.mn').textContent=LETTERS[k]});
+}
+function paint(){
+  var n=count(),done=n===qs.length;
+  qs.forEach(function(q){q.classList.toggle('ok',!!locked[q.dataset.p]);q.classList.remove('sel')});
+  as.forEach(function(a){a.classList.toggle('ok',!!locked[a.dataset.p]);a.classList.remove('sel')});
+  game.classList.toggle('done',done);
+  again.className=done?'again show':'again';
+  banner.textContent=done?'\u2B50 All eight — the episode is yours!':'';
+  status.textContent=done?qs.length+' of '+qs.length+' matched'
+    :(misses?misses+(misses===1?' slip \u00b7 ':' slips \u00b7 '):'')+'Matched '+n+' of '+qs.length;
+}
+function tap(el,side){
+  if(game.classList.contains('done')||el.classList.contains('ok'))return;
+  if(sel&&sel.side!==side){
+    var first=sel.el;sel=null;first.classList.remove('sel');
+    if(first.dataset.p===el.dataset.p){
+      locked[el.dataset.p]=true;save();
+      [first,el].forEach(function(x){x.classList.add('ok','pop');setTimeout(function(){x.classList.remove('pop')},380)});
+      status.textContent=PRAISE[(count()+misses)%PRAISE.length]+'! \u00b7 '+count()+' of '+qs.length;
+      if(count()===qs.length)setTimeout(paint,900);
+    }else{
+      misses++;save();
+      [first,el].forEach(function(x){x.classList.add('shake');setTimeout(function(){x.classList.remove('shake')},340)});
+      paint();
+    }
+    again.className=(count()===qs.length||misses)?'again show':'again';
+    if(window.mvReport)window.mvReport();
+    return;
+  }
+  // nothing selected yet, or the same side again: the selection moves
+  if(sel)sel.el.classList.remove('sel');
+  if(sel&&sel.el===el){sel=null;paint();return}
+  sel={el:el,side:side};el.classList.add('sel');
+  status.textContent=side==='q'?'Now tap its line.':'Now tap its moment.';
+}
+qs.forEach(function(q){q.addEventListener('click',function(){tap(q,'q')})});
+as.forEach(function(a){a.addEventListener('click',function(){tap(a,'a')})});
+again.addEventListener('click',function(){
+  locked={};misses=0;sel=null;save();deal();paint();
+  if(window.mvReport)window.mvReport();
+  status.scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+deal();paint();
+})();
+</script>
+</body>
+</html>
